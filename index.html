@@ -34,6 +34,19 @@
     .tab-inactive:hover {
       background-color: #f3e8ff;
     }
+    .tab-backup-active {
+      background-color: #334155;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(51, 65, 85, 0.25);
+    }
+    .tab-backup-inactive {
+      background-color: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .tab-backup-inactive:hover {
+      background-color: #e2e8f0;
+    }
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
       opacity: 1;
@@ -49,14 +62,14 @@
         <div>
           <div class="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wider text-purple-200 mb-1">
             <span class="bg-white/20 px-2.5 py-0.5 rounded-full">กรมประชาสัมพันธ์ • กองยุทธศาสตร์และแผนงาน</span>
-            <span id="dataSourceBadge" class="bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 px-2.5 py-0.5 rounded-full">ข้อมูลตั้งต้นจากไฟล์คำของบ 2571 (37 โครงการ)</span>
+            <span id="dataSourceBadge" class="bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 px-2.5 py-0.5 rounded-full">ข้อมูลตั้งต้น: 27 โครงการหลัก (+10 Backup)</span>
             <span id="modeStatusBadge" class="bg-amber-400/20 text-amber-200 border border-amber-300/30 px-2.5 py-0.5 rounded-full">โหมดแสดงคำขอตั้งต้น (ยังไม่เริ่มปรับลด)</span>
           </div>
           <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
             ระบบวิเคราะห์และจำลองการจัดทำงบประมาณ พ.ศ. 2571 (กรอบยุทธศาสตร์ I-M-P-A-C-T)
           </h1>
           <p class="text-xs sm:text-sm text-purple-100 mt-0.5">
-            เชื่อมต่อข้อมูลสดจาก Google Sheets (แทนที่ข้อมูลตั้งต้นอัตโนมัติ) • แสดงช่องหมายเหตุครบถ้วน • เปิดโหมดเปรียบเทียบได้เมื่อเริ่มตัดงบ
+            แยกกลุ่มงบพื้นฐาน (18) และโครงการประชาสัมพันธ์ PR (9) ชัดเจน • แยกชุด Backup งบ PR ของรัฐ (10) ไว้แท็บที่ 4 ไม่รวมในยอดหลัก
           </p>
         </div>
 
@@ -91,7 +104,7 @@
   <main class="max-w-[1480px] w-full mx-auto px-4 sm:px-6 py-5 flex-1 space-y-5">
 
     <!-- GLOBAL FILTER & COMPARISON MODE TOGGLE BAR -->
-    <section class="bg-white rounded-2xl p-4 card-shadow border border-purple-100">
+    <section id="globalFilterSection" class="bg-white rounded-2xl p-4 card-shadow border border-purple-100">
       <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-3 border-b border-slate-100">
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-purple-700"></span>
@@ -99,14 +112,12 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Toggle Comparison / Simulation Mode -->
           <button id="toggleCompareBtn" onclick="toggleComparisonMode()"
             class="bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs px-4 py-2 rounded-xl shadow transition flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
             <span id="toggleCompareLabel">เปิดโหมดเปรียบเทียบ / จำลองตัดงบ</span>
           </button>
 
-          <!-- Target Ceiling Input (Shown only when Comparison Mode is ON) -->
           <div id="ceilingBox" class="hidden flex items-center gap-1.5 bg-purple-50 border border-purple-200 px-3 py-1.5 rounded-xl">
             <span class="text-xs font-semibold text-purple-900">เพดานกรอบเป้าหมาย (บาท):</span>
             <input id="targetCeilingInput" type="number" step="100000" value="300000000" onchange="renderAll()"
@@ -164,13 +175,13 @@
           </select>
         </div>
 
-        <!-- Filter: Source / Note Type -->
+        <!-- Filter: Source Sheet -->
         <div>
-          <label class="block text-[11px] font-semibold text-slate-500 mb-1">6. แหล่งงบ / สถานะตามหมายเหตุ</label>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1">6. แหล่งงบ (3 แท็บหลัก) / ประเภท</label>
           <select id="filterSource" onchange="renderAll()" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500">
-            <option value="ALL">ทั้งหมด (ทุกแหล่งงบ)</option>
-            <option value="1_งบพื้นฐาน">แผ่นที่ 1 : งบพื้นฐาน/ยุทธศาสตร์</option>
-            <option value="2_งบ_PR">แผ่นที่ 2 : งบ PR ของรัฐ</option>
+            <option value="ALL">ทั้งหมด (3 แท็บหลักใน Master)</option>
+            <option value="1_งบพื้นฐาน">แผ่นที่ 1 : งบพื้นฐาน (18 โครงการ)</option>
+            <option value="2_งบ_PR">แผ่นที่ 2 : โครงการประชาสัมพันธ์ PR (9 โครงการ)</option>
             <option value="3_งบลงทุน">แผ่นที่ 3 : หมวดงบลงทุน</option>
             <option value="NEW_ONLY">เฉพาะโครงการตั้งใหม่ (New)</option>
             <option value="CONT_ONLY">เฉพาะโครงการต่อเนื่องเดิม</option>
@@ -180,19 +191,17 @@
       </div>
     </section>
 
-    <!-- 4 EXECUTIVE KPI CARDS (ADAPTS DYNAMICALLY TO COMPARISON MODE) -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-      <!-- Card 1: Always shown -->
+    <!-- 4 EXECUTIVE KPI CARDS (CALCULATED FROM MAIN 3 SHEETS ONLY) -->
+    <section id="mainKpiSection" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
       <div class="bg-white rounded-2xl p-4 card-shadow border-l-4 border-purple-700">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-500">งบประมาณที่ขอรับจัดสรร 2571</span>
-          <span id="kpiCountBadge" class="text-[11px] font-bold bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full">37 โครงการ</span>
+          <span class="text-xs font-semibold text-slate-500">ยอดขอรับจัดสรร 2571 (ไม่รวม Backup)</span>
+          <span id="kpiCountBadge" class="text-[11px] font-bold bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full">27 โครงการ</span>
         </div>
         <div id="kpiReqTotal" class="text-2xl font-extrabold text-purple-950 mt-2">0.00</div>
-        <div class="text-xs text-slate-500 mt-1">บาท (ยอดคำขอตั้งต้นทั้งหมด)</div>
+        <div id="kpiSourceSplitSub" class="text-xs text-slate-500 mt-1">พื้นฐาน: 0.00 | งบ PR: 0.00</div>
       </div>
 
-      <!-- Card 2: Base 70 Comparison (Always shown) -->
       <div class="bg-white rounded-2xl p-4 card-shadow border-l-4 border-amber-500">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold text-slate-500">ฐานงบประมาณปี 2570 (เปรียบเทียบ)</span>
@@ -209,13 +218,13 @@
           <span id="kpiNewBadge" class="text-[11px] font-bold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full">ใหม่ 8 โครงการ</span>
         </div>
         <div id="kpiNewTotal" class="text-2xl font-extrabold text-indigo-900 mt-2">0.00</div>
-        <div id="kpiContSummary" class="text-xs text-slate-500 mt-1">โครงการต่อเนื่อง 29 โครงการ (0.00 บาท)</div>
+        <div id="kpiContSummary" class="text-xs text-slate-500 mt-1">โครงการต่อเนื่อง 19 โครงการ (0.00 บาท)</div>
       </div>
 
       <div id="kpiCard3Compare" class="hidden bg-white rounded-2xl p-4 card-shadow border-l-4 border-emerald-600">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold text-slate-500">งบหลังปรับลด / จำลองปัจจุบัน</span>
-          <span id="kpiActiveCount" class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">คงไว้ 37 โครงการ</span>
+          <span id="kpiActiveCount" class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">คงไว้ 27 โครงการ</span>
         </div>
         <div id="kpiSimTotal" class="text-2xl font-extrabold text-emerald-700 mt-2">0.00</div>
         <div id="kpiCeilingStatus" class="text-xs font-medium text-slate-600 mt-1">เทียบเพดานกรอบวงเงิน...</div>
@@ -228,7 +237,7 @@
           <span class="text-[11px] font-semibold bg-white text-purple-700 border border-purple-200 px-2 py-0.5 rounded-full">ยังไม่ปรับลด</span>
         </div>
         <p class="text-xs text-slate-600 my-1.5">
-          ขณะนี้แสดงเฉพาะยอดคำของบตั้งต้น 2571 หากต้องการทดลองตัดงบในที่ประชุม กดปุ่มด้านล่างได้ทันที
+          แสดงเฉพาะ 27 โครงการหลัก (ไม่รวมชุด Backup 21.93 ลบ.) กดปุ่มด้านล่างเมื่อต้องการเริ่มจำลองตัดงบ
         </p>
         <button onclick="toggleComparisonMode()" class="w-full bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold py-1.5 px-3 rounded-lg transition">
           + เริ่มจำลองตัดงบ / เปิดตารางเทียบ
@@ -245,7 +254,7 @@
       </div>
     </section>
 
-    <!-- CONTEXT SWITCHER TABS & QUICK SIMULATION TOOLS -->
+    <!-- CONTEXT SWITCHER TABS (INCLUDING TAB 4: BACKUP งบ PR ของรัฐ) -->
     <section class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap gap-2">
         <button id="tabBtnStrategy" onclick="switchContextTab('strategy')" class="tab-active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2">
@@ -257,9 +266,13 @@
         <button id="tabBtnUnit" onclick="switchContextTab('unit')" class="tab-inactive px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2">
           <span>3. มุมมองรายหน่วยงานรับผิดชอบ</span>
         </button>
+        <button id="tabBtnBackup" onclick="switchContextTab('backup')" class="tab-backup-inactive px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+          <span id="backupTabLabel">4. ข้อมูลสำรอง : งบ PR ของรัฐ (10 โครงการ)</span>
+        </button>
       </div>
 
-      <!-- Quick Simulation Tools (Shown only when Comparison Mode is ON) -->
+      <!-- Quick Simulation Tools (Shown only when Comparison Mode is ON & not on Backup tab) -->
       <div id="quickSimToolbar" class="hidden flex flex-wrap items-center gap-2 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl">
         <span class="text-xs font-bold text-amber-900">เครื่องมือตัดงบด่วน:</span>
         <button onclick="simCutNewProjects()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-3 py-1 rounded-lg transition">
@@ -279,7 +292,6 @@
     <!-- =================================================================== -->
     <div id="viewStrategy" class="space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Left: Pie Chart of 6 Sub-Plans -->
         <div class="lg:col-span-5 bg-white rounded-2xl p-5 card-shadow border border-purple-100 flex flex-col">
           <div class="mb-2">
             <h3 class="text-base font-bold text-purple-950">สัดส่วนงบประมาณตาม 6 แผนย่อย (I-M-P-A-C-T)</h3>
@@ -290,11 +302,10 @@
           </div>
         </div>
 
-        <!-- Right: Grouped Bar Chart -->
         <div class="lg:col-span-7 bg-white rounded-2xl p-5 card-shadow border border-purple-100 flex flex-col">
           <div class="mb-2">
             <h3 id="subplanBarTitle" class="text-base font-bold text-purple-950">เปรียบเทียบฐานงบปี 2570 กับ งบขอรับจัดสรร 2571 รายแผนย่อย</h3>
-            <p class="text-xs text-slate-500">หน่วย: ล้านบาท</p>
+            <p class="text-xs text-slate-500">หน่วย: ล้านบาท (คำนวณจาก 3 แท็บหลัก ไม่รวมชุด Backup)</p>
           </div>
           <div class="relative flex-1 min-h-[290px]">
             <canvas id="chartSubplanBar"></canvas>
@@ -302,7 +313,6 @@
         </div>
       </div>
 
-      <!-- Sub-plan Breakdown Table -->
       <div class="bg-white rounded-2xl p-5 card-shadow border border-purple-100 overflow-x-auto">
         <h3 class="text-sm font-bold text-purple-950 mb-3">สรุปยอดงบประมาณแยกตามแผนปฏิบัติราชการย่อย พ.ศ. 2571 (6 เรื่อง I-M-P-A-C-T)</h3>
         <table class="w-full text-xs text-left border-collapse">
@@ -375,14 +385,84 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- SHARED BOTTOM SECTION: INTERACTIVE PROJECT TABLE (WITH NOTES COL)   -->
+    <!-- VIEW 4: BACKUP TAB (4_Backup_งบPRของรัฐ - EXCLUDED FROM MASTER TOTAL) -->
     <!-- =================================================================== -->
-    <section class="bg-white rounded-2xl p-5 card-shadow border border-purple-100">
+    <div id="viewBackup" class="hidden space-y-5">
+      <div class="bg-slate-800 text-white rounded-2xl p-5 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="inline-block bg-amber-400 text-slate-950 font-bold text-[11px] px-2.5 py-0.5 rounded-full mb-1.5">
+            ข้อมูลสำรอง (Backup Sheet: 4_Backup_งบPRของรัฐ) • ไม่นับรวมในยอดงบประมาณหลัก
+          </div>
+          <h3 class="text-lg font-bold">รายการโครงการที่ใช้งบดำเนินการประชาสัมพันธ์ของรัฐ / พื้นฐานแฝง (ไม่ได้เสนอคำขอขาขึ้น)</h3>
+          <p class="text-xs text-slate-300 mt-1">
+            รายการกลุ่มนี้ใช้วงเงินจากงบดำเนินงานด้านการประชาสัมพันธ์ของรัฐในแผนงานพื้นฐาน จึงแยกเก็บไว้เป็นข้อมูลอ้างอิงในชีทที่ 4 เพื่อไม่ให้ยอดซ้ำซ้อนกับคำขอขาขึ้นปกติ
+          </p>
+        </div>
+        <div class="bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-right shrink-0">
+          <div class="text-xs text-slate-300">วงเงินรวมชุด Backup (<span id="backupCountSpan">10</span> โครงการ)</div>
+          <div id="backupTotalAmount" class="text-2xl font-extrabold text-amber-300 mt-0.5">21,925,600.00</div>
+          <div class="text-[11px] text-slate-300">บาท (ฐานปี 2570: <span id="backupBase70Amount">10,770,000.00</span> บาท)</div>
+        </div>
+      </div>
+
+      <!-- Backup Summary by IMPACT Sub-plan -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 card-shadow border border-slate-200">
+          <h4 class="text-sm font-bold text-slate-800 mb-2">สัดส่วนชุด Backup จำแนกตามแผนย่อย IMPACT</h4>
+          <div class="relative h-[240px]">
+            <canvas id="chartBackupPie"></canvas>
+          </div>
+        </div>
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 card-shadow border border-slate-200 overflow-x-auto">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-sm font-bold text-slate-800">สรุปชุด Backup แยกตามแผนย่อย 71 (I-M-P-A-C-T)</h4>
+            <button onclick="exportBackupCSV()" class="bg-slate-700 hover:bg-slate-800 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+              ส่งออก CSV ชุด Backup
+            </button>
+          </div>
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-700 text-white">
+                <th class="py-2 px-3 rounded-tl-lg">แผนปฏิบัติราชการย่อย พ.ศ. 2571</th>
+                <th class="py-2 px-2 text-center">จำนวนโครงการ</th>
+                <th class="py-2 px-3 text-right">ฐานปี 2570 (บาท)</th>
+                <th class="py-2 px-3 text-right rounded-tr-lg">วงเงินปี 2571 (บาท)</th>
+              </tr>
+            </thead>
+            <tbody id="backupSubplanBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Backup Detailed Table -->
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200 overflow-x-auto">
+        <h4 class="text-sm font-bold text-slate-800 mb-3">รายละเอียดโครงการในชีทที่ 4 (4_Backup_งบPRของรัฐ)</h4>
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-800 text-white">
+              <th class="py-2.5 px-2.5 w-20">รหัส</th>
+              <th class="py-2.5 px-3 min-w-[260px]">ชื่อโครงการ / รายการ</th>
+              <th class="py-2.5 px-2.5 text-center w-24">หน่วยงาน</th>
+              <th class="py-2.5 px-2.5 min-w-[190px]">แผนย่อย 71 (I-M-P-A-C-T)</th>
+              <th class="py-2.5 px-3 min-w-[240px]">หมายเหตุ</th>
+              <th class="py-2.5 px-2.5 text-right w-28">ฐานปี 2570</th>
+              <th class="py-2.5 px-3 text-right w-32">วงเงินงบ PR ของรัฐ</th>
+            </tr>
+          </thead>
+          <tbody id="backupTableBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SHARED BOTTOM SECTION: MAIN INTERACTIVE PROJECT TABLE (27 ITEMS)    -->
+    <!-- =================================================================== -->
+    <section id="mainTableSection" class="bg-white rounded-2xl p-5 card-shadow border border-purple-100">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
         <div>
           <h3 class="text-base font-bold text-purple-950 flex items-center gap-2">
-            <span>ตารางรายละเอียดโครงการ หมายเหตุ และงบประมาณ</span>
-            <span id="tableRowCounter" class="text-xs font-semibold bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full">แสดง 37 รายการ</span>
+            <span>ตารางรายละเอียดโครงการหลัก (ดึงจาก 3 แท็บหลัก: พื้นฐาน / งบ PR / งบลงทุน)</span>
+            <span id="tableRowCounter" class="text-xs font-semibold bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full">แสดง 27 รายการ</span>
           </h3>
           <p id="tableHelpText" class="text-xs text-slate-500 mt-0.5">
             แสดงรายละเอียดครบทุกคอลัมน์รวมถึงช่อง <strong class="text-purple-800">“หมายเหตุ”</strong> (สามารถแก้ไขหมายเหตุในตารางและส่งออกเป็น CSV กลับเข้า Google Sheet ได้)
@@ -416,13 +496,15 @@
 
 <script>
 // ============================================================================
-// 1. INITIAL DATASET (37 ITEMS FROM ลิสต์โครงการงบ 71.xlsx - REPLACED ON SYNC)
+// 1. INITIAL EMBEDDED DATASETS (27 MAIN ITEMS + 10 BACKUP ITEMS)
 // ============================================================================
-const EMBEDDED_PROJECTS = [{"id": "PRD71-01", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 30,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 30000000}, "subplanCode": "A", "subplan": "A | แผนย่อยที่ 4 : ยกระดับโครงข่ายกระจายเสียงและโทรทัศน์ดิจิทัล", "name": "โครงการส่งเสริมและเปิดโอกาสให้ผู้พิการเข้าถึง รับรู้ และใช้ประโยชน์จากรายการโทรทัศน์", "unit": "สปท.7", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ (ฐานปี 70 ตามแผน 7.70 ลบ. / พ.ร.บ. 5.50 ลบ.)", "base70": 7700000.0, "req71": 30000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 30000000.0}, {"id": "PRD71-02", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 10,800,000 บาท", "catSplits": {"งบดำเนินงาน": 10800000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์ข้อมูลข่าวสารภาครัฐผ่านทีวีท้องถิ่น (ทีวีภูมิภาค)", "unit": "สปท.7", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ (โครงการเสนอใหม่ปี 71)", "base70": 0.0, "req71": 10800000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 10800000.0}, {"id": "PRD71-03", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,500,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 1500000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์เปิดประตูการค้าชายแดน 4 ภูมิภาค ส่งเสริมเขตเศรษฐกิจ และ SMEs", "unit": "สปท.2", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 1500000.0, "req71": 1500000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1500000.0}, {"id": "PRD71-04", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,945,000 บาท", "catSplits": {"งบดำเนินงาน": 1945000}, "subplanCode": "T", "subplan": "T | แผนย่อยที่ 6 : ขับเคลื่อนสู่องค์กรสมรรถนะสูงยุคดิจิทัล", "name": "โครงการเสริมทักษะวิชาชีพด้านการประชาสัมพันธ์และสื่อสารมวลชนที่เหมาะสมกับยุคดิจิทัล", "unit": "สปช.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 1823600.0, "req71": 1945000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1945000.0}, {"id": "PRD71-05", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,790,000 บาท", "catSplits": {"งบดำเนินงาน": 1790000}, "subplanCode": "T", "subplan": "T | แผนย่อยที่ 6 : ขับเคลื่อนสู่องค์กรสมรรถนะสูงยุคดิจิทัล", "name": "โครงการอบรมหลักสูตร “นักบริหารงานประชาสัมพันธ์ระดับสูง”", "unit": "สปช.", "isNew": false, "reqType": "เสนอรวมกับค่าใช้จ่ายฝึกอบรมสัมมนา", "note": "เสนอรวมกับค่าใช้จ่ายฝึกอบรมสัมมนา", "base70": 1790000.0, "req71": 1790000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1790000.0}, {"id": "PRD71-06", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 50,000 บาท", "catSplits": {"งบดำเนินงาน": 50000}, "subplanCode": "T", "subplan": "T | แผนย่อยที่ 6 : ขับเคลื่อนสู่องค์กรสมรรถนะสูงยุคดิจิทัล", "name": "โครงการพัฒนาบุคลากรด้านดิจิทัล ประจำปีงบประมาณ พ.ศ. 2571", "unit": "สปช.", "isNew": false, "reqType": "เสนอรวมกับค่าใช้จ่ายฝึกอบรมสัมมนา", "note": "เสนอรวมกับค่าใช้จ่ายฝึกอบรมสัมมนา (ต่อยอดทักษะดิจิทัล)", "base70": 0.0, "req71": 50000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 50000.0}, {"id": "PRD71-07", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 573,600 บาท (งบ PR ของรัฐ/พื้นฐานแฝง)", "catSplits": {"งบดำเนินงาน": 573600}, "subplanCode": "T", "subplan": "T | แผนย่อยที่ 6 : ขับเคลื่อนสู่องค์กรสมรรถนะสูงยุคดิจิทัล", "name": "โครงการสนับสนุนการเสริมทักษะวิชาชีพด้านการประชาสัมพันธ์และสื่อสารมวลชนที่เหมาะสมกับยุคดิจิทัล", "unit": "สปช.", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ (พื้นฐานแฝง)", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ (พื้นฐานแฝง)", "base70": 0.0, "req71": 573600.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 573600.0}, {"id": "PRD71-08", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 3,312,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 3312000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์เพื่อแก้ไขปัญหาแรงงาน การค้ามนุษย์ และการพัฒนาเพื่อยกระดับแรงงาน", "unit": "สปท.5", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 1500000.0, "req71": 3312000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 3312000.0}, {"id": "PRD71-09", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 3,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 3000000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการบริหารจัดการข้อมูลข่าวสาร เพื่อการประชาสัมพันธ์และสร้างการรับรู้", "unit": "กสร.", "isNew": false, "reqType": "อยู่ในแผนงานพื้นฐาน (โอรวบรวมแล้ว)", "note": "อยู่ในแผนงานพื้นฐาน (โอนรวบรวมแล้ว)", "base70": 3400000.0, "req71": 3000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 3000000.0}, {"id": "PRD71-10", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 12,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 12000000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการประชาสัมพันธ์ในภาวะวิกฤต", "unit": "กสร.", "isNew": false, "reqType": "อยู่ในแผนงานพื้นฐาน (โอรวบรวมแล้ว)", "note": "อยู่ในแผนงานพื้นฐาน (โอนรวบรวมแล้ว) - เชื่อมแผน ปภ.", "base70": 2900000.0, "req71": 12000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 12000000.0}, {"id": "PRD71-11", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 200,000 บาท (งบ PR ของรัฐ/พื้นฐานแฝง)", "catSplits": {"งบดำเนินงาน": 200000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการสนับสนุนการประชาสัมพันธ์ภาครัฐ", "unit": "กสร.", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ (พื้นฐานแฝง)", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ (พื้นฐานแฝง)", "base70": 200000.0, "req71": 200000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 200000.0}, {"id": "PRD71-12", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,250,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 1250000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์รักษ์น้ำ รักษ์สิ่งแวดล้อมเพื่อสร้างคุณภาพชีวิตที่ดีอย่างยั่งยืน", "unit": "สปท.4", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 1250000.0, "req71": 1250000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1250000.0}, {"id": "PRD71-13", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,000,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 1000000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์เกษตรวิถีใหม่และเศรษฐกิจฐานราก", "unit": "สปท.1", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 1000000.0, "req71": 1000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1000000.0}, {"id": "PRD71-14", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 7,858,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 7858000}, "subplanCode": "I", "subplan": "I | แผนย่อยที่ 1 : ผนึกกำลังภาคีเครือข่ายและเปิดพื้นที่รับฟังเสียงประชาชน", "name": "โครงการกำหนดนโยบายและพัฒนาการประชาสัมพันธ์ของประเทศ", "unit": "กยผ.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 6590000.0, "req71": 7858000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 7858000.0}, {"id": "PRD71-15", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 1,650,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 1650000}, "subplanCode": "I", "subplan": "I | แผนย่อยที่ 1 : ผนึกกำลังภาคีเครือข่ายและเปิดพื้นที่รับฟังเสียงประชาชน", "name": "โครงการสำรวจความต้องการรับรู้ข้อมูลข่าวสารของประชาชน", "unit": "กยผ.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ (ฐานปี 70 รวมงบ PR สมทบ 6 ลบ. = 7.65 ลบ.)", "base70": 7650000.0, "req71": 1650000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1650000.0}, {"id": "PRD71-16", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์เพื่อรองรับสังคมสูงวัย", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 3,047,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 3047000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์การเตรียมความพร้อมเพื่อรองรับสังคมสูงวัย", "unit": "กยผ.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 3047000.0, "req71": 3047000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 3047000.0}, {"id": "PRD71-17", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 6,000,000 บาท", "catSplits": {"งบดำเนินงาน": 6000000}, "subplanCode": "I", "subplan": "I | แผนย่อยที่ 1 : ผนึกกำลังภาคีเครือข่ายและเปิดพื้นที่รับฟังเสียงประชาชน", "name": "โครงการประเมินผลสัมฤทธิ์การประชาสัมพันธ์ภาครัฐ เพื่อกำหนดทิศทางและยกระดับการพัฒนาสู่ประโยชน์ของประชาชน (New)", "unit": "กยผ.", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New)", "base70": 0.0, "req71": 6000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 6000000.0}, {"id": "PRD71-18", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ขับเคลื่อนการแก้ไขปัญหาจังหวัดชายแดนภาคใต้", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 13,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 13000000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการสร้างความเข้าใจและความร่วมมือเพื่อแก้ไขปัญหาและพัฒนาจังหวัดชายแดนภาคใต้", "unit": "สปท.6", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - เชื่อมแผนความมั่นคงแห่งชาติ", "base70": 13000000.0, "req71": 13000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 13000000.0}, {"id": "PRD71-19", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 2,722,000 บาท", "catSplits": {"งบดำเนินงาน": 2722000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์รณรงค์ป้องกันและแก้ไขปัญหายาเสพติดและปราบปรามผู้มีอิทธิพล", "unit": "สปท.8", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 1500000.0, "req71": 2722000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 2722000.0}, {"id": "PRD71-20", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 1,800,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 1800000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการสถานีอาสาบรรเทาทุกข์เพื่อประชาชน", "unit": "สวท.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - เชื่อมแผน ปภ.", "base70": 1800000.0, "req71": 1800000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1800000.0}, {"id": "PRD71-21", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 2,740,000 บาท", "catSplits": {"งบดำเนินงาน": 2740000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการดำเนินงานด้านรายการวิทยุส่งเสริมศิลปวัฒนธรรม (New)", "unit": "สวท.", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New) (ปี 70 มีโครงการดนตรี สวท. 2 ลบ.)", "base70": 0.0, "req71": 2740000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 2740000.0}, {"id": "PRD71-22", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 15,434,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 15434000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการผลิตและเผยแพร่ข้อมูลข่าวสารผ่านสื่อภาษาอังกฤษ", "unit": "สทท.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 10522000.0, "req71": 15434000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 15434000.0}, {"id": "PRD71-23", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 145,404,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 145404000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการดำเนินงานด้านข่าวโทรทัศน์และวิทยุกระจายเสียง", "unit": "สทท.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ (ฐานปี 70 ตาม Excel 120.57 ลบ. / พ.ร.บ. 114.67 ลบ.)", "base70": 120565502.0, "req71": 145404000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 145404000.0}, {"id": "PRD71-24", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 3,030,000 บาท", "catSplits": {"งบดำเนินงาน": 3030000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการผลิตและเผยแพร่รายการทางสถานีโทรทัศน์ (New)", "unit": "สทท.", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New) (ปี 70 มีรายการโทรทัศน์ 1.642 ลบ.)", "base70": 1642000.0, "req71": 3030000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 3030000.0}, {"id": "PRD71-25", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,000,000 บาท", "catSplits": {"งบดำเนินงาน": 1000000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์กฎหมายสำหรับประชาชน (New)", "unit": "สทท.", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New) (ปี 70 มี ปชส.กฎหมาย 0.88 ลบ.)", "base70": 880000.0, "req71": 1000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1000000.0}, {"id": "PRD71-26", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 600,000 บาท", "catSplits": {"งบดำเนินงาน": 600000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการจัดซื้อสิทธิ์การเผยแพร่งานดนตรีกรรมและสิ่งบันทึกเสียง (งานเพลงจากต่างประเทศ) (New)", "unit": "สทท.", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New)", "base70": 0.0, "req71": 600000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 600000.0}, {"id": "PRD71-27", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 8,860,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 8860000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์การจัดการปัญหาฝุ่นละออง PM 2.5", "unit": "สปท.3", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 1000000.0, "req71": 8860000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 8860000.0}, {"id": "PRD71-28", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 1,770,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 1770000}, "subplanCode": "I", "subplan": "I | แผนย่อยที่ 1 : ผนึกกำลังภาคีเครือข่ายและเปิดพื้นที่รับฟังเสียงประชาชน", "name": "โครงการสร้างและพัฒนาเครือข่ายประชาสัมพันธ์เพื่อบริการข้อมูลข่าวสารไปสู่ประชาชน", "unit": "กสก.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 1200000.0, "req71": 1770000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1770000.0}, {"id": "PRD71-29", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 16,850,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 16850000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์เพื่อเสริมสร้างความรักในสถาบันหลักของชาติ", "unit": "กสก.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 6350000.0, "req71": 16850000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 16850000.0}, {"id": "PRD71-30", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,200,000 บาท (งบ PR ของรัฐ/พื้นฐานแฝง)", "catSplits": {"งบดำเนินงาน": 1200000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์สร้างการรับรู้ผ่านสื่อกิจกรรม", "unit": "กสก.", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ (พื้นฐานแฝง)", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ (พื้นฐานแฝง)", "base70": 1200000.0, "req71": 1200000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1200000.0}, {"id": "PRD71-31", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 2,030,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 2030000}, "subplanCode": "T", "subplan": "T | แผนย่อยที่ 6 : ขับเคลื่อนสู่องค์กรสมรรถนะสูงยุคดิจิทัล", "name": "โครงการสื่อสารองค์การกรมประชาสัมพันธ์", "unit": "สลก.", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 2030000.0, "req71": 2030000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 2030000.0}, {"id": "PRD71-32", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 26,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 26000000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการประชาสัมพันธ์ด้านต่างประเทศ", "unit": "กตป.", "isNew": false, "reqType": "อยู่ในแผนงานพื้นฐาน (โอรวบรวมแล้ว)", "note": "อยู่ในแผนงานพื้นฐาน (โอนรวบรวมแล้ว)", "base70": 6750000.0, "req71": 26000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 26000000.0}, {"id": "PRD71-33", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "หลายหมวดงบ (รายจ่ายอื่น/อุดหนุน/ดำเนินงาน)", "catDetail": "งบรายจ่ายอื่น 7,300,000 / งบเงินอุดหนุน 1,073,000 / งบดำเนินงาน 180,400 บาท", "catSplits": {"งบรายจ่ายอื่น": 7300000, "งบเงินอุดหนุน": 1073000, "งบดำเนินงาน": 180400}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการความร่วมมือระหว่างประเทศ", "unit": "กตป.", "isNew": false, "reqType": "อยู่ในแผนงานพื้นฐาน (โอรวบรวมแล้ว)", "note": "อยู่ในแผนงานพื้นฐาน (โอนรวบรวมแล้ว) - แยก 3 หมวดงบ", "base70": 3525300.0, "req71": 8553400.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 8553400.0}, {"id": "PRD71-34", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 2,000,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 2000000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการประชาสัมพันธ์เพื่อสร้างภาพลักษณ์ (Image and Branding) ด้านการท่องเที่ยวเชิงธุรกิจของไทย", "unit": "กตป.", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 1090000.0, "req71": 2000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 2000000.0}, {"id": "PRD71-35", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 5,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 5000000}, "subplanCode": "P", "subplan": "P | แผนย่อยที่ 3 : พัฒนาแพลตฟอร์มสื่อดิจิทัลและคลังข้อมูล", "name": "โครงการบริหารจัดการข้อมูลศูนย์ข้อมูลเว็บไซต์กลางของประเทศไทย", "unit": "กตป.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 3000000.0, "req71": 5000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 5000000.0}, {"id": "PRD71-36", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 18,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 18000000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "ประชาสัมพันธ์ประชาคมอาเซียนและความร่วมมือกับภูมิภาคอื่น ๆ: การเป็นประธานอาเซียนของไทย (New)", "unit": "กตป.", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New) (ปี 70 มี ปชส.อาเซียน 4.85 ลบ.)", "base70": 4850000.0, "req71": 18000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 18000000.0}, {"id": "PRD71-37", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 350,000 บาท", "catSplits": {"งบดำเนินงาน": 350000}, "subplanCode": "I", "subplan": "I | แผนย่อยที่ 1 : ผนึกกำลังภาคีเครือข่ายและเปิดพื้นที่รับฟังเสียงประชาชน", "name": "โครงการLocal Creator ลพบุรี: ปั้นนักสื่อสารท้องถิ่น อัปสกิลสู้โลกรวน (New)", "unit": "ส.ปชส.ลพบุรี", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New)", "base70": 0.0, "req71": 350000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 350000.0}];
+const EMBEDDED_PROJECTS = [{"id": "PRD71-01", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 30,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 30000000}, "subplanCode": "A", "subplan": "A | แผนย่อยที่ 4 : ยกระดับโครงข่ายกระจายเสียงและโทรทัศน์ดิจิทัล", "name": "โครงการส่งเสริมและเปิดโอกาสให้ผู้พิการเข้าถึง รับรู้ และใช้ประโยชน์จากรายการโทรทัศน์", "unit": "สปท.7", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ (ฐานปี 70 ตามแผน 7.70 ลบ. / พ.ร.บ. 5.50 ลบ.)", "base70": 7700000.0, "req71": 30000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 30000000.0}, {"id": "PRD71-02", "source": "2_งบ_PR", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 10,800,000 บาท", "catSplits": {"งบดำเนินงาน": 10800000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์ข้อมูลข่าวสารภาครัฐผ่านทีวีท้องถิ่น (ทีวีภูมิภาค)", "unit": "สปท.7", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ (โครงการเสนอใหม่ปี 71)", "base70": 0.0, "req71": 10800000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 10800000.0}, {"id": "PRD71-04", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,945,000 บาท", "catSplits": {"งบดำเนินงาน": 1945000}, "subplanCode": "T", "subplan": "T | แผนย่อยที่ 6 : ขับเคลื่อนสู่องค์กรสมรรถนะสูงยุคดิจิทัล", "name": "โครงการเสริมทักษะวิชาชีพด้านการประชาสัมพันธ์และสื่อสารมวลชนที่เหมาะสมกับยุคดิจิทัล", "unit": "สปช.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 1823600.0, "req71": 1945000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1945000.0}, {"id": "PRD71-05", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,790,000 บาท", "catSplits": {"งบดำเนินงาน": 1790000}, "subplanCode": "T", "subplan": "T | แผนย่อยที่ 6 : ขับเคลื่อนสู่องค์กรสมรรถนะสูงยุคดิจิทัล", "name": "โครงการอบรมหลักสูตร “นักบริหารงานประชาสัมพันธ์ระดับสูง”", "unit": "สปช.", "isNew": false, "reqType": "เสนอรวมกับค่าใช้จ่ายฝึกอบรมสัมมนา", "note": "เสนอรวมกับค่าใช้จ่ายฝึกอบรมสัมมนา", "base70": 1790000.0, "req71": 1790000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1790000.0}, {"id": "PRD71-06", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 50,000 บาท", "catSplits": {"งบดำเนินงาน": 50000}, "subplanCode": "T", "subplan": "T | แผนย่อยที่ 6 : ขับเคลื่อนสู่องค์กรสมรรถนะสูงยุคดิจิทัล", "name": "โครงการพัฒนาบุคลากรด้านดิจิทัล ประจำปีงบประมาณ พ.ศ. 2571", "unit": "สปช.", "isNew": false, "reqType": "เสนอรวมกับค่าใช้จ่ายฝึกอบรมสัมมนา", "note": "เสนอรวมกับค่าใช้จ่ายฝึกอบรมสัมมนา (ต่อยอดทักษะดิจิทัล)", "base70": 0.0, "req71": 50000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 50000.0}, {"id": "PRD71-09", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 3,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 3000000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการบริหารจัดการข้อมูลข่าวสาร เพื่อการประชาสัมพันธ์และสร้างการรับรู้", "unit": "กสร.", "isNew": false, "reqType": "อยู่ในแผนงานพื้นฐาน (โอรวบรวมแล้ว)", "note": "อยู่ในแผนงานพื้นฐาน (โอนรวบรวมแล้ว)", "base70": 3400000.0, "req71": 3000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 3000000.0}, {"id": "PRD71-10", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 12,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 12000000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการประชาสัมพันธ์ในภาวะวิกฤต", "unit": "กสร.", "isNew": false, "reqType": "อยู่ในแผนงานพื้นฐาน (โอรวบรวมแล้ว)", "note": "อยู่ในแผนงานพื้นฐาน (โอนรวบรวมแล้ว) - เชื่อมแผน ปภ.", "base70": 2900000.0, "req71": 12000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 12000000.0}, {"id": "PRD71-14", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 7,858,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 7858000}, "subplanCode": "I", "subplan": "I | แผนย่อยที่ 1 : ผนึกกำลังภาคีเครือข่ายและเปิดพื้นที่รับฟังเสียงประชาชน", "name": "โครงการกำหนดนโยบายและพัฒนาการประชาสัมพันธ์ของประเทศ", "unit": "กยผ.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 6590000.0, "req71": 7858000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 7858000.0}, {"id": "PRD71-15", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 1,650,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 1650000}, "subplanCode": "I", "subplan": "I | แผนย่อยที่ 1 : ผนึกกำลังภาคีเครือข่ายและเปิดพื้นที่รับฟังเสียงประชาชน", "name": "โครงการสำรวจความต้องการรับรู้ข้อมูลข่าวสารของประชาชน", "unit": "กยผ.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ (ฐานปี 70 รวมงบ PR สมทบ 6 ลบ. = 7.65 ลบ.)", "base70": 7650000.0, "req71": 1650000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1650000.0}, {"id": "PRD71-16", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์เพื่อรองรับสังคมสูงวัย", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 3,047,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 3047000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์การเตรียมความพร้อมเพื่อรองรับสังคมสูงวัย", "unit": "กยผ.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 3047000.0, "req71": 3047000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 3047000.0}, {"id": "PRD71-17", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 6,000,000 บาท", "catSplits": {"งบดำเนินงาน": 6000000}, "subplanCode": "I", "subplan": "I | แผนย่อยที่ 1 : ผนึกกำลังภาคีเครือข่ายและเปิดพื้นที่รับฟังเสียงประชาชน", "name": "โครงการประเมินผลสัมฤทธิ์การประชาสัมพันธ์ภาครัฐ เพื่อกำหนดทิศทางและยกระดับการพัฒนาสู่ประโยชน์ของประชาชน (New)", "unit": "กยผ.", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New)", "base70": 0.0, "req71": 6000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 6000000.0}, {"id": "PRD71-18", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ขับเคลื่อนการแก้ไขปัญหาจังหวัดชายแดนภาคใต้", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 13,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 13000000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการสร้างความเข้าใจและความร่วมมือเพื่อแก้ไขปัญหาและพัฒนาจังหวัดชายแดนภาคใต้", "unit": "สปท.6", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - เชื่อมแผนความมั่นคงแห่งชาติ", "base70": 13000000.0, "req71": 13000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 13000000.0}, {"id": "PRD71-19", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 2,722,000 บาท", "catSplits": {"งบดำเนินงาน": 2722000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์รณรงค์ป้องกันและแก้ไขปัญหายาเสพติดและปราบปรามผู้มีอิทธิพล", "unit": "สปท.8", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 1500000.0, "req71": 2722000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 2722000.0}, {"id": "PRD71-20", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 1,800,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 1800000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการสถานีอาสาบรรเทาทุกข์เพื่อประชาชน", "unit": "สวท.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - เชื่อมแผน ปภ.", "base70": 1800000.0, "req71": 1800000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1800000.0}, {"id": "PRD71-21", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 2,740,000 บาท", "catSplits": {"งบดำเนินงาน": 2740000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการดำเนินงานด้านรายการวิทยุส่งเสริมศิลปวัฒนธรรม (New)", "unit": "สวท.", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New) (ปี 70 มีโครงการดนตรี สวท. 2 ลบ.)", "base70": 0.0, "req71": 2740000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 2740000.0}, {"id": "PRD71-22", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 15,434,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 15434000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการผลิตและเผยแพร่ข้อมูลข่าวสารผ่านสื่อภาษาอังกฤษ", "unit": "สทท.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 10522000.0, "req71": 15434000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 15434000.0}, {"id": "PRD71-23", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 145,404,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 145404000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการดำเนินงานด้านข่าวโทรทัศน์และวิทยุกระจายเสียง", "unit": "สทท.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ (ฐานปี 70 ตาม Excel 120.57 ลบ. / พ.ร.บ. 114.67 ลบ.)", "base70": 120565502.0, "req71": 145404000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 145404000.0}, {"id": "PRD71-24", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 3,030,000 บาท", "catSplits": {"งบดำเนินงาน": 3030000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการผลิตและเผยแพร่รายการทางสถานีโทรทัศน์ (New)", "unit": "สทท.", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New) (ปี 70 มีรายการโทรทัศน์ 1.642 ลบ.)", "base70": 1642000.0, "req71": 3030000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 3030000.0}, {"id": "PRD71-25", "source": "2_งบ_PR", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,000,000 บาท", "catSplits": {"งบดำเนินงาน": 1000000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์กฎหมายสำหรับประชาชน (New)", "unit": "สทท.", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New) (ปี 70 มี ปชส.กฎหมาย 0.88 ลบ.)", "base70": 880000.0, "req71": 1000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1000000.0}, {"id": "PRD71-26", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 600,000 บาท", "catSplits": {"งบดำเนินงาน": 600000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการจัดซื้อสิทธิ์การเผยแพร่งานดนตรีกรรมและสิ่งบันทึกเสียง (งานเพลงจากต่างประเทศ) (New)", "unit": "สทท.", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New)", "base70": 0.0, "req71": 600000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 600000.0}, {"id": "PRD71-28", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 1,770,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 1770000}, "subplanCode": "I", "subplan": "I | แผนย่อยที่ 1 : ผนึกกำลังภาคีเครือข่ายและเปิดพื้นที่รับฟังเสียงประชาชน", "name": "โครงการสร้างและพัฒนาเครือข่ายประชาสัมพันธ์เพื่อบริการข้อมูลข่าวสารไปสู่ประชาชน", "unit": "กสก.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 1200000.0, "req71": 1770000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1770000.0}, {"id": "PRD71-29", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 16,850,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 16850000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์เพื่อเสริมสร้างความรักในสถาบันหลักของชาติ", "unit": "กสก.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 6350000.0, "req71": 16850000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 16850000.0}, {"id": "PRD71-32", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 26,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 26000000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการประชาสัมพันธ์ด้านต่างประเทศ", "unit": "กตป.", "isNew": false, "reqType": "อยู่ในแผนงานพื้นฐาน (โอรวบรวมแล้ว)", "note": "อยู่ในแผนงานพื้นฐาน (โอนรวบรวมแล้ว)", "base70": 6750000.0, "req71": 26000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 26000000.0}, {"id": "PRD71-33", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "หลายหมวดงบ (รายจ่ายอื่น/อุดหนุน/ดำเนินงาน)", "catDetail": "งบรายจ่ายอื่น 7,300,000 / งบเงินอุดหนุน 1,073,000 / งบดำเนินงาน 180,400 บาท", "catSplits": {"งบรายจ่ายอื่น": 7300000, "งบเงินอุดหนุน": 1073000, "งบดำเนินงาน": 180400}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการความร่วมมือระหว่างประเทศ", "unit": "กตป.", "isNew": false, "reqType": "อยู่ในแผนงานพื้นฐาน (โอรวบรวมแล้ว)", "note": "อยู่ในแผนงานพื้นฐาน (โอนรวบรวมแล้ว) - แยก 3 หมวดงบ", "base70": 3525300.0, "req71": 8553400.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 8553400.0}, {"id": "PRD71-35", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 5,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 5000000}, "subplanCode": "P", "subplan": "P | แผนย่อยที่ 3 : พัฒนาแพลตฟอร์มสื่อดิจิทัลและคลังข้อมูล", "name": "โครงการบริหารจัดการข้อมูลศูนย์ข้อมูลเว็บไซต์กลางของประเทศไทย", "unit": "กตป.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 3000000.0, "req71": 5000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 5000000.0}, {"id": "PRD71-36", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 18,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 18000000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "ประชาสัมพันธ์ประชาคมอาเซียนและความร่วมมือกับภูมิภาคอื่น ๆ: การเป็นประธานอาเซียนของไทย (New)", "unit": "กตป.", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New) (ปี 70 มี ปชส.อาเซียน 4.85 ลบ.)", "base70": 4850000.0, "req71": 18000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 18000000.0}, {"id": "PRD71-37", "source": "2_งบ_PR", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 350,000 บาท", "catSplits": {"งบดำเนินงาน": 350000}, "subplanCode": "I", "subplan": "I | แผนย่อยที่ 1 : ผนึกกำลังภาคีเครือข่ายและเปิดพื้นที่รับฟังเสียงประชาชน", "name": "โครงการLocal Creator ลพบุรี: ปั้นนักสื่อสารท้องถิ่น อัปสกิลสู้โลกรวน (New)", "unit": "ส.ปชส.ลพบุรี", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New)", "base70": 0.0, "req71": 350000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 350000.0}];
+const EMBEDDED_BACKUP = [{"id": "PRD71-03", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,500,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 1500000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์เปิดประตูการค้าชายแดน 4 ภูมิภาค ส่งเสริมเขตเศรษฐกิจ และ SMEs", "unit": "สปท.2", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 1500000.0, "req71": 1500000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1500000.0}, {"id": "PRD71-07", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 573,600 บาท (งบ PR ของรัฐ/พื้นฐานแฝง)", "catSplits": {"งบดำเนินงาน": 573600}, "subplanCode": "T", "subplan": "T | แผนย่อยที่ 6 : ขับเคลื่อนสู่องค์กรสมรรถนะสูงยุคดิจิทัล", "name": "โครงการสนับสนุนการเสริมทักษะวิชาชีพด้านการประชาสัมพันธ์และสื่อสารมวลชนที่เหมาะสมกับยุคดิจิทัล", "unit": "สปช.", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ (พื้นฐานแฝง)", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ (พื้นฐานแฝง)", "base70": 0.0, "req71": 573600.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 573600.0}, {"id": "PRD71-08", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 3,312,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 3312000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์เพื่อแก้ไขปัญหาแรงงาน การค้ามนุษย์ และการพัฒนาเพื่อยกระดับแรงงาน", "unit": "สปท.5", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 1500000.0, "req71": 3312000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 3312000.0}, {"id": "PRD71-11", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 200,000 บาท (งบ PR ของรัฐ/พื้นฐานแฝง)", "catSplits": {"งบดำเนินงาน": 200000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการสนับสนุนการประชาสัมพันธ์ภาครัฐ", "unit": "กสร.", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ (พื้นฐานแฝง)", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ (พื้นฐานแฝง)", "base70": 200000.0, "req71": 200000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 200000.0}, {"id": "PRD71-12", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,250,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 1250000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์รักษ์น้ำ รักษ์สิ่งแวดล้อมเพื่อสร้างคุณภาพชีวิตที่ดีอย่างยั่งยืน", "unit": "สปท.4", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 1250000.0, "req71": 1250000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1250000.0}, {"id": "PRD71-13", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,000,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 1000000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์เกษตรวิถีใหม่และเศรษฐกิจฐานราก", "unit": "สปท.1", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 1000000.0, "req71": 1000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1000000.0}, {"id": "PRD71-27", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 8,860,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 8860000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์การจัดการปัญหาฝุ่นละออง PM 2.5", "unit": "สปท.3", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 1000000.0, "req71": 8860000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 8860000.0}, {"id": "PRD71-30", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,200,000 บาท (งบ PR ของรัฐ/พื้นฐานแฝง)", "catSplits": {"งบดำเนินงาน": 1200000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์สร้างการรับรู้ผ่านสื่อกิจกรรม", "unit": "กสก.", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ (พื้นฐานแฝง)", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ (พื้นฐานแฝง)", "base70": 1200000.0, "req71": 1200000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1200000.0}, {"id": "PRD71-31", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 2,030,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 2030000}, "subplanCode": "T", "subplan": "T | แผนย่อยที่ 6 : ขับเคลื่อนสู่องค์กรสมรรถนะสูงยุคดิจิทัล", "name": "โครงการสื่อสารองค์การกรมประชาสัมพันธ์", "unit": "สลก.", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 2030000.0, "req71": 2030000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 2030000.0}, {"id": "PRD71-34", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 2,000,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 2000000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการประชาสัมพันธ์เพื่อสร้างภาพลักษณ์ (Image and Branding) ด้านการท่องเที่ยวเชิงธุรกิจของไทย", "unit": "กตป.", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 1090000.0, "req71": 2000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 2000000.0}];
 
 let projects = JSON.parse(JSON.stringify(EMBEDDED_PROJECTS));
+let backupProjects = JSON.parse(JSON.stringify(EMBEDDED_BACKUP));
 let activeTab = 'strategy';
-let comparisonMode = false; // Default FALSE: No comparison shown until adjustments exist or user turns it on!
+let comparisonMode = false;
 let charts = {};
 
 const SUBPLAN_COLORS = {
@@ -447,7 +529,7 @@ function escapeHtml(str) {
 }
 
 // ============================================================================
-// 2. COMPARISON MODE TOGGLE (HIDE VS SHOW ADJUSTMENT & CUT COLUMNS)
+// 2. COMPARISON MODE TOGGLE
 // ============================================================================
 function setComparisonMode(enabled) {
   comparisonMode = !!enabled;
@@ -461,7 +543,7 @@ function setComparisonMode(enabled) {
     btn.className = 'bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-4 py-2 rounded-xl shadow transition flex items-center gap-2';
     lbl.textContent = 'ปิดโหมดเปรียบเทียบ (ดูเฉพาะคำขอตั้งต้น)';
     ceilBox.classList.remove('hidden');
-    toolbar.classList.remove('hidden');
+    if (activeTab !== 'backup') toolbar.classList.remove('hidden');
     modeBadge.textContent = 'โหมดเปรียบเทียบ / จำลองตัดงบเปิดอยู่';
     modeBadge.className = 'bg-rose-400/25 text-rose-100 border border-rose-300/40 px-2.5 py-0.5 rounded-full';
 
@@ -494,7 +576,7 @@ function setComparisonMode(enabled) {
     document.getElementById('bureauPie1Sub').textContent = 'ยอดงบประมาณที่ขอรับจัดสรร 2571';
     document.getElementById('crossTabTitle').textContent = 'ตารางสรุปไขว้ : แผนงานตาม พ.ร.บ. × หมวดงบประมาณ (ยอดขอรับจัดสรร 2571)';
     document.getElementById('unitChartSub').textContent = 'ยอดงบประมาณที่ขอรับจัดสรร 2571 (ล้านบาท)';
-    document.getElementById('tableHelpText').innerHTML = 'แสดงรายละเอียดครบทุกคอลัมน์รวมถึงช่อง <strong class="text-purple-800">“หมายเหตุ”</strong> (พิมพ์แก้ไขหมายเหตุในตารางและส่งออกเป็น CSV กลับเข้า Google Sheet ได้)';
+    document.getElementById('tableHelpText').innerHTML = 'แสดงรายละเอียดครบทุกคอลัมน์รวมถึงช่อง <strong class="text-purple-800">“หมายเหตุ”</strong> (สามารถแก้ไขหมายเหตุในตารางและส่งออกเป็น CSV กลับเข้า Google Sheet ได้)';
   }
   renderAll();
 }
@@ -504,7 +586,7 @@ function toggleComparisonMode() {
 }
 
 // ============================================================================
-// 3. INITIALIZE DROPDOWN FILTERS
+// 3. DROPDOWN FILTERS
 // ============================================================================
 function populateFilterDropdowns() {
   const subplans = [...new Set(projects.map(p => p.subplan))].sort();
@@ -537,7 +619,7 @@ function clearAllFilters() {
 }
 
 // ============================================================================
-// 4. GOOGLE SHEETS LIVE SYNC (REPLACES EMBEDDED DATA 100%)
+// 4. GOOGLE SHEETS LIVE SYNC (FETCHES BOTH MASTER & BACKUP SHEETS)
 // ============================================================================
 function extractSheetId(input) {
   const trimmed = (input || '').trim();
@@ -557,53 +639,15 @@ function copyShareableLink() {
   const baseUrl = window.location.href.split('?')[0];
   const shareUrl = `${baseUrl}?sheet=${sheetId}`;
   navigator.clipboard.writeText(shareUrl).then(() => {
-    alert('คัดลอกลิงก์เว็บที่ผูก Sheet ID เรียบร้อยแล้ว! เมื่อส่งลิงก์นี้ให้ผู้บริหารหรือเปิดเครื่องอื่น ระบบจะซิงก์ชีตของคุณให้อัตโนมัติทันที');
+    alert('คัดลอกลิงก์เว็บที่ผูก Sheet ID เรียบร้อยแล้ว! เมื่อเปิดลิงก์นี้ระบบจะดึงข้อมูลทั้งชีตหลักและชีต Backup ให้อัตโนมัติ');
   }).catch(() => {
     prompt('คัดลอกลิงก์ด้านล่างนี้เพื่อแชร์:', shareUrl);
   });
 }
 
-function syncFromGoogleSheet(isSilent = false) {
-  const rawInput = document.getElementById('gsUrlInput').value;
-  const sheetId = extractSheetId(rawInput);
-  if (!sheetId) {
-    if (!isSilent) alert('กรุณาวาง URL ของ Google Sheet หรือ Sheet ID ให้ถูกต้องครับ');
-    return;
-  }
-  localStorage.setItem('prd71_gs_url', rawInput);
-  window._isSilentSync = isSilent;
-
-  const btn = document.getElementById('syncBtn');
-  btn.textContent = 'กำลังดึงข้อมูล...';
-  btn.disabled = true;
-
-  const sheetName = encodeURIComponent('MASTER_งบประมาณ_2571');
-  const script = document.createElement('script');
-  script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json;responseHandler:handleGvizResponse&sheet=${sheetName}`;
-  script.onerror = () => {
-    if (!isSilent) {
-      alert('ไม่สามารถเชื่อมต่อ Google Sheet ได้ กรุณาตรวจสอบว่าเปิดแชร์สิทธิ์เป็น "ทุกคนที่มีลิงก์สามารถดูได้" และมีแท็บชื่อ MASTER_งบประมาณ_2571');
-    }
-    btn.textContent = 'ซิงก์ชีตสด';
-    btn.disabled = false;
-  };
-  document.body.appendChild(script);
-}
-
-window.handleGvizResponse = function(response) {
-  const btn = document.getElementById('syncBtn');
-  btn.textContent = 'ซิงก์ชีตสด';
-  btn.disabled = false;
-
-  if (!response || response.status !== 'ok') {
-    if (!window._isSilentSync) alert('เกิดข้อผิดพลาดในการอ่านข้อมูลจาก Google Sheet');
-    return;
-  }
-
-  const rows = response.table.rows;
+function parseGvizRows(rows) {
   const parsed = [];
-  let hasAnySheetAdjustment = false;
-
+  let hasAdj = false;
   rows.forEach((r, i) => {
     const c = r.c || [];
     const getVal = (idx) => (c[idx] && c[idx].v !== null && c[idx].v !== undefined) ? c[idx].v : '';
@@ -611,7 +655,7 @@ window.handleGvizResponse = function(response) {
 
     const id = String(getVal(0)).trim();
     const name = String(getVal(6)).trim();
-    if (!name || id === 'รวมทั้งหมด' || id === 'รหัสโครงการ') return;
+    if (!name || id === 'รวมทั้งหมด' || id.startsWith('รวมทั้งสิ้น') || id === 'รหัสโครงการ') return;
 
     const subplan = String(getVal(5)).trim();
     const spCode = subplan.charAt(0) || 'M';
@@ -622,10 +666,7 @@ window.handleGvizResponse = function(response) {
     const v3 = (c[14] && typeof c[14].v === 'number') ? c[14].v : null;
     const sheetActiveVal = (c[15] && typeof c[15].v === 'number') ? c[15].v : (v3 ?? v2 ?? v1);
 
-    if (sheetActiveVal !== null && sheetActiveVal !== undefined) {
-      hasAnySheetAdjustment = true;
-    }
-
+    if (sheetActiveVal !== null && sheetActiveVal !== undefined) hasAdj = true;
     const effectiveVal = (sheetActiveVal !== null && sheetActiveVal !== undefined) ? sheetActiveVal : req71;
 
     let catSplits = {};
@@ -658,19 +699,69 @@ window.handleGvizResponse = function(response) {
       simBudget: effectiveVal
     });
   });
+  return { parsed, hasAdj };
+}
 
+function syncFromGoogleSheet(isSilent = false) {
+  const rawInput = document.getElementById('gsUrlInput').value;
+  const sheetId = extractSheetId(rawInput);
+  if (!sheetId) {
+    if (!isSilent) alert('กรุณาวาง URL ของ Google Sheet หรือ Sheet ID ให้ถูกต้องครับ');
+    return;
+  }
+  localStorage.setItem('prd71_gs_url', rawInput);
+  window._isSilentSync = isSilent;
+
+  const btn = document.getElementById('syncBtn');
+  btn.textContent = 'กำลังดึงข้อมูล...';
+  btn.disabled = true;
+
+  // 1. Fetch MASTER_งบประมาณ_2571
+  const sMaster = document.createElement('script');
+  sMaster.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json;responseHandler:handleMasterResponse&sheet=${encodeURIComponent('MASTER_งบประมาณ_2571')}`;
+  sMaster.onerror = () => {
+    if (!isSilent) alert('ไม่สามารถเชื่อมต่อ Google Sheet ได้ กรุณาตรวจสอบสิทธิ์การแชร์ ("ทุกคนที่มีลิงก์สามารถดูได้")');
+    btn.textContent = 'ซิงก์ชีตสด';
+    btn.disabled = false;
+  };
+  document.body.appendChild(sMaster);
+
+  // 2. Fetch 4_Backup_งบPRของรัฐ
+  const sBackup = document.createElement('script');
+  sBackup.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json;responseHandler:handleBackupResponse&sheet=${encodeURIComponent('4_Backup_งบPRของรัฐ')}`;
+  document.body.appendChild(sBackup);
+}
+
+window.handleMasterResponse = function(response) {
+  const btn = document.getElementById('syncBtn');
+  btn.textContent = 'ซิงก์ชีตสด';
+  btn.disabled = false;
+
+  if (!response || response.status !== 'ok') {
+    if (!window._isSilentSync) alert('เกิดข้อผิดพลาดในการอ่านแท็บ MASTER_งบประมาณ_2571');
+    return;
+  }
+
+  const { parsed, hasAdj } = parseGvizRows(response.table.rows);
   if (parsed.length > 0) {
-    // Replace embedded dataset 100% with live Google Sheet rows!
     projects = parsed;
-    document.getElementById('dataSourceBadge').textContent = `ซิงก์สดจาก Google Sheet (${projects.length} โครงการ)`;
+    document.getElementById('dataSourceBadge').textContent = `ซิงก์สดจากชีต: ${projects.length} โครงการหลัก (+${backupProjects.length} Backup)`;
     populateFilterDropdowns();
-    // Auto-enable comparison mode ONLY if the sheet actually has adjustment numbers entered!
-    setComparisonMode(hasAnySheetAdjustment);
+    setComparisonMode(hasAdj);
     if (!window._isSilentSync) {
-      alert(`ซิงก์ข้อมูลจาก Google Sheet สำเร็จ! โหลดทั้งหมด ${projects.length} โครงการ (แทนที่ข้อมูลตั้งต้นเรียบร้อย)`);
+      alert(`ซิงก์ข้อมูลสำเร็จ! โหลด ${projects.length} โครงการหลัก (และ ${backupProjects.length} รายการในชีต Backup)`);
     }
-  } else {
-    if (!window._isSilentSync) alert('ไม่พบรายการโครงการในแท็บ MASTER_งบประมาณ_2571');
+  }
+};
+
+window.handleBackupResponse = function(response) {
+  if (!response || response.status !== 'ok') return;
+  const { parsed } = parseGvizRows(response.table.rows);
+  if (parsed.length > 0) {
+    backupProjects = parsed;
+    document.getElementById('dataSourceBadge').textContent = `ซิงก์สดจากชีต: ${projects.length} โครงการหลัก (+${backupProjects.length} Backup)`;
+    document.getElementById('backupTabLabel').textContent = `4. ข้อมูลสำรอง : งบ PR ของรัฐ (${backupProjects.length} โครงการ)`;
+    renderBackupView();
   }
 };
 
@@ -678,8 +769,10 @@ function resetToEmbeddedData() {
   localStorage.removeItem('prd71_gs_url');
   document.getElementById('gsUrlInput').value = '';
   projects = JSON.parse(JSON.stringify(EMBEDDED_PROJECTS));
+  backupProjects = JSON.parse(JSON.stringify(EMBEDDED_BACKUP));
   document.getElementById('versionSelect').value = 'req71';
-  document.getElementById('dataSourceBadge').textContent = 'ข้อมูลตั้งต้นจากไฟล์คำของบ 2571 (37 โครงการ)';
+  document.getElementById('dataSourceBadge').textContent = 'ข้อมูลตั้งต้น: 27 โครงการหลัก (+10 Backup)';
+  document.getElementById('backupTabLabel').textContent = `4. ข้อมูลสำรอง : งบ PR ของรัฐ (${backupProjects.length} โครงการ)`;
   populateFilterDropdowns();
   setComparisonMode(false);
 }
@@ -727,13 +820,16 @@ function updateProjectNote(id, newNote) {
   if (p) p.note = newNote;
 }
 
+function updateBackupNote(id, newNote) {
+  const p = backupProjects.find(x => x.id === id);
+  if (p) p.note = newNote;
+}
+
 function toggleProjectActive(id) {
   const p = projects.find(x => x.id === id);
   if (!p) return;
   p.active = !p.active;
-  if (p.active && p.simBudget === 0) {
-    p.simBudget = p.req71;
-  }
+  if (p.active && p.simBudget === 0) p.simBudget = p.req71;
   renderAll();
 }
 
@@ -793,7 +889,7 @@ function simResetAll() {
 }
 
 // ============================================================================
-// 6. FILTERING & RENDERING PIPELINE
+// 6. FILTERING & TAB SWITCHING
 // ============================================================================
 function getFilteredProjects() {
   const fSp = document.getElementById('filterSubplan').value;
@@ -819,7 +915,6 @@ function getFilteredProjects() {
   });
 }
 
-// In Baseline mode (comparisonMode = false), effective budget is simply req71
 function getDisplayBudget(p) {
   if (!comparisonMode) return p.req71;
   return p.active ? p.simBudget : 0;
@@ -827,20 +922,37 @@ function getDisplayBudget(p) {
 
 function switchContextTab(tab) {
   activeTab = tab;
-  ['strategy', 'bureau', 'unit'].forEach(t => {
+  const isBackup = (tab === 'backup');
+
+  // Toggle visibility of main filter/KPI/table vs backup view
+  document.getElementById('globalFilterSection').classList.toggle('hidden', isBackup);
+  document.getElementById('mainKpiSection').classList.toggle('hidden', isBackup);
+  document.getElementById('mainTableSection').classList.toggle('hidden', isBackup);
+  document.getElementById('quickSimToolbar').classList.toggle('hidden', isBackup || !comparisonMode);
+
+  ['strategy', 'bureau', 'unit', 'backup'].forEach(t => {
     const btn = document.getElementById('tabBtn' + t.charAt(0).toUpperCase() + t.slice(1));
     const view = document.getElementById('view' + t.charAt(0).toUpperCase() + t.slice(1));
-    if (t === tab) {
-      btn.className = 'tab-active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2';
-      view.classList.remove('hidden');
+    if (t === 'backup') {
+      btn.className = (t === tab)
+        ? 'tab-backup-active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2'
+        : 'tab-backup-inactive px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2';
     } else {
-      btn.className = 'tab-inactive px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2';
-      view.classList.add('hidden');
+      btn.className = (t === tab)
+        ? 'tab-active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2'
+        : 'tab-inactive px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2';
     }
+    if (t === tab) view.classList.remove('hidden');
+    else view.classList.add('hidden');
   });
-  renderCharts();
+
+  if (isBackup) renderBackupView();
+  else renderCharts();
 }
 
+// ============================================================================
+// 7. RENDERING MAIN VIEWS & CHARTS
+// ============================================================================
 function renderAll() {
   const filtered = getFilteredProjects();
   renderKPIs(filtered);
@@ -848,15 +960,20 @@ function renderAll() {
   renderBureauCrossTab(filtered);
   renderUnitSummary(filtered);
   renderProjectTable(filtered);
-  renderCharts(filtered);
+  renderBackupView();
+  if (activeTab !== 'backup') renderCharts(filtered);
 }
 
 function renderKPIs(list) {
   const reqSum = list.reduce((s, p) => s + p.req71, 0);
   const base70Sum = list.reduce((s, p) => s + p.base70, 0);
 
+  const s1Sum = list.filter(p => p.source === '1_งบพื้นฐาน').reduce((s, p) => s + getDisplayBudget(p), 0);
+  const s2Sum = list.filter(p => p.source === '2_งบ_PR').reduce((s, p) => s + getDisplayBudget(p), 0);
+
   document.getElementById('kpiCountBadge').textContent = `${list.length} โครงการ`;
   document.getElementById('kpiReqTotal').textContent = fmt(reqSum);
+  document.getElementById('kpiSourceSplitSub').textContent = `งบพื้นฐาน: ${fmt(s1Sum)} | โครงการ PR: ${fmt(s2Sum)}`;
 
   document.getElementById('kpiBase70Total').textContent = fmt(base70Sum);
   const refBudget = comparisonMode ? list.reduce((s, p) => s + getDisplayBudget(p), 0) : reqSum;
@@ -865,7 +982,6 @@ function renderKPIs(list) {
   document.getElementById('kpiVs70Pct').textContent = `${diff70 >= 0 ? '+' : ''}${pct70.toFixed(1)}%`;
   document.getElementById('kpiVs70Diff').textContent = `${comparisonMode ? 'ส่วนต่างหลังปรับลดจากปี 70' : 'ส่วนต่างคำขอ 71 จากปี 70'}: ${diff70 >= 0 ? '+' : ''}${fmt(diff70)} บาท`;
 
-  // Baseline Mode Card 3 (New vs Continuing)
   const newItems = list.filter(p => p.isNew);
   const contItems = list.filter(p => !p.isNew);
   const newSum = newItems.reduce((s, p) => s + p.req71, 0);
@@ -874,7 +990,6 @@ function renderKPIs(list) {
   document.getElementById('kpiNewTotal').textContent = fmt(newSum);
   document.getElementById('kpiContSummary').textContent = `โครงการต่อเนื่อง ${contItems.length} โครงการ (${fmt(contSum)} บาท)`;
 
-  // Comparison Mode Cards 3 & 4
   if (comparisonMode) {
     const simSum = list.reduce((s, p) => s + getDisplayBudget(p), 0);
     const cutSum = reqSum - simSum;
@@ -1139,6 +1254,9 @@ function renderProjectTable(list) {
     const isReduced = comparisonMode && (p.active && dispVal < p.req71);
     const rowBg = isDropped ? 'bg-rose-50/70 text-slate-400' : (isReduced ? 'bg-amber-50/50' : 'bg-white hover:bg-slate-50');
     const code = p.subplanCode || 'M';
+    const srcBadgeClass = p.source === '2_งบ_PR'
+      ? 'bg-purple-100 text-purple-800 font-semibold'
+      : 'bg-slate-100 text-slate-600';
 
     const noteInputHtml = `
       <input type="text" value="${escapeHtml(p.note)}" onchange="updateProjectNote('${p.id}', this.value)"
@@ -1157,7 +1275,7 @@ function renderProjectTable(list) {
           <td class="py-2.5 px-3">
             <div class="font-semibold ${isDropped ? 'line-through text-slate-400' : 'text-slate-900'}">${escapeHtml(p.name)}</div>
             <div class="flex flex-wrap items-center gap-1.5 mt-1">
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${escapeHtml(p.source)}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded ${srcBadgeClass}">${escapeHtml(p.source)}</span>
               ${p.isNew ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">โครงการใหม่ (New)</span>' : ''}
             </div>
           </td>
@@ -1197,7 +1315,7 @@ function renderProjectTable(list) {
           <td class="py-2.5 px-3">
             <div class="font-semibold text-slate-900">${escapeHtml(p.name)}</div>
             <div class="flex flex-wrap items-center gap-1.5 mt-1">
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${escapeHtml(p.source)}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded ${srcBadgeClass}">${escapeHtml(p.source)}</span>
               ${p.isNew ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">โครงการใหม่ (New)</span>' : ''}
             </div>
           </td>
@@ -1224,7 +1342,102 @@ function renderProjectTable(list) {
 }
 
 // ============================================================================
-// 7. CHART.JS RENDERING (ADAPTS TO COMPARISON MODE)
+// 8. RENDER BACKUP TAB (4_Backup_งบPRของรัฐ)
+// ============================================================================
+function renderBackupView() {
+  const tot71 = backupProjects.reduce((s, p) => s + p.req71, 0);
+  const tot70 = backupProjects.reduce((s, p) => s + p.base70, 0);
+
+  document.getElementById('backupCountSpan').textContent = backupProjects.length;
+  document.getElementById('backupTotalAmount').textContent = fmt(tot71);
+  document.getElementById('backupBase70Amount').textContent = fmt(tot70);
+
+  // Subplan summary for backup
+  const order = ['I', 'M', 'P', 'A', 'C', 'T'];
+  const spList = [...new Set(backupProjects.map(p => p.subplan))].sort((a, b) => order.indexOf(a.charAt(0)) - order.indexOf(b.charAt(0)));
+  const spBody = document.getElementById('backupSubplanBody');
+  spBody.innerHTML = spList.map(sp => {
+    const items = backupProjects.filter(p => p.subplan === sp);
+    const b70 = items.reduce((s, p) => s + p.base70, 0);
+    const r71 = items.reduce((s, p) => s + p.req71, 0);
+    const code = sp.charAt(0);
+    return `
+      <tr class="hover:bg-slate-50">
+        <td class="py-2 px-3 font-semibold text-slate-800 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full inline-block shrink-0" style="background:${SUBPLAN_COLORS[code] || '#475569'}"></span>
+          <span>${escapeHtml(sp)}</span>
+        </td>
+        <td class="py-2 px-2 text-center">${items.length}</td>
+        <td class="py-2 px-3 text-right text-slate-500">${fmt(b70)}</td>
+        <td class="py-2 px-3 text-right font-bold text-slate-900">${fmt(r71)}</td>
+      </tr>
+    `;
+  }).join('') + `
+    <tr class="bg-slate-100 font-bold text-slate-900">
+      <td class="py-2 px-3">รวมชุด Backup ทั้งหมด (ไม่รวมในยอด Master)</td>
+      <td class="py-2 px-2 text-center">${backupProjects.length}</td>
+      <td class="py-2 px-3 text-right">${fmt(tot70)}</td>
+      <td class="py-2 px-3 text-right">${fmt(tot71)}</td>
+    </tr>
+  `;
+
+  // Backup detailed rows
+  const tbody = document.getElementById('backupTableBody');
+  tbody.innerHTML = backupProjects.map(p => {
+    const code = p.subplanCode || 'M';
+    return `
+      <tr class="bg-white hover:bg-slate-50">
+        <td class="py-2.5 px-2.5 font-mono text-[11px] font-bold text-slate-600">${escapeHtml(p.id)}</td>
+        <td class="py-2.5 px-3 font-semibold text-slate-900">${escapeHtml(p.name)}</td>
+        <td class="py-2.5 px-2.5 text-center">
+          <span class="inline-block bg-slate-200 text-slate-800 font-bold text-[11px] px-2 py-0.5 rounded-md">${escapeHtml(p.unit)}</span>
+        </td>
+        <td class="py-2.5 px-2.5">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-800">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${SUBPLAN_COLORS[code] || '#475569'}"></span>
+            <span>${escapeHtml(p.subplan)}</span>
+          </span>
+        </td>
+        <td class="py-2.5 px-3">
+          <input type="text" value="${escapeHtml(p.note)}" onchange="updateBackupNote('${p.id}', this.value)"
+            class="w-full text-[11px] px-2 py-1 rounded border border-slate-300 bg-slate-50 text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-500" />
+        </td>
+        <td class="py-2.5 px-2.5 text-right text-slate-500">${fmt(p.base70)}</td>
+        <td class="py-2.5 px-3 text-right font-bold text-slate-900 bg-slate-100/70">${fmt(p.req71)}</td>
+      </tr>
+    `;
+  }).join('');
+
+  // Backup Pie Chart
+  if (activeTab === 'backup') {
+    if (charts.backupPie) charts.backupPie.destroy();
+    const labels = spList.map(s => s.split(':')[0].trim());
+    const dataVals = spList.map(sp => backupProjects.filter(p => p.subplan === sp).reduce((s, p) => s + p.req71, 0));
+    const colors = spList.map(sp => SUBPLAN_COLORS[sp.charAt(0)] || '#475569');
+    charts.backupPie = new Chart(document.getElementById('chartBackupPie'), {
+      type: 'doughnut',
+      data: {
+        labels: labels,
+        datasets: [{ data: dataVals, backgroundColor: colors, borderWidth: 2, borderColor: '#fff' }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { font: { family: 'Noto Sans Thai', size: 11 } } },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => ` ${ctx.label}: ${fmt(ctx.parsed || 0)} บาท`
+            }
+          }
+        }
+      }
+    });
+  }
+}
+
+// ============================================================================
+// 9. MAIN CHARTS RENDERING
 // ============================================================================
 function renderCharts(filteredList) {
   const list = filteredList || getFilteredProjects();
@@ -1248,9 +1461,7 @@ function renderCharts(filteredList) {
       responsive: true,
       maintainAspectRatio: false,
       onClick: (evt, elems) => {
-        if (elems.length > 0) {
-          toggleSubplanFilter(allSubplans[elems[0].index]);
-        }
+        if (elems.length > 0) toggleSubplanFilter(allSubplans[elems[0].index]);
       },
       plugins: {
         legend: { position: 'bottom', labels: { font: { family: 'Noto Sans Thai', size: 11 } } },
@@ -1268,7 +1479,6 @@ function renderCharts(filteredList) {
     }
   });
 
-  // Bar datasets: 2 bars when comparisonMode=false, 3 bars when comparisonMode=true
   const barDatasets = [
     { label: 'ฐานปี 2570 (ล้านบาท)', data: spBaseData.map(v => +(v/1e6).toFixed(2)), backgroundColor: '#cbd5e1', borderRadius: 4 },
     { label: 'ขอรับจัดสรร 2571 (ล้านบาท)', data: spReqData.map(v => +(v/1e6).toFixed(2)), backgroundColor: '#7c3aed', borderRadius: 4 }
@@ -1292,7 +1502,6 @@ function renderCharts(filteredList) {
     }
   });
 
-  // Act Plan Pie
   const actPlans = [...new Set(projects.map(p => p.actPlan))];
   const actData = actPlans.map(ap => list.filter(p => p.actPlan === ap).reduce((s, p) => s + getDisplayBudget(p), 0));
   if (charts.actPlanPie) charts.actPlanPie.destroy();
@@ -1321,7 +1530,6 @@ function renderCharts(filteredList) {
     }
   });
 
-  // Category Pie
   const catTotals = { 'งบรายจ่ายอื่น': 0, 'งบดำเนินงาน': 0, 'งบเงินอุดหนุน': 0, 'งบลงทุน': 0 };
   list.forEach(p => {
     const splits = getCategorySplitsForProject(p);
@@ -1357,7 +1565,6 @@ function renderCharts(filteredList) {
     }
   });
 
-  // Unit Bar Chart
   const unitMap = {};
   list.forEach(p => {
     if (!unitMap[p.unit]) unitMap[p.unit] = { unit: p.unit, req: 0, sim: 0 };
@@ -1387,7 +1594,7 @@ function renderCharts(filteredList) {
 }
 
 // ============================================================================
-// 8. EXPORT TO CSV (INCLUDES UPDATED NOTES & OPTIONAL ADJUSTMENT)
+// 10. CSV EXPORTS (MAIN & BACKUP)
 // ============================================================================
 function exportSimulatedCSV() {
   const headers = comparisonMode
@@ -1407,17 +1614,28 @@ function exportSimulatedCSV() {
     }
   });
 
+  downloadCsv(headers, rows, comparisonMode ? 'ผลการปรับลดงบประมาณ_2571_IMPACT.csv' : 'บัญชีคำของบประมาณหลัก_2571_IMPACT.csv');
+}
+
+function exportBackupCSV() {
+  const headers = ['รหัสโครงการ', 'แหล่งงบต้นทาง', 'แผนงานตาม พ.ร.บ.', 'หมวดงบประมาณ', 'แผนย่อยตามแผนปฏิบัติราชการ 71', 'ชื่อโครงการ', 'หน่วยงานที่รับผิดชอบ', 'หมายเหตุ', 'ฐานงบประมาณปี 2570', 'วงเงินงบ PR ของรัฐ'];
+  const rows = backupProjects.map(p => [p.id, p.source, p.actPlan, p.budgetCat, p.subplan, p.name, p.unit, p.note, p.base70, p.req71]
+    .map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+  downloadCsv(headers, rows, 'Backup_งบPRของรัฐ_2571_IMPACT.csv');
+}
+
+function downloadCsv(headers, rows, filename) {
   const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
   const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = comparisonMode ? 'ผลการปรับลดงบประมาณ_2571_IMPACT.csv' : 'บัญชีคำของบประมาณ_2571_IMPACT_พร้อมหมายเหตุ.csv';
+  a.download = filename;
   a.click();
   URL.revokeObjectURL(url);
 }
 
-// Boot & Auto-Sync if URL parameter ?sheet=... or localStorage URL exists
+// Boot
 window.addEventListener('DOMContentLoaded', () => {
   const urlParams = new URLSearchParams(window.location.search);
   const querySheet = urlParams.get('sheet');
