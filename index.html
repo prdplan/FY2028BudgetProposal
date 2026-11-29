@@ -87,7 +87,7 @@
         </div>
       </div>
 
-      <!-- Right Action Controls -->
+      <!-- Right Action Controls (No link button to source sheet) -->
       <div class="flex items-center gap-2 shrink-0">
         <button id="toggleCompareBtn" onclick="toggleComparisonMode()"
           class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-purple-200 bg-purple-50 text-purple-900 hover:bg-purple-100 transition flex items-center gap-1.5">
@@ -95,17 +95,11 @@
           <span id="toggleCompareLabel">โหมดจำลองตัดงบ</span>
         </button>
 
-        <button onclick="syncFromGoogleSheet(false)" id="quickSyncBtn" title="ดึงข้อมูลล่าสุดจาก Google Sheet หลัก"
+        <button onclick="syncFromGoogleSheet(false)" id="quickSyncBtn" title="ดึงข้อมูลล่าสุดจากฐานข้อมูล"
           class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-purple-900 transition flex items-center gap-1.5 shadow-sm">
           <svg id="syncIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           <span id="syncBtnText">รีเฟรชข้อมูล</span>
         </button>
-
-        <a href="https://docs.google.com/spreadsheets/d/1f2Dcx06K5rT1BcvAfIqvjfgRye7gCiDKH6hjzmu_-eY/edit?usp=sharing" target="_blank" rel="noopener noreferrer"
-          title="เปิดไฟล์ Google Sheet ต้นทาง"
-          class="p-2 rounded-xl border border-slate-200 bg-white text-slate-500 hover:text-emerald-700 hover:border-emerald-200 hover:bg-emerald-50/50 transition hidden sm:inline-flex items-center justify-center">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-        </a>
       </div>
     </div>
   </header>
@@ -191,74 +185,80 @@
       </div>
     </section>
 
-    <!-- CLEAN EXECUTIVE KPI CARDS -->
-    <section id="mainKpiSection" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="card p-5">
-        <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
-          <span>รวมงบขอรับจัดสรร 2571</span>
-          <span id="kpiCountBadge" class="text-purple-800 font-semibold">0 รายการ</span>
+    <!-- EXECUTIVE KPI CARDS + PER-ACT-PLAN CARDS -->
+    <section id="mainKpiSection" class="space-y-4">
+      <!-- Top Row: 4 Summary KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card p-5">
+          <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+            <span>รวมงบขอรับจัดสรร 2571</span>
+            <span id="kpiCountBadge" class="text-purple-800 font-semibold">0 รายการ</span>
+          </div>
+          <div id="kpiReqTotal" class="text-2xl font-bold text-slate-900 num mt-2">0.00</div>
+          <div id="kpiSourceSplitSub" class="text-xs text-slate-400 mt-1.5 truncate">พื้นฐาน 0.00 • PR 0.00</div>
         </div>
-        <div id="kpiReqTotal" class="text-2xl font-bold text-slate-900 num mt-2">0.00</div>
-        <div id="kpiSourceSplitSub" class="text-xs text-slate-400 mt-1.5 truncate">พื้นฐาน 0.00 • PR 0.00</div>
+
+        <div class="card p-5">
+          <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+            <span>ฐานงบประมาณปี 2570</span>
+            <span id="kpiVs70Pct" class="text-amber-700 font-semibold">+0.0%</span>
+          </div>
+          <div id="kpiBase70Total" class="text-2xl font-bold text-slate-900 num mt-2">0.00</div>
+          <div id="kpiVs70Diff" class="text-xs text-slate-400 mt-1.5 truncate">ต่างจากปี 70: 0.00 บาท</div>
+        </div>
+
+        <div id="kpiCard3Baseline" class="card p-5">
+          <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+            <span>โครงการใหม่</span>
+            <span id="kpiNewBadge" class="text-indigo-700 font-semibold">0 โครงการ</span>
+          </div>
+          <div id="kpiNewTotal" class="text-2xl font-bold text-slate-900 num mt-2">0.00</div>
+          <div id="kpiContSummary" class="text-xs text-slate-400 mt-1.5 truncate">ต่อเนื่อง 0 รายการ (0.00)</div>
+        </div>
+
+        <div id="kpiCard3Compare" class="hidden card p-5 border-emerald-200 bg-emerald-50/30">
+          <div class="flex items-center justify-between text-xs text-emerald-800 font-semibold">
+            <span>งบหลังปรับลดปัจจุบัน</span>
+            <span id="kpiActiveCount">คงไว้ 0 รายการ</span>
+          </div>
+          <div id="kpiSimTotal" class="text-2xl font-bold text-emerald-700 num mt-2">0.00</div>
+          <div id="kpiCeilingStatus" class="text-xs text-slate-600 mt-1.5 truncate">เทียบเพดานกรอบวงเงิน...</div>
+        </div>
+
+        <div id="kpiCard4Baseline" class="card p-5 bg-slate-50/70 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+            <span>การปรับลดงบประมาณ</span>
+            <span class="text-slate-400">ยังไม่เริ่มตัดงบ</span>
+          </div>
+          <div class="text-sm font-semibold text-slate-700 mt-2">แสดงเฉพาะยอดคำขอตั้งต้น</div>
+          <button onclick="toggleComparisonMode()" class="mt-2 text-left text-xs font-bold text-purple-800 hover:text-purple-950 flex items-center gap-1">
+            <span>เปิดโหมดจำลองตัดงบ</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+
+        <div id="kpiCard4Compare" class="hidden card p-5 border-rose-200 bg-rose-50/30">
+          <div class="flex items-center justify-between text-xs text-rose-700 font-semibold">
+            <span>ยอดที่ปรับลดลงไป</span>
+            <span id="kpiCutPct">0.00%</span>
+          </div>
+          <div id="kpiCutTotal" class="text-2xl font-bold text-rose-600 num mt-2">0.00</div>
+          <div id="kpiCutCount" class="text-xs text-slate-500 mt-1.5 truncate">ตัดออก 0 • ปรับลด 0 รายการ</div>
+        </div>
       </div>
 
-      <div class="card p-5">
-        <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
-          <span>ฐานงบประมาณปี 2570</span>
-          <span id="kpiVs70Pct" class="text-amber-700 font-semibold">+0.0%</span>
-        </div>
-        <div id="kpiBase70Total" class="text-2xl font-bold text-slate-900 num mt-2">0.00</div>
-        <div id="kpiVs70Diff" class="text-xs text-slate-400 mt-1.5 truncate">ต่างจากปี 70: 0.00 บาท</div>
-      </div>
-
-      <div id="kpiCard3Baseline" class="card p-5">
-        <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
-          <span>โครงการใหม่</span>
-          <span id="kpiNewBadge" class="text-indigo-700 font-semibold">0 โครงการ</span>
-        </div>
-        <div id="kpiNewTotal" class="text-2xl font-bold text-slate-900 num mt-2">0.00</div>
-        <div id="kpiContSummary" class="text-xs text-slate-400 mt-1.5 truncate">ต่อเนื่อง 0 รายการ (0.00)</div>
-      </div>
-
-      <div id="kpiCard3Compare" class="hidden card p-5 border-emerald-200 bg-emerald-50/30">
-        <div class="flex items-center justify-between text-xs text-emerald-800 font-semibold">
-          <span>งบหลังปรับลดปัจจุบัน</span>
-          <span id="kpiActiveCount">คงไว้ 0 รายการ</span>
-        </div>
-        <div id="kpiSimTotal" class="text-2xl font-bold text-emerald-700 num mt-2">0.00</div>
-        <div id="kpiCeilingStatus" class="text-xs text-slate-600 mt-1.5 truncate">เทียบเพดานกรอบวงเงิน...</div>
-      </div>
-
-      <div id="kpiCard4Baseline" class="card p-5 bg-slate-50/70 flex flex-col justify-between">
-        <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
-          <span>การปรับลดงบประมาณ</span>
-          <span class="text-slate-400">ยังไม่เริ่มตัดงบ</span>
-        </div>
-        <div class="text-sm font-semibold text-slate-700 mt-2">แสดงเฉพาะยอดคำขอตั้งต้น</div>
-        <button onclick="toggleComparisonMode()" class="mt-2 text-left text-xs font-bold text-purple-800 hover:text-purple-950 flex items-center gap-1">
-          <span>เปิดโหมดจำลองตัดงบ</span>
-          <span>&rarr;</span>
-        </button>
-      </div>
-
-      <div id="kpiCard4Compare" class="hidden card p-5 border-rose-200 bg-rose-50/30">
-        <div class="flex items-center justify-between text-xs text-rose-700 font-semibold">
-          <span>ยอดที่ปรับลดลงไป</span>
-          <span id="kpiCutPct">0.00%</span>
-        </div>
-        <div id="kpiCutTotal" class="text-2xl font-bold text-rose-600 num mt-2">0.00</div>
-        <div id="kpiCutCount" class="text-xs text-slate-500 mt-1.5 truncate">ตัดออก 0 • ปรับลด 0 รายการ</div>
-      </div>
+      <!-- Second Row: Individual Act Plan Cards with Budget Category Breakdowns -->
+      <div id="actPlanCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5"></div>
     </section>
 
     <!-- SEGMENTED NAVIGATION BAR -->
     <nav class="flex flex-wrap items-center justify-between gap-3">
       <div class="inline-flex flex-wrap gap-1 p-1 bg-white border border-slate-200 rounded-xl shadow-sm">
         <button id="tabBtnBureau" onclick="switchContextTab('bureau')" class="nav-pill-active px-3.5 py-2 rounded-lg text-xs font-semibold transition">
-          บริบทสำนักงบประมาณ (แผนงาน / หมวดงบ)
+          แผนงาน / หมวดงบ
         </button>
         <button id="tabBtnStrategy" onclick="switchContextTab('strategy')" class="nav-pill-inactive px-3.5 py-2 rounded-lg text-xs font-semibold transition">
-          บริบทแผนกรมฯ (IMPACT)
+          แผนกรมฯ (IMPACT)
         </button>
         <button id="tabBtnUnit" onclick="switchContextTab('unit')" class="nav-pill-inactive px-3.5 py-2 rounded-lg text-xs font-semibold transition">
           รายหน่วยงาน
@@ -277,32 +277,19 @@
     </nav>
 
     <!-- =================================================================== -->
-    <!-- VIEW 1 (DEFAULT MAIN PAGE): BUDGET BUREAU VIEW                      -->
+    <!-- VIEW 1 (DEFAULT MAIN PAGE):                                         -->
+    <!-- Order:                                                              -->
+    <!--   1. แผนงานตาม พ.ร.บ. แยกตามหมวดงบ (Cross-Tab Table)              -->
+    <!--   2. ตารางรายละเอียดโครงการหลัก พ.ศ. 2571 (Main Table)            -->
+    <!--   3. จัดอันดับงบประมาณรายโครงการ/รายการ (สูงสุด -> ต่ำสุด) Top 15  -->
+    <!--   4. พายชาร์ต 2 กราฟ (At the very bottom)                          -->
     <!-- =================================================================== -->
     <div id="viewBureau" class="space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="card p-6">
-          <h3 class="text-sm font-bold text-slate-900">สัดส่วนตาม “แผนงานตาม พ.ร.บ.”</h3>
-          <p id="bureauPie1Sub" class="text-xs text-slate-400 mt-0.5 mb-4">ยอดงบประมาณที่ขอรับจัดสรร 2571 (คลิกชิ้นกราฟเพื่อฟิลเตอร์)</p>
-          <div class="relative h-[270px]">
-            <canvas id="chartActPlanPie"></canvas>
-          </div>
-        </div>
-
-        <div class="card p-6">
-          <h3 class="text-sm font-bold text-slate-900">สัดส่วนตาม “หมวดงบประมาณ”</h3>
-          <p class="text-xs text-slate-400 mt-0.5 mb-4">แยกยอดย่อยครบทุกหมวดงบประมาณ (คลิกชิ้นกราฟเพื่อฟิลเตอร์)</p>
-          <div class="relative h-[270px]">
-            <canvas id="chartCatPie"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- Cross-Tab Summary Table -->
+      <!-- 1. Cross-Tab Summary Table (Renamed: แผนงานตาม พ.ร.บ. แยกตามหมวดงบ) -->
       <div class="card overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h3 id="crossTabTitle" class="text-sm font-bold text-slate-900">ตารางสรุปไขว้ : แผนงานตาม พ.ร.บ. × หมวดงบประมาณ (ยอดขอรับจัดสรร 2571)</h3>
-          <span class="text-xs text-slate-400">คลิกชื่อแผนงานเพื่อกรองตารางด้านล่าง</span>
+          <h3 id="crossTabTitle" class="text-sm font-bold text-slate-900">แผนงานตาม พ.ร.บ. แยกตามหมวดงบ</h3>
+          <span class="text-xs text-slate-400">คลิกชื่อแผนงานเพื่อกรองข้อมูล</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-left border-collapse">
@@ -312,7 +299,10 @@
         </div>
       </div>
 
-      <!-- Ranked Horizontal Bar Chart (Default Top 15, End-of-Bar Labels, Hover Tooltip with 70 & 71) -->
+      <!-- 2. Main Project Table Slot (Moved right here in viewBureau!) -->
+      <div id="bureauTableSlot"></div>
+
+      <!-- 3. Ranked Horizontal Bar Chart (Default Top 15, Moved before Pie Charts!) -->
       <div class="card p-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
@@ -337,6 +327,25 @@
 
         <div id="rankedBarContainer" class="relative w-full" style="height: 480px;">
           <canvas id="chartBureauRankedBar"></canvas>
+        </div>
+      </div>
+
+      <!-- 4. Pie Charts (Moved to the very bottom!) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card p-6">
+          <h3 class="text-sm font-bold text-slate-900">สัดส่วนตาม “แผนงานตาม พ.ร.บ.”</h3>
+          <p id="bureauPie1Sub" class="text-xs text-slate-400 mt-0.5 mb-4">ยอดงบประมาณที่ขอรับจัดสรร 2571 (คลิกชิ้นกราฟเพื่อฟิลเตอร์)</p>
+          <div class="relative h-[270px]">
+            <canvas id="chartActPlanPie"></canvas>
+          </div>
+        </div>
+
+        <div class="card p-6">
+          <h3 class="text-sm font-bold text-slate-900">สัดส่วนตาม “หมวดงบประมาณ”</h3>
+          <p class="text-xs text-slate-400 mt-0.5 mb-4">แยกยอดย่อยครบทุกหมวดงบประมาณ (คลิกชิ้นกราฟเพื่อฟิลเตอร์)</p>
+          <div class="relative h-[270px]">
+            <canvas id="chartCatPie"></canvas>
+          </div>
         </div>
       </div>
     </div>
@@ -375,6 +384,8 @@
           </table>
         </div>
       </div>
+
+      <div id="strategyTableSlot"></div>
     </div>
 
     <!-- =================================================================== -->
@@ -402,6 +413,8 @@
           </div>
         </div>
       </div>
+
+      <div id="unitTableSlot"></div>
     </div>
 
     <!-- =================================================================== -->
@@ -415,12 +428,11 @@
             <span id="tableRowCounter" class="text-xs font-semibold bg-purple-100 text-purple-900 px-2.5 py-0.5 rounded-full">0 รายการ</span>
           </h3>
           <p id="tableHelpText" class="text-xs text-slate-400 mt-0.5">
-            บริบทสำนักงบประมาณ : เรียงตามแผนงาน พ.ร.บ. (พื้นฐาน → ยุทธศาสตร์ปรับเปลี่ยน → ยุทธศาสตร์ จชต. → ยุทธศาสตร์สูงวัย → บุคลากรภาครัฐ) และแสดงหมวดงบ + หน่วยงานใต้ชื่อโครงการ
+            เรียงตามแผนงาน พ.ร.บ. (พื้นฐาน → ยุทธศาสตร์ปรับเปลี่ยน → ยุทธศาสตร์ จชต. → ยุทธศาสตร์สูงวัย → บุคลากรภาครัฐ) และแสดงหมวดงบ + หน่วยงานใต้ชื่อโครงการ
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Dedicated Project Name Search Box inside Table Section -->
           <div class="relative">
             <input id="tableSearchInput" type="text" oninput="syncSearchInputs('table', this.value)" placeholder="ค้นหาชื่อโครงการในตาราง..."
               class="text-xs bg-slate-50 border border-slate-200 focus:border-purple-400 rounded-xl pl-8 pr-7 py-2 w-60 sm:w-68 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 transition" />
@@ -434,11 +446,11 @@
           <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-0.5">
             <button id="tblModeBureauBtn" onclick="setTableContextMode('bureau')"
               class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-purple-900 shadow-sm transition">
-              บริบทสำนักงบประมาณ
+              แผนงาน / หมวดงบ
             </button>
             <button id="tblModePrdBtn" onclick="setTableContextMode('prd')"
               class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">
-              บริบทแผนกรมฯ (IMPACT)
+              แผนกรมฯ (IMPACT)
             </button>
           </div>
 
@@ -547,7 +559,7 @@ let projects = JSON.parse(JSON.stringify(EMBEDDED_PROJECTS));
 let backupProjects = JSON.parse(JSON.stringify(EMBEDDED_BACKUP));
 let activeTab = 'bureau';
 let tableContextMode = 'bureau';
-let rankedBarLimit = 15; // Default = Top 15 highest budgets
+let rankedBarLimit = 15;
 let comparisonMode = false;
 let charts = {};
 
@@ -560,7 +572,6 @@ const SUBPLAN_COLORS = {
   'T': '#db2777'
 };
 
-// Custom Chart.js plugin to render exact budget numbers at the end of horizontal bars
 const barEndValuePlugin = {
   id: 'barEndValuePlugin',
   afterDatasetsDraw(chart) {
@@ -572,7 +583,6 @@ const barEndValuePlugin = {
     ctx.font = '600 11px "Noto Sans Thai", sans-serif';
     ctx.textBaseline = 'middle';
 
-    // Draw label for primary dataset (index 0)
     const meta = chart.getDatasetMeta(0);
     if (!meta || meta.hidden) {
       ctx.restore();
@@ -618,12 +628,12 @@ function getActPlanRank(ap) {
 
 function getActPlanBadgeStyle(ap) {
   const rank = getActPlanRank(ap);
-  if (rank === 1) return { bg: 'bg-purple-50 text-purple-900 border-purple-200', barColor: '#6d28d9' };
-  if (rank === 2) return { bg: 'bg-blue-50 text-blue-900 border-blue-200', barColor: '#2563eb' };
-  if (rank === 3) return { bg: 'bg-amber-50 text-amber-900 border-amber-200', barColor: '#d97706' };
-  if (rank === 4) return { bg: 'bg-emerald-50 text-emerald-900 border-emerald-200', barColor: '#059669' };
-  if (rank === 99) return { bg: 'bg-slate-100 text-slate-700 border-slate-300', barColor: '#475569' };
-  return { bg: 'bg-cyan-50 text-cyan-900 border-cyan-200', barColor: '#0891b2' };
+  if (rank === 1) return { bg: 'bg-purple-50 text-purple-900 border-purple-200', dot: '#6d28d9', barColor: '#6d28d9' };
+  if (rank === 2) return { bg: 'bg-blue-50 text-blue-900 border-blue-200', dot: '#2563eb', barColor: '#2563eb' };
+  if (rank === 3) return { bg: 'bg-amber-50 text-amber-900 border-amber-200', dot: '#d97706', barColor: '#d97706' };
+  if (rank === 4) return { bg: 'bg-emerald-50 text-emerald-900 border-emerald-200', dot: '#059669', barColor: '#059669' };
+  if (rank === 99) return { bg: 'bg-slate-100 text-slate-700 border-slate-300', dot: '#475569', barColor: '#475569' };
+  return { bg: 'bg-cyan-50 text-cyan-900 border-cyan-200', dot: '#0891b2', barColor: '#0891b2' };
 }
 
 function sortActPlans(list) {
@@ -651,6 +661,13 @@ function fmt(num) {
   return Number(num || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+function fmtShort(num) {
+  const n = Number(num || 0);
+  if (n >= 1e6) return (n / 1e6).toFixed(2) + ' ลบ.';
+  if (n >= 1e3) return (n / 1e3).toFixed(1) + ' พัน';
+  return n.toLocaleString('th-TH', { maximumFractionDigits: 0 });
+}
+
 function escapeHtml(str) {
   return String(str || '')
     .replace(/&/g, '&amp;')
@@ -659,7 +676,6 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-// Keep top filter search box and table search box in sync
 function syncSearchInputs(source, val) {
   const topEl = document.getElementById('searchInput');
   const tblEl = document.getElementById('tableSearchInput');
@@ -691,7 +707,7 @@ function setComparisonMode(enabled) {
     document.getElementById('kpiCard4Compare').classList.remove('hidden');
 
     document.getElementById('bureauPie1Sub').textContent = 'ยอดงบประมาณหลังปรับปรุงปัจจุบัน (คลิกชิ้นกราฟเพื่อฟิลเตอร์)';
-    document.getElementById('crossTabTitle').textContent = 'ตารางสรุปไขว้ : แผนงานตาม พ.ร.บ. × หมวดงบ (ยอดหลังปรับปรุง)';
+    document.getElementById('crossTabTitle').textContent = 'แผนงานตาม พ.ร.บ. แยกตามหมวดงบ (หลังปรับปรุง)';
     document.getElementById('subplanPieSubtitle').textContent = 'สัดส่วนงบหลังปรับลด/จำลองปัจจุบัน';
     document.getElementById('subplanBarTitle').textContent = 'เปรียบเทียบฐานปี 2570 vs ขอตั้ง 2571 vs หลังปรับปรุง';
     document.getElementById('unitChartSub').textContent = 'ขอตั้ง 2571 vs หลังปรับปรุง (ล้านบาท)';
@@ -707,7 +723,7 @@ function setComparisonMode(enabled) {
     document.getElementById('kpiCard4Compare').classList.add('hidden');
 
     document.getElementById('bureauPie1Sub').textContent = 'ยอดงบประมาณที่ขอรับจัดสรร 2571 (คลิกชิ้นกราฟเพื่อฟิลเตอร์)';
-    document.getElementById('crossTabTitle').textContent = 'ตารางสรุปไขว้ : แผนงานตาม พ.ร.บ. × หมวดงบประมาณ (ยอดขอรับจัดสรร 2571)';
+    document.getElementById('crossTabTitle').textContent = 'แผนงานตาม พ.ร.บ. แยกตามหมวดงบ';
     document.getElementById('subplanPieSubtitle').textContent = 'คลิกชิ้นกราฟเพื่อกรองรายการในกลุ่มนั้น';
     document.getElementById('subplanBarTitle').textContent = 'เปรียบเทียบฐานปี 2570 และ งบขอรับจัดสรร 2571';
     document.getElementById('unitChartSub').textContent = 'หน่วย: ล้านบาท';
@@ -728,11 +744,11 @@ function setTableContextMode(mode) {
   if (mode === 'bureau') {
     bBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-purple-900 shadow-sm transition';
     pBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition';
-    help.textContent = 'บริบทสำนักงบประมาณ : เรียงตามแผนงาน พ.ร.บ. (พื้นฐาน → ยุทธศาสตร์ปรับเปลี่ยน → ยุทธศาสตร์ จชต. → ยุทธศาสตร์สูงวัย → บุคลากรภาครัฐ) และแสดงหมวดงบ + หน่วยงานใต้ชื่อโครงการ';
+    help.textContent = 'เรียงตามแผนงาน พ.ร.บ. (พื้นฐาน → ยุทธศาสตร์ปรับเปลี่ยน → ยุทธศาสตร์ จชต. → ยุทธศาสตร์สูงวัย → บุคลากรภาครัฐ) และแสดงหมวดงบ + หน่วยงานใต้ชื่อโครงการ';
   } else {
     pBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-purple-900 shadow-sm transition';
     bBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition';
-    help.textContent = 'บริบทแผนกรมฯ (IMPACT) : แสดงรหัส แผนย่อย 71 และช่องแก้ไขหมายเหตุ';
+    help.textContent = 'เรียงตามกรอบแผนกรมฯ (IMPACT) พร้อมรหัสโครงการและช่องแก้ไขหมายเหตุ';
   }
   renderProjectTable(getFilteredProjects());
 }
@@ -1035,6 +1051,16 @@ function getDisplayBudget(p) {
   return p.active ? p.simBudget : 0;
 }
 
+function placeMainTableInTab(tab) {
+  const tblSec = document.getElementById('mainProjectTableSection');
+  const bSlot = document.getElementById('bureauTableSlot');
+  const sSlot = document.getElementById('strategyTableSlot');
+  const uSlot = document.getElementById('unitTableSlot');
+  if (tab === 'strategy' && sSlot) sSlot.appendChild(tblSec);
+  else if (tab === 'unit' && uSlot) uSlot.appendChild(tblSec);
+  else if (bSlot) bSlot.appendChild(tblSec);
+}
+
 function switchContextTab(tab) {
   activeTab = tab;
   const isBackup = (tab === 'backup');
@@ -1043,6 +1069,8 @@ function switchContextTab(tab) {
   document.getElementById('mainKpiSection').classList.toggle('hidden', isBackup);
   document.getElementById('quickSimToolbar').classList.toggle('hidden', isBackup || !comparisonMode);
   document.getElementById('mainProjectTableSection').classList.toggle('hidden', isBackup);
+
+  if (!isBackup) placeMainTableInTab(tab);
 
   if (tab === 'strategy') setTableContextMode('prd');
   else if (tab === 'bureau') setTableContextMode('bureau');
@@ -1087,12 +1115,24 @@ function renderAll() {
   const filtered = getFilteredProjects();
 
   renderKPIs(filtered);
+  renderActPlanCards(filtered);
   renderBureauCrossTab(filtered);
   renderStrategySummary(filtered);
   renderUnitSummary(filtered);
   renderProjectTable(filtered);
   renderBackupView();
   if (activeTab !== 'backup') renderCharts(filtered);
+}
+
+function getCategorySplitsForProject(p) {
+  const disp = getDisplayBudget(p);
+  if (disp === 0 || p.req71 === 0) return {};
+  const ratio = disp / p.req71;
+  const out = {};
+  Object.entries(p.catSplits || { [p.budgetCat]: p.req71 }).forEach(([k, v]) => {
+    out[k] = v * ratio;
+  });
+  return out;
 }
 
 function renderKPIs(list) {
@@ -1150,15 +1190,53 @@ function renderKPIs(list) {
   }
 }
 
-function getCategorySplitsForProject(p) {
-  const disp = getDisplayBudget(p);
-  if (disp === 0 || p.req71 === 0) return {};
-  const ratio = disp / p.req71;
-  const out = {};
-  Object.entries(p.catSplits || { [p.budgetCat]: p.req71 }).forEach(([k, v]) => {
-    out[k] = v * ratio;
-  });
-  return out;
+// Render individual Act Plan cards with small sub-text showing budget category amounts
+function renderActPlanCards(list) {
+  const grid = document.getElementById('actPlanCardsGrid');
+  const allActPlans = sortActPlans([...new Set(projects.map(p => p.actPlan))]);
+  const selectedAct = document.getElementById('filterActPlan').value;
+
+  grid.innerHTML = allActPlans.map(ap => {
+    const items = list.filter(p => p.actPlan === ap);
+    const totalVal = items.reduce((s, p) => s + getDisplayBudget(p), 0);
+
+    const catSum = {};
+    items.forEach(p => {
+      const splits = getCategorySplitsForProject(p);
+      Object.entries(splits).forEach(([k, v]) => {
+        if (v > 0) catSum[k] = (catSum[k] || 0) + v;
+      });
+    });
+
+    const catLines = Object.entries(catSum).map(([k, v]) =>
+      `<div class="flex items-center justify-between gap-2 text-[11px] text-slate-500">
+        <span class="truncate">${escapeHtml(k)}</span>
+        <span class="font-medium text-slate-700 num shrink-0">${fmtShort(v)}</span>
+      </div>`
+    ).join('');
+
+    const style = getActPlanBadgeStyle(ap);
+    const isSelected = (selectedAct === ap);
+
+    return `
+      <div onclick="applyFilterAndScrollToTable('actPlan', '${escapeHtml(ap)}')"
+        class="card p-4 cursor-pointer transition hover:border-purple-300 ${isSelected ? 'ring-2 ring-purple-600 border-purple-400 bg-purple-50/30' : ''}">
+        <div class="flex items-start justify-between gap-2">
+          <span class="text-xs font-bold text-slate-800 leading-snug line-clamp-2 flex items-start gap-1.5">
+            <span class="w-2 h-2 rounded-full mt-1 shrink-0" style="background:${style.dot}"></span>
+            <span>${escapeHtml(ap)}</span>
+          </span>
+          <span class="text-[10px] font-semibold text-slate-400 shrink-0 num">${items.length} รายการ</span>
+        </div>
+
+        <div class="text-lg font-bold text-slate-900 num mt-2">${fmt(totalVal)}</div>
+
+        <div class="mt-2 pt-2 border-t border-slate-100 space-y-0.5">
+          ${catLines || '<div class="text-[11px] text-slate-400">ไม่มีรายการในตัวกรองนี้</div>'}
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
 function renderBureauCrossTab(list) {
@@ -1643,88 +1721,7 @@ function renderBackupView() {
 function renderCharts(filteredList) {
   const list = filteredList || getFilteredProjects();
 
-  // --- A. BUDGET BUREAU CHARTS ---
-  const actPlans = sortActPlans([...new Set(projects.map(p => p.actPlan))]);
-  const actData = actPlans.map(ap => list.filter(p => p.actPlan === ap).reduce((s, p) => s + getDisplayBudget(p), 0));
-  const actColors = actPlans.map(ap => getActPlanBadgeStyle(ap).barColor);
-  if (charts.actPlanPie) charts.actPlanPie.destroy();
-  charts.actPlanPie = new Chart(document.getElementById('chartActPlanPie'), {
-    type: 'pie',
-    data: {
-      labels: actPlans,
-      datasets: [{ data: actData, backgroundColor: actColors, borderWidth: 2, borderColor: '#fff' }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      onClick: (evt, elems) => {
-        if (elems.length > 0) {
-          const picked = actPlans[elems[0].index];
-          const sel = document.getElementById('filterActPlan');
-          sel.value = (sel.value === picked) ? 'ALL' : picked;
-          renderAll();
-        }
-      },
-      plugins: {
-        legend: { position: 'bottom', labels: { font: { family: 'Noto Sans Thai', size: 11 }, padding: 12 } },
-        tooltip: {
-          callbacks: {
-            label: (ctx) => {
-              const val = ctx.parsed || 0;
-              const tot = ctx.dataset.data.reduce((a, b) => a + b, 0);
-              const pct = tot > 0 ? ((val / tot) * 100).toFixed(1) : 0;
-              return ` ${fmt(val)} บาท (${pct}%)`;
-            }
-          }
-        }
-      }
-    }
-  });
-
-  const catTotals = { 'งบรายจ่ายอื่น': 0, 'งบดำเนินงาน': 0, 'งบเงินอุดหนุน': 0, 'งบลงทุน': 0, 'งบบุคลากร': 0 };
-  list.forEach(p => {
-    const splits = getCategorySplitsForProject(p);
-    Object.entries(splits).forEach(([k, v]) => {
-      if (catTotals[k] !== undefined) catTotals[k] += v;
-    });
-  });
-  const catLabels = Object.keys(catTotals).filter(k => catTotals[k] > 0 || ['งบรายจ่ายอื่น', 'งบดำเนินงาน', 'งบเงินอุดหนุน'].includes(k));
-  const catVals = catLabels.map(k => catTotals[k]);
-  if (charts.catPie) charts.catPie.destroy();
-  charts.catPie = new Chart(document.getElementById('chartCatPie'), {
-    type: 'doughnut',
-    data: {
-      labels: catLabels,
-      datasets: [{ data: catVals, backgroundColor: ['#6d28d9', '#0891b2', '#f59e0b', '#e11d48', '#475569'], borderWidth: 2, borderColor: '#fff' }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      onClick: (evt, elems) => {
-        if (elems.length > 0) {
-          const picked = catLabels[elems[0].index];
-          const sel = document.getElementById('filterBudgetCat');
-          sel.value = (sel.value === picked) ? 'ALL' : picked;
-          renderAll();
-        }
-      },
-      plugins: {
-        legend: { position: 'bottom', labels: { font: { family: 'Noto Sans Thai', size: 11 }, padding: 12 } },
-        tooltip: {
-          callbacks: {
-            label: (ctx) => {
-              const val = ctx.parsed || 0;
-              const tot = ctx.dataset.data.reduce((a, b) => a + b, 0);
-              const pct = tot > 0 ? ((val / tot) * 100).toFixed(1) : 0;
-              return ` ${ctx.label}: ${fmt(val)} บาท (${pct}%)`;
-            }
-          }
-        }
-      }
-    }
-  });
-
-  // Ranked Horizontal Bar Chart (Default Top 15, End-of-Bar Value Labels, Hover Shows 70 & 71)
+  // 1. Ranked Horizontal Bar Chart (Default Top 15, End-of-Bar Value Labels, Hover Shows 70 & 71)
   let rankedList = [...list].sort((a, b) => getDisplayBudget(b) - getDisplayBudget(a));
   if (rankedBarLimit !== 'ALL') {
     rankedList = rankedList.slice(0, Number(rankedBarLimit));
@@ -1766,7 +1763,7 @@ function renderCharts(filteredList) {
       maintainAspectRatio: false,
       layout: {
         padding: {
-          right: 125 // Space for exact Baht text at the end of each bar
+          right: 135
         }
       },
       onClick: (evt, elems) => {
@@ -1825,7 +1822,89 @@ function renderCharts(filteredList) {
   });
   charts.bureauRankedBar._rankedItems = rankedList;
 
-  // --- B. PRD STRATEGY CHARTS ---
+  // 2. Act Plan Pie
+  const actPlans = sortActPlans([...new Set(projects.map(p => p.actPlan))]);
+  const actData = actPlans.map(ap => list.filter(p => p.actPlan === ap).reduce((s, p) => s + getDisplayBudget(p), 0));
+  const actColors = actPlans.map(ap => getActPlanBadgeStyle(ap).barColor);
+  if (charts.actPlanPie) charts.actPlanPie.destroy();
+  charts.actPlanPie = new Chart(document.getElementById('chartActPlanPie'), {
+    type: 'pie',
+    data: {
+      labels: actPlans,
+      datasets: [{ data: actData, backgroundColor: actColors, borderWidth: 2, borderColor: '#fff' }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      onClick: (evt, elems) => {
+        if (elems.length > 0) {
+          const picked = actPlans[elems[0].index];
+          const sel = document.getElementById('filterActPlan');
+          sel.value = (sel.value === picked) ? 'ALL' : picked;
+          renderAll();
+        }
+      },
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { family: 'Noto Sans Thai', size: 11 }, padding: 12 } },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => {
+              const val = ctx.parsed || 0;
+              const tot = ctx.dataset.data.reduce((a, b) => a + b, 0);
+              const pct = tot > 0 ? ((val / tot) * 100).toFixed(1) : 0;
+              return ` ${fmt(val)} บาท (${pct}%)`;
+            }
+          }
+        }
+      }
+    }
+  });
+
+  // 3. Budget Category Pie
+  const catTotals = { 'งบรายจ่ายอื่น': 0, 'งบดำเนินงาน': 0, 'งบเงินอุดหนุน': 0, 'งบลงทุน': 0, 'งบบุคลากร': 0 };
+  list.forEach(p => {
+    const splits = getCategorySplitsForProject(p);
+    Object.entries(splits).forEach(([k, v]) => {
+      if (catTotals[k] !== undefined) catTotals[k] += v;
+    });
+  });
+  const catLabels = Object.keys(catTotals).filter(k => catTotals[k] > 0 || ['งบรายจ่ายอื่น', 'งบดำเนินงาน', 'งบเงินอุดหนุน'].includes(k));
+  const catVals = catLabels.map(k => catTotals[k]);
+  if (charts.catPie) charts.catPie.destroy();
+  charts.catPie = new Chart(document.getElementById('chartCatPie'), {
+    type: 'doughnut',
+    data: {
+      labels: catLabels,
+      datasets: [{ data: catVals, backgroundColor: ['#6d28d9', '#0891b2', '#f59e0b', '#e11d48', '#475569'], borderWidth: 2, borderColor: '#fff' }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      onClick: (evt, elems) => {
+        if (elems.length > 0) {
+          const picked = catLabels[elems[0].index];
+          const sel = document.getElementById('filterBudgetCat');
+          sel.value = (sel.value === picked) ? 'ALL' : picked;
+          renderAll();
+        }
+      },
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { family: 'Noto Sans Thai', size: 11 }, padding: 12 } },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => {
+              const val = ctx.parsed || 0;
+              const tot = ctx.dataset.data.reduce((a, b) => a + b, 0);
+              const pct = tot > 0 ? ((val / tot) * 100).toFixed(1) : 0;
+              return ` ${ctx.label}: ${fmt(val)} บาท (${pct}%)`;
+            }
+          }
+        }
+      }
+    }
+  });
+
+  // 4. PRD Strategy Charts
   const allSubplans = sortSubplans([...new Set(projects.map(p => p.subplan))]);
   const spLabels = allSubplans.map(s => s.split(':')[0].trim());
   const spDispData = allSubplans.map(sp => list.filter(p => p.subplan === sp).reduce((s, p) => s + getDisplayBudget(p), 0));
@@ -1885,7 +1964,7 @@ function renderCharts(filteredList) {
     }
   });
 
-  // --- C. UNIT BREAKDOWN CHART ---
+  // 5. Unit Breakdown Chart
   const unitMap = {};
   list.forEach(p => {
     if (!unitMap[p.unit]) unitMap[p.unit] = { unit: p.unit, req: 0, sim: 0 };
@@ -1966,7 +2045,7 @@ function downloadCsv(headers, rows, filename) {
   URL.revokeObjectURL(url);
 }
 
-// Boot: Default to Budget Bureau context with Project Table visible below charts
+// Boot: Default to Budget Bureau context with ordered sections
 window.addEventListener('DOMContentLoaded', () => {
   populateFilterDropdowns();
   setTableContextMode('bureau');
