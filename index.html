@@ -89,21 +89,18 @@
 
       <!-- Right Action Controls -->
       <div class="flex items-center gap-2 shrink-0">
-        <!-- Toggle Comparison / Cut Mode -->
         <button id="toggleCompareBtn" onclick="toggleComparisonMode()"
           class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-purple-200 bg-purple-50 text-purple-900 hover:bg-purple-100 transition flex items-center gap-1.5">
           <span id="compareDot" class="w-2 h-2 rounded-full bg-purple-400"></span>
           <span id="toggleCompareLabel">โหมดจำลองตัดงบ</span>
         </button>
 
-        <!-- Direct Refresh from Linked Master Sheet -->
         <button onclick="syncFromGoogleSheet(false)" id="quickSyncBtn" title="ดึงข้อมูลล่าสุดจาก Google Sheet หลัก"
           class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-purple-900 transition flex items-center gap-1.5 shadow-sm">
           <svg id="syncIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           <span id="syncBtnText">รีเฟรชข้อมูล</span>
         </button>
 
-        <!-- Direct Link to Open Source Google Sheet -->
         <a href="https://docs.google.com/spreadsheets/d/1f2Dcx06K5rT1BcvAfIqvjfgRye7gCiDKH6hjzmu_-eY/edit?usp=sharing" target="_blank" rel="noopener noreferrer"
           title="เปิดไฟล์ Google Sheet ต้นทาง"
           class="p-2 rounded-xl border border-slate-200 bg-white text-slate-500 hover:text-emerald-700 hover:border-emerald-200 hover:bg-emerald-50/50 transition hidden sm:inline-flex items-center justify-center">
@@ -116,7 +113,7 @@
   <!-- MAIN WORKSPACE -->
   <main class="max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
 
-    <!-- SLIM HORIZONTAL FILTER BAR (CONTROLS BOTH CHARTS & TABLES) -->
+    <!-- SLIM HORIZONTAL FILTER BAR -->
     <section id="globalFilterSection" class="card px-4 py-3 flex flex-wrap items-center gap-2">
       <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 mr-1">
         <svg class="w-4 h-4 text-purple-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
@@ -167,7 +164,7 @@
       </button>
     </section>
 
-    <!-- CONTEXTUAL SIMULATION TOOLBAR (ONLY APPEARS WHEN COMPARISON MODE IS ON) -->
+    <!-- CONTEXTUAL SIMULATION TOOLBAR -->
     <section id="quickSimToolbar" class="hidden bg-purple-950 text-white rounded-2xl px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-3">
         <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
@@ -196,7 +193,6 @@
 
     <!-- CLEAN EXECUTIVE KPI CARDS -->
     <section id="mainKpiSection" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <!-- KPI 1 -->
       <div class="card p-5">
         <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
           <span>งบขอรับจัดสรร 2571</span>
@@ -206,7 +202,6 @@
         <div id="kpiSourceSplitSub" class="text-xs text-slate-400 mt-1.5 truncate">พื้นฐาน 0.00 • PR 0.00</div>
       </div>
 
-      <!-- KPI 2 -->
       <div class="card p-5">
         <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
           <span>ฐานงบประมาณปี 2570</span>
@@ -216,7 +211,6 @@
         <div id="kpiVs70Diff" class="text-xs text-slate-400 mt-1.5 truncate">ต่างจากปี 70: 0.00 บาท</div>
       </div>
 
-      <!-- KPI 3 (Baseline: New Projects | Compare: Adjusted Budget) -->
       <div id="kpiCard3Baseline" class="card p-5">
         <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
           <span>โครงการตั้งใหม่ (New)</span>
@@ -235,7 +229,6 @@
         <div id="kpiCeilingStatus" class="text-xs text-slate-600 mt-1.5 truncate">เทียบเพดานกรอบวงเงิน...</div>
       </div>
 
-      <!-- KPI 4 (Baseline: Clean CTA | Compare: Cut Amount) -->
       <div id="kpiCard4Baseline" class="card p-5 bg-slate-50/70 flex flex-col justify-between">
         <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
           <span>การปรับลดงบประมาณ</span>
@@ -258,7 +251,7 @@
       </div>
     </section>
 
-    <!-- SEGMENTED NAVIGATION BAR (BUDGET BUREAU IS NOW TAB #1 & DEFAULT!) -->
+    <!-- SEGMENTED NAVIGATION BAR -->
     <nav class="flex flex-wrap items-center justify-between gap-3">
       <div class="inline-flex flex-wrap gap-1 p-1 bg-white border border-slate-200 rounded-xl shadow-sm">
         <button id="tabBtnBureau" onclick="switchContextTab('bureau')" class="nav-pill-active px-3.5 py-2 rounded-lg text-xs font-semibold transition">
@@ -270,21 +263,16 @@
         <button id="tabBtnUnit" onclick="switchContextTab('unit')" class="nav-pill-inactive px-3.5 py-2 rounded-lg text-xs font-semibold transition">
           รายหน่วยงาน
         </button>
-        <button id="tabBtnProjects" onclick="switchContextTab('projects')" class="nav-pill-inactive px-3.5 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
-          <span>ตารางรายละเอียดโครงการหลัก</span>
-          <span id="navProjCount" class="text-[11px] px-1.5 py-0.2 rounded-full bg-purple-100 text-purple-900 font-bold">0</span>
-        </button>
         <button id="tabBtnBackup" onclick="switchContextTab('backup')" class="nav-pill-inactive px-3.5 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
           <span>ข้อมูลสำรอง (งบ PR รัฐ)</span>
           <span id="navBackupCount" class="text-[11px] px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 font-bold">10</span>
         </button>
       </div>
 
-      <!-- Contextual Quick Action on Right -->
       <div class="flex items-center gap-2">
-        <button id="jumpToProjectsBtn" onclick="switchContextTab('projects')" class="text-xs font-semibold text-purple-800 hover:text-purple-950 bg-purple-50 hover:bg-purple-100 px-3 py-2 rounded-xl transition">
-          ดูตารางรายละเอียดโครงการหลัก &rarr;
-        </button>
+        <a href="#mainProjectTableSection" class="text-xs font-semibold text-purple-800 hover:text-purple-950 bg-purple-50 hover:bg-purple-100 px-3 py-2 rounded-xl transition">
+          เลื่อนลงไปดูตารางรายโครงการ &darr;
+        </a>
       </div>
     </nav>
 
@@ -292,7 +280,6 @@
     <!-- VIEW 1 (DEFAULT MAIN PAGE): BUDGET BUREAU VIEW                      -->
     <!-- =================================================================== -->
     <div id="viewBureau" class="space-y-6">
-      <!-- Top Row: 2 Pie Charts -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="card p-6">
           <h3 class="text-sm font-bold text-slate-900">สัดส่วนตาม “แผนงานตาม พ.ร.บ.”</h3>
@@ -311,11 +298,11 @@
         </div>
       </div>
 
-      <!-- Middle Row: Cross-Tab Summary Table (แผนงานตาม พ.ร.บ. × หมวดงบประมาณ) -->
+      <!-- Cross-Tab Summary Table -->
       <div class="card overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
           <h3 id="crossTabTitle" class="text-sm font-bold text-slate-900">ตารางสรุปไขว้ : แผนงานตาม พ.ร.บ. × หมวดงบประมาณ (ยอดขอรับจัดสรร 2571)</h3>
-          <span class="text-xs text-slate-400">คลิกชื่อแผนงานเพื่อกรองข้อมูล</span>
+          <span class="text-xs text-slate-400">คลิกชื่อแผนงานเพื่อกรองตารางด้านล่าง</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-left border-collapse">
@@ -325,7 +312,7 @@
         </div>
       </div>
 
-      <!-- Bottom Row: Ranked Horizontal Bar Chart (สูงสุด -> ต่ำสุด, Filterable by top session) -->
+      <!-- Ranked Horizontal Bar Chart (สูงสุด -> ต่ำสุด, Filterable by top session) -->
       <div class="card p-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
@@ -361,7 +348,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5 card p-6 flex flex-col">
           <h3 class="text-sm font-bold text-slate-900">สัดส่วนงบประมาณตามแผนย่อย (IMPACT)</h3>
-          <p id="subplanPieSubtitle" class="text-xs text-slate-400 mt-0.5 mb-4">คลิกชิ้นกราฟเพื่อดูรายการในกลุ่มนั้น</p>
+          <p id="subplanPieSubtitle" class="text-xs text-slate-400 mt-0.5 mb-4">คลิกชิ้นกราฟเพื่อกรองรายการในกลุ่มนั้น</p>
           <div class="relative flex-1 min-h-[280px]">
             <canvas id="chartSubplanPie"></canvas>
           </div>
@@ -379,7 +366,7 @@
       <div class="card overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
           <h3 class="text-sm font-bold text-slate-900">สรุปยอดแยกตามแผนปฏิบัติราชการย่อย พ.ศ. 2571</h3>
-          <span class="text-xs text-slate-400">คลิกแถวเพื่อกรองและดูรายละเอียด</span>
+          <span class="text-xs text-slate-400">คลิกแถวเพื่อกรองตารางด้านล่าง</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-left border-collapse">
@@ -405,7 +392,7 @@
         <div class="lg:col-span-6 card overflow-hidden flex flex-col max-h-[450px]">
           <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900">สรุปงบประมาณรายหน่วยงาน</h3>
-            <span class="text-xs text-slate-400">คลิกชื่อหน่วยเพื่อดูรายการ</span>
+            <span class="text-xs text-slate-400">คลิกชื่อหน่วยเพื่อกรองตารางด้านล่าง</span>
           </div>
           <div class="overflow-y-auto flex-1">
             <table class="w-full text-xs text-left border-collapse">
@@ -418,50 +405,47 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- VIEW 4: DEDICATED PROJECT TABLE (BUREAU CONTEXT BY DEFAULT)         -->
+    <!-- SHARED BOTTOM SECTION: COMPACT PROJECT TABLE (META IN SUB-TEXT)     -->
     <!-- =================================================================== -->
-    <div id="viewProjects" class="hidden space-y-4">
-      <div class="card overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div>
-            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <span>ตารางรายละเอียดโครงการหลัก พ.ศ. 2571</span>
-              <span id="tableRowCounter" class="text-xs font-semibold bg-purple-100 text-purple-900 px-2.5 py-0.5 rounded-full">0 รายการ</span>
-            </h3>
-            <p id="tableHelpText" class="text-xs text-slate-400 mt-0.5">
-              บริบทสำนักงบประมาณ : เรียงตามแผนงาน พ.ร.บ. (พื้นฐาน &rarr; ยุทธศาสตร์ปรับเปลี่ยน &rarr; ยุทธศาสตร์ จชต. &rarr; ยุทธศาสตร์สูงวัย &rarr; บุคลากรภาครัฐ)
-            </p>
-          </div>
+    <section id="mainProjectTableSection" class="card overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <span>ตารางรายละเอียดโครงการหลัก พ.ศ. 2571</span>
+            <span id="tableRowCounter" class="text-xs font-semibold bg-purple-100 text-purple-900 px-2.5 py-0.5 rounded-full">0 รายการ</span>
+          </h3>
+          <p id="tableHelpText" class="text-xs text-slate-400 mt-0.5">
+            บริบทสำนักงบประมาณ : เรียงตามแผนงาน พ.ร.บ. (พื้นฐาน → ยุทธศาสตร์ปรับเปลี่ยน → ยุทธศาสตร์ จชต. → ยุทธศาสตร์สูงวัย → บุคลากรภาครัฐ) และแสดงหมวดงบ + หน่วยงานใต้ชื่อโครงการ
+          </p>
+        </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <!-- Context Schema Switcher inside Table Header -->
-            <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-0.5">
-              <button id="tblModeBureauBtn" onclick="setTableContextMode('bureau')"
-                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-purple-900 shadow-sm transition">
-                บริบทสำนักงบประมาณ
-              </button>
-              <button id="tblModePrdBtn" onclick="setTableContextMode('prd')"
-                class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">
-                บริบทแผนกรมฯ (IMPACT)
-              </button>
-            </div>
-
-            <button onclick="exportSimulatedCSV()"
-              class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shadow-sm">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-              ส่งออก CSV
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-0.5">
+            <button id="tblModeBureauBtn" onclick="setTableContextMode('bureau')"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-purple-900 shadow-sm transition">
+              บริบทสำนักงบประมาณ
+            </button>
+            <button id="tblModePrdBtn" onclick="setTableContextMode('prd')"
+              class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+              บริบทแผนกรมฯ (IMPACT)
             </button>
           </div>
-        </div>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse">
-            <thead id="projectTableHead"></thead>
-            <tbody id="projectTableBody" class="divide-y divide-slate-100"></tbody>
-          </table>
+          <button onclick="exportSimulatedCSV()"
+            class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            ส่งออก CSV
+          </button>
         </div>
       </div>
-    </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead id="projectTableHead"></thead>
+          <tbody id="projectTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
 
     <!-- =================================================================== -->
     <!-- VIEW 5: BACKUP TAB (4_Backup_งบPRของรัฐ - EXCLUDED FROM MASTER)     -->
@@ -550,9 +534,9 @@ const EMBEDDED_BACKUP = [{"id": "BK-01", "source": "4_Backup_งบPRของ�
 
 let projects = JSON.parse(JSON.stringify(EMBEDDED_PROJECTS));
 let backupProjects = JSON.parse(JSON.stringify(EMBEDDED_BACKUP));
-let activeTab = 'bureau';          // Default main page = บริบทสำนักงบประมาณ
-let tableContextMode = 'bureau';   // Default project table = บริบทสำนักงบประมาณ (no ID, no IMPACT subplan, no Note)
-let rankedBarLimit = 'ALL';        // Show all filtered items ranked highest -> lowest
+let activeTab = 'bureau';
+let tableContextMode = 'bureau';
+let rankedBarLimit = 'ALL';
 let comparisonMode = false;
 let charts = {};
 
@@ -664,7 +648,7 @@ function setComparisonMode(enabled) {
 
     document.getElementById('bureauPie1Sub').textContent = 'ยอดงบประมาณที่ขอรับจัดสรร 2571 (คลิกชิ้นกราฟเพื่อฟิลเตอร์)';
     document.getElementById('crossTabTitle').textContent = 'ตารางสรุปไขว้ : แผนงานตาม พ.ร.บ. × หมวดงบประมาณ (ยอดขอรับจัดสรร 2571)';
-    document.getElementById('subplanPieSubtitle').textContent = 'คลิกชิ้นกราฟเพื่อดูรายการในกลุ่มนั้น';
+    document.getElementById('subplanPieSubtitle').textContent = 'คลิกชิ้นกราฟเพื่อกรองรายการในกลุ่มนั้น';
     document.getElementById('subplanBarTitle').textContent = 'เปรียบเทียบฐานปี 2570 และ งบขอรับจัดสรร 2571';
     document.getElementById('unitChartSub').textContent = 'หน่วย: ล้านบาท';
   }
@@ -684,7 +668,7 @@ function setTableContextMode(mode) {
   if (mode === 'bureau') {
     bBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-purple-900 shadow-sm transition';
     pBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition';
-    help.textContent = 'บริบทสำนักงบประมาณ : เรียงตามแผนงาน พ.ร.บ. (พื้นฐาน → ยุทธศาสตร์ปรับเปลี่ยน → ยุทธศาสตร์ จชต. → ยุทธศาสตร์สูงวัย → บุคลากรภาครัฐ)';
+    help.textContent = 'บริบทสำนักงบประมาณ : เรียงตามแผนงาน พ.ร.บ. (พื้นฐาน → ยุทธศาสตร์ปรับเปลี่ยน → ยุทธศาสตร์ จชต. → ยุทธศาสตร์สูงวัย → บุคลากรภาครัฐ) และแสดงหมวดงบ + หน่วยงานใต้ชื่อโครงการ';
   } else {
     pBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-purple-900 shadow-sm transition';
     bBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition';
@@ -977,7 +961,7 @@ function getFilteredProjects() {
     if (fSrc === '3_งบลงทุน' && p.source !== '3_งบลงทุน') return false;
     if (fSrc === 'NEW_ONLY' && !p.isNew) return false;
     if (fSrc === 'CONT_ONLY' && p.isNew) return false;
-    if (q && !(p.name.toLowerCase().includes(q) || p.unit.toLowerCase().includes(q) || p.actPlan.toLowerCase().includes(q) || p.note.toLowerCase().includes(q))) return false;
+    if (q && !(p.name.toLowerCase().includes(q) || p.unit.toLowerCase().includes(q) || p.actPlan.toLowerCase().includes(q) || p.budgetCat.toLowerCase().includes(q) || p.note.toLowerCase().includes(q))) return false;
     return true;
   });
 }
@@ -994,13 +978,12 @@ function switchContextTab(tab) {
   document.getElementById('globalFilterSection').classList.toggle('hidden', isBackup);
   document.getElementById('mainKpiSection').classList.toggle('hidden', isBackup);
   document.getElementById('quickSimToolbar').classList.toggle('hidden', isBackup || !comparisonMode);
-  document.getElementById('jumpToProjectsBtn').classList.toggle('hidden', tab === 'projects' || isBackup);
+  document.getElementById('mainProjectTableSection').classList.toggle('hidden', isBackup);
 
-  // Auto-align table context mode if jumping from Strategy tab vs Bureau tab
-  if (tab === 'strategy') tableContextMode = 'prd';
-  else if (tab === 'bureau') tableContextMode = 'bureau';
+  if (tab === 'strategy') setTableContextMode('prd');
+  else if (tab === 'bureau') setTableContextMode('bureau');
 
-  ['bureau', 'strategy', 'unit', 'projects', 'backup'].forEach(t => {
+  ['bureau', 'strategy', 'unit', 'backup'].forEach(t => {
     const btn = document.getElementById('tabBtn' + t.charAt(0).toUpperCase() + t.slice(1));
     const view = document.getElementById('view' + t.charAt(0).toUpperCase() + t.slice(1));
     btn.className = (t === tab)
@@ -1011,18 +994,25 @@ function switchContextTab(tab) {
   });
 
   if (isBackup) renderBackupView();
-  else if (tab === 'projects') setTableContextMode(tableContextMode);
   else renderCharts();
 }
 
-function filterAndJumpToProjects(filterType, value, preferredTableMode) {
-  if (filterType === 'actPlan') document.getElementById('filterActPlan').value = value;
-  if (filterType === 'budgetCat') document.getElementById('filterBudgetCat').value = value;
-  if (filterType === 'subplan') document.getElementById('filterSubplan').value = value;
-  if (filterType === 'unit') document.getElementById('filterUnit').value = value;
-  if (preferredTableMode) tableContextMode = preferredTableMode;
+function applyFilterAndScrollToTable(filterType, value) {
+  if (filterType === 'actPlan') {
+    const el = document.getElementById('filterActPlan');
+    el.value = (el.value === value) ? 'ALL' : value;
+  }
+  if (filterType === 'subplan') {
+    const el = document.getElementById('filterSubplan');
+    el.value = (el.value === value) ? 'ALL' : value;
+  }
+  if (filterType === 'unit') {
+    const el = document.getElementById('filterUnit');
+    el.value = (el.value === value) ? 'ALL' : value;
+  }
   renderAll();
-  switchContextTab('projects');
+  const tblEl = document.getElementById('mainProjectTableSection');
+  if (tblEl) tblEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // ============================================================================
@@ -1031,7 +1021,6 @@ function filterAndJumpToProjects(filterType, value, preferredTableMode) {
 function renderAll() {
   document.getElementById('clearFilterBtn').classList.toggle('hidden', !hasActiveFilters());
   const filtered = getFilteredProjects();
-  document.getElementById('navProjCount').textContent = filtered.length;
 
   renderKPIs(filtered);
   renderBureauCrossTab(filtered);
@@ -1039,7 +1028,7 @@ function renderAll() {
   renderUnitSummary(filtered);
   renderProjectTable(filtered);
   renderBackupView();
-  if (activeTab !== 'backup' && activeTab !== 'projects') renderCharts(filtered);
+  if (activeTab !== 'backup') renderCharts(filtered);
 }
 
 function renderKPIs(list) {
@@ -1110,7 +1099,6 @@ function getCategorySplitsForProject(p) {
 
 function renderBureauCrossTab(list) {
   const actPlans = sortActPlans([...new Set(projects.map(p => p.actPlan))]);
-  // Include งบบุคลากร dynamically if any item has it
   const hasPersonnelCat = projects.some(p => p.budgetCat.includes('บุคลากร'));
   const catCols = hasPersonnelCat
     ? ['งบบุคลากร', 'งบดำเนินงาน', 'งบรายจ่ายอื่น', 'งบเงินอุดหนุน', 'งบลงทุน']
@@ -1145,7 +1133,7 @@ function renderBureauCrossTab(list) {
     const rTot = Object.values(rowSums).reduce((a, b) => a + b, 0);
     const style = getActPlanBadgeStyle(ap);
     return `
-      <tr class="hover:bg-purple-50/50 cursor-pointer transition" onclick="filterAndJumpToProjects('actPlan', '${escapeHtml(ap)}', 'bureau')">
+      <tr class="hover:bg-purple-50/50 cursor-pointer transition" onclick="applyFilterAndScrollToTable('actPlan', '${escapeHtml(ap)}')">
         <td class="py-3 px-4 font-medium text-slate-800 flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${style.barColor}"></span>
           <span>${escapeHtml(ap)}</span>
@@ -1210,7 +1198,7 @@ function renderStrategySummary(list) {
     if (comparisonMode) {
       const cut = r71 - disp;
       return `
-        <tr class="hover:bg-purple-50/50 cursor-pointer transition" onclick="filterAndJumpToProjects('subplan', '${escapeHtml(sp)}', 'prd')">
+        <tr class="hover:bg-purple-50/50 cursor-pointer transition" onclick="applyFilterAndScrollToTable('subplan', '${escapeHtml(sp)}')">
           <td class="py-3 px-4 font-semibold text-slate-800 flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full inline-block shrink-0" style="background:${dotColor}"></span>
             <span>${escapeHtml(sp)}</span>
@@ -1226,7 +1214,7 @@ function renderStrategySummary(list) {
     } else {
       const diff70 = r71 - b70;
       return `
-        <tr class="hover:bg-purple-50/50 cursor-pointer transition" onclick="filterAndJumpToProjects('subplan', '${escapeHtml(sp)}', 'prd')">
+        <tr class="hover:bg-purple-50/50 cursor-pointer transition" onclick="applyFilterAndScrollToTable('subplan', '${escapeHtml(sp)}')">
           <td class="py-3 px-4 font-semibold text-slate-800 flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full inline-block shrink-0" style="background:${dotColor}"></span>
             <span>${escapeHtml(sp)}</span>
@@ -1280,7 +1268,7 @@ function renderUnitSummary(list) {
     if (comparisonMode) {
       const cutPct = u.req > 0 ? ((u.req - u.sim) / u.req) * 100 : 0;
       return `
-        <tr class="hover:bg-purple-50/50 cursor-pointer" onclick="filterAndJumpToProjects('unit', '${escapeHtml(u.unit)}')">
+        <tr class="hover:bg-purple-50/50 cursor-pointer" onclick="applyFilterAndScrollToTable('unit', '${escapeHtml(u.unit)}')">
           <td class="py-2.5 px-4 font-semibold text-purple-950">${escapeHtml(u.unit)}</td>
           <td class="py-2.5 px-2 text-center num">${u.count}</td>
           <td class="py-2.5 px-3 text-right num text-slate-600">${fmt(u.req)}</td>
@@ -1290,7 +1278,7 @@ function renderUnitSummary(list) {
       `;
     } else {
       return `
-        <tr class="hover:bg-purple-50/50 cursor-pointer" onclick="filterAndJumpToProjects('unit', '${escapeHtml(u.unit)}')">
+        <tr class="hover:bg-purple-50/50 cursor-pointer" onclick="applyFilterAndScrollToTable('unit', '${escapeHtml(u.unit)}')">
           <td class="py-2.5 px-4 font-semibold text-purple-950">${escapeHtml(u.unit)}</td>
           <td class="py-2.5 px-2 text-center num">${u.count}</td>
           <td class="py-2.5 px-3 text-right text-slate-500 num">${fmt(u.base70)}</td>
@@ -1302,9 +1290,10 @@ function renderUnitSummary(list) {
 }
 
 // ============================================================================
-// PROJECT DETAIL TABLE:
-// - Default ('bureau'): NO ID, NO Subplan 71, NO Note!
-//   Columns: [Checkbox] | แผนงานตาม พ.ร.บ. | ชื่อโครงการ | หมวดงบประมาณ | หน่วยงาน | ฐานปี 2570 | ขอรับจัดสรร 2571 | [งบปรับปรุง] | [ปรับด่วน]
+// COMPACT PROJECT DETAIL TABLE:
+// - Budget Bureau mode ('bureau'):
+//   No ID column, No IMPACT subplan column, No Note column!
+//   Columns: [Checkbox] | แผนงานตาม พ.ร.บ. | ชื่อโครงการ / รายการ (with หมวดงบ & หน่วยงาน as compact sub-text below) | ฐานปี 2570 | ขอรับจัดสรร 2571 | [งบปรับปรุง] | [ปรับด่วน]
 //   Sorted strictly by Act Plan: พื้นฐาน -> ยุทธศาสตร์ปรับเปลี่ยน -> ยุทธศาสตร์ จชต. -> ยุทธศาสตร์สูงวัย -> อื่นๆ -> บุคลากรภาครัฐ (สุดท้าย)
 // ============================================================================
 function renderProjectTable(list) {
@@ -1313,7 +1302,6 @@ function renderProjectTable(list) {
   const tbody = document.getElementById('projectTableBody');
 
   if (tableContextMode === 'bureau') {
-    // Sort rows strictly by Act Plan rank, then by budget descending
     const sortedList = [...list].sort((a, b) => {
       const ra = getActPlanRank(a.actPlan);
       const rb = getActPlanRank(b.actPlan);
@@ -1326,10 +1314,8 @@ function renderProjectTable(list) {
       thead.innerHTML = `
         <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
           <th class="py-3 px-3 text-center w-10">เลือก</th>
-          <th class="py-3 px-4 min-w-[230px] font-semibold">แผนงานตาม พ.ร.บ.</th>
-          <th class="py-3 px-4 min-w-[280px] font-semibold">ชื่อโครงการ / รายการ</th>
-          <th class="py-3 px-3 min-w-[140px] font-semibold">หมวดงบประมาณ</th>
-          <th class="py-3 px-3 text-center w-24 font-semibold">หน่วยงาน</th>
+          <th class="py-3 px-4 w-[240px] font-semibold">แผนงานตาม พ.ร.บ.</th>
+          <th class="py-3 px-4 font-semibold">ชื่อโครงการ / รายการ</th>
           <th class="py-3 px-3 text-right w-28 font-semibold">ฐานปี 2570</th>
           <th class="py-3 px-3 text-right w-32 font-semibold">ขอตั้ง 2571</th>
           <th class="py-3 px-3 text-right w-36 font-semibold text-emerald-800">งบปรับปรุง/จำลอง</th>
@@ -1339,10 +1325,8 @@ function renderProjectTable(list) {
     } else {
       thead.innerHTML = `
         <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
-          <th class="py-3 px-4 min-w-[240px] font-semibold">แผนงานตาม พ.ร.บ.</th>
-          <th class="py-3 px-4 min-w-[320px] font-semibold">ชื่อโครงการ / รายการ</th>
-          <th class="py-3 px-3 min-w-[150px] font-semibold">หมวดงบประมาณ</th>
-          <th class="py-3 px-3 text-center w-24 font-semibold">หน่วยงาน</th>
+          <th class="py-3 px-4 w-[250px] font-semibold">แผนงานตาม พ.ร.บ.</th>
+          <th class="py-3 px-4 font-semibold">ชื่อโครงการ / รายการ</th>
           <th class="py-3 px-4 text-right w-28 font-semibold">ฐานปี 2570</th>
           <th class="py-3 px-4 text-right w-32 font-semibold text-slate-900">ขอรับจัดสรร 2571</th>
         </tr>
@@ -1363,27 +1347,30 @@ function renderProjectTable(list) {
         </span>
       `;
 
+      // Compact sub-text line right under project title: หมวดงบ + หน่วยงาน (plus New tag if new)
       const nameCell = `
-        <div class="font-semibold text-[13px] leading-snug ${isDropped ? 'line-through text-slate-400' : 'text-slate-900'}">
-          ${escapeHtml(p.name)}
-          ${p.isNew ? '<span class="ml-1.5 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 align-middle">New</span>' : ''}
+        <div>
+          <div class="font-semibold text-[13px] leading-snug ${isDropped ? 'line-through text-slate-400' : 'text-slate-900'}">
+            ${escapeHtml(p.name)}
+            ${p.isNew ? '<span class="ml-1.5 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 align-middle">New</span>' : ''}
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-slate-500">
+            <span class="font-medium text-slate-600">${escapeHtml(p.budgetCat)}</span>
+            <span class="text-slate-300">•</span>
+            <span class="font-semibold text-purple-900 bg-purple-50/80 px-1.5 py-0.2 rounded">${escapeHtml(p.unit)}</span>
+          </div>
         </div>
       `;
 
-      const catCell = `<span class="text-xs text-slate-600">${escapeHtml(p.budgetCat)}</span>`;
-      const unitCell = `<span class="inline-block bg-slate-100 text-slate-800 font-bold text-[11px] px-2 py-0.5 rounded">${escapeHtml(p.unit)}</span>`;
-
       if (comparisonMode) {
         return `
-          <tr class="${rowBg} transition">
+          <tr id="row-${escapeHtml(p.id)}" class="${rowBg} transition">
             <td class="py-3 px-3 text-center">
               <input type="checkbox" ${p.active ? 'checked' : ''} onchange="toggleProjectActive('${p.id}')"
                 class="w-4 h-4 accent-purple-700 rounded cursor-pointer" />
             </td>
             <td class="py-3 px-4">${actPlanCell}</td>
             <td class="py-3 px-4">${nameCell}</td>
-            <td class="py-3 px-3">${catCell}</td>
-            <td class="py-3 px-3 text-center">${unitCell}</td>
             <td class="py-3 px-3 text-right text-slate-400 num">${fmt(p.base70)}</td>
             <td class="py-3 px-3 text-right font-medium text-slate-700 num">${fmt(p.req71)}</td>
             <td class="py-3 px-3 text-right">
@@ -1401,11 +1388,9 @@ function renderProjectTable(list) {
         `;
       } else {
         return `
-          <tr class="bg-white hover:bg-slate-50/80 transition">
+          <tr id="row-${escapeHtml(p.id)}" class="bg-white hover:bg-slate-50/80 transition">
             <td class="py-3.5 px-4">${actPlanCell}</td>
             <td class="py-3.5 px-4">${nameCell}</td>
-            <td class="py-3.5 px-3">${catCell}</td>
-            <td class="py-3.5 px-3 text-center">${unitCell}</td>
             <td class="py-3.5 px-4 text-right text-slate-400 num">${fmt(p.base70)}</td>
             <td class="py-3.5 px-4 text-right font-bold text-slate-900 num">${fmt(p.req71)}</td>
           </tr>
@@ -1415,14 +1400,13 @@ function renderProjectTable(list) {
     return;
   }
 
-  // PRD Strategy Context Mode ('prd'): shows ID, IMPACT Subplan, and Note
+  // PRD Strategy Context Mode ('prd'): compact title + sub-text for unit/subplan + note input
   if (comparisonMode) {
     thead.innerHTML = `
       <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
         <th class="py-3 px-3 text-center w-10">เลือก</th>
-        <th class="py-3 px-3 min-w-[270px] font-semibold">รหัส / ชื่อโครงการ</th>
-        <th class="py-3 px-3 min-w-[210px] font-semibold">หน่วย & แผนย่อย 71 (IMPACT)</th>
-        <th class="py-3 px-3 min-w-[200px] font-semibold">หมายเหตุ</th>
+        <th class="py-3 px-4 font-semibold">รหัส / ชื่อโครงการ</th>
+        <th class="py-3 px-3 w-[230px] font-semibold">หมายเหตุ</th>
         <th class="py-3 px-3 text-right w-28 font-semibold">ฐานปี 2570</th>
         <th class="py-3 px-3 text-right w-32 font-semibold">ขอตั้ง 2571</th>
         <th class="py-3 px-3 text-right w-36 font-semibold text-emerald-800">งบปรับปรุง/จำลอง</th>
@@ -1432,9 +1416,8 @@ function renderProjectTable(list) {
   } else {
     thead.innerHTML = `
       <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
-        <th class="py-3 px-4 min-w-[300px] font-semibold">รหัส / ชื่อโครงการ</th>
-        <th class="py-3 px-3 min-w-[230px] font-semibold">หน่วย & แผนย่อย 71 (IMPACT)</th>
-        <th class="py-3 px-3 min-w-[230px] font-semibold">หมายเหตุ</th>
+        <th class="py-3 px-4 font-semibold">รหัส / ชื่อโครงการ</th>
+        <th class="py-3 px-3 w-[250px] font-semibold">หมายเหตุ</th>
         <th class="py-3 px-4 text-right w-28 font-semibold">ฐานปี 2570</th>
         <th class="py-3 px-4 text-right w-32 font-semibold text-slate-900">ขอรับจัดสรร 2571</th>
       </tr>
@@ -1460,38 +1443,27 @@ function renderProjectTable(list) {
         <span class="font-mono text-[11px] font-semibold text-slate-400 pt-0.5 shrink-0">${escapeHtml(p.id)}</span>
         <div>
           <div class="font-semibold text-[13px] leading-snug ${isDropped ? 'line-through text-slate-400' : 'text-slate-900'}">${escapeHtml(p.name)}</div>
-          <div class="flex flex-wrap items-center gap-1.5 mt-1">
-            <span class="text-[10px] font-medium px-1.5 py-0.5 rounded ${p.source === '2_งบ_PR' ? 'bg-purple-50 text-purple-700' : 'bg-slate-100 text-slate-500'}">${escapeHtml(p.source)}</span>
+          <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-slate-500">
+            <span class="inline-flex items-center gap-1 font-semibold text-slate-700">
+              <span class="w-2 h-2 rounded-full" style="background:${dotColor}"></span>
+              <span>${escapeHtml(shortSubplan)}</span>
+            </span>
+            <span class="text-slate-300">•</span>
+            <span class="font-semibold text-purple-900 bg-purple-50/80 px-1.5 py-0.2 rounded">${escapeHtml(p.unit)}</span>
             ${p.isNew ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">New</span>' : ''}
           </div>
         </div>
       </div>
     `;
 
-    const metaColHtml = `
-      <div class="space-y-1">
-        <div class="flex items-center gap-1.5">
-          <span class="inline-block bg-slate-100 text-slate-800 font-bold text-[11px] px-2 py-0.5 rounded">${escapeHtml(p.unit)}</span>
-          <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-700">
-            <span class="w-2 h-2 rounded-full" style="background:${dotColor}"></span>
-            <span>${escapeHtml(shortSubplan)}</span>
-          </span>
-        </div>
-        <div class="text-[11px] text-slate-400 truncate max-w-[230px]" title="${escapeHtml(p.actPlan)}">
-          ${escapeHtml(p.actPlan)}
-        </div>
-      </div>
-    `;
-
     if (comparisonMode) {
       return `
-        <tr class="${rowBg} transition">
+        <tr id="row-${escapeHtml(p.id)}" class="${rowBg} transition">
           <td class="py-3 px-3 text-center">
             <input type="checkbox" ${p.active ? 'checked' : ''} onchange="toggleProjectActive('${p.id}')"
               class="w-4 h-4 accent-purple-700 rounded cursor-pointer" />
           </td>
-          <td class="py-3 px-3">${titleColHtml}</td>
-          <td class="py-3 px-3">${metaColHtml}</td>
+          <td class="py-3 px-4">${titleColHtml}</td>
           <td class="py-3 px-3">${noteInputHtml}</td>
           <td class="py-3 px-3 text-right text-slate-400 num">${fmt(p.base70)}</td>
           <td class="py-3 px-3 text-right font-medium text-slate-700 num">${fmt(p.req71)}</td>
@@ -1510,9 +1482,8 @@ function renderProjectTable(list) {
       `;
     } else {
       return `
-        <tr class="bg-white hover:bg-slate-50/80 transition">
+        <tr id="row-${escapeHtml(p.id)}" class="bg-white hover:bg-slate-50/80 transition">
           <td class="py-3.5 px-4">${titleColHtml}</td>
-          <td class="py-3.5 px-3">${metaColHtml}</td>
           <td class="py-3.5 px-3">${noteInputHtml}</td>
           <td class="py-3.5 px-4 text-right text-slate-400 num">${fmt(p.base70)}</td>
           <td class="py-3.5 px-4 text-right font-bold text-slate-900 num">${fmt(p.req71)}</td>
@@ -1617,7 +1588,6 @@ function renderCharts(filteredList) {
   const list = filteredList || getFilteredProjects();
 
   // --- A. BUDGET BUREAU CHARTS (MAIN LANDING VIEW) ---
-  // 1. Act Plan Pie
   const actPlans = sortActPlans([...new Set(projects.map(p => p.actPlan))]);
   const actData = actPlans.map(ap => list.filter(p => p.actPlan === ap).reduce((s, p) => s + getDisplayBudget(p), 0));
   const actColors = actPlans.map(ap => getActPlanBadgeStyle(ap).barColor);
@@ -1706,7 +1676,6 @@ function renderCharts(filteredList) {
   }
   document.getElementById('rankedBarCountBadge').textContent = `${rankedList.length} จาก ${list.length} รายการ`;
 
-  // Dynamically adjust height so bars never overlap even when showing all 51 items
   const containerEl = document.getElementById('rankedBarContainer');
   const dynamicHeight = Math.max(320, rankedList.length * 30 + 60);
   containerEl.style.height = `${dynamicHeight}px`;
@@ -1750,9 +1719,12 @@ function renderCharts(filteredList) {
       onClick: (evt, elems) => {
         if (elems.length > 0) {
           const item = rankedList[elems[0].index];
-          document.getElementById('searchInput').value = item.name;
-          renderAll();
-          switchContextTab('projects');
+          const rowEl = document.getElementById(`row-${item.id}`);
+          if (rowEl) {
+            rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            rowEl.classList.add('ring-2', 'ring-purple-500', 'bg-purple-50');
+            setTimeout(() => rowEl.classList.remove('ring-2', 'ring-purple-500', 'bg-purple-50'), 2200);
+          }
         }
       },
       plugins: {
@@ -1810,7 +1782,7 @@ function renderCharts(filteredList) {
       responsive: true,
       maintainAspectRatio: false,
       onClick: (evt, elems) => {
-        if (elems.length > 0) filterAndJumpToProjects('subplan', allSubplans[elems[0].index], 'prd');
+        if (elems.length > 0) applyFilterAndScrollToTable('subplan', allSubplans[elems[0].index]);
       },
       plugins: {
         legend: { position: 'bottom', labels: { font: { family: 'Noto Sans Thai', size: 11 }, padding: 14 } },
@@ -1932,7 +1904,7 @@ function downloadCsv(headers, rows, filename) {
   URL.revokeObjectURL(url);
 }
 
-// Boot: Default to Budget Bureau context and auto-sync from Google Sheet
+// Boot: Default to Budget Bureau context with Project Table visible below charts
 window.addEventListener('DOMContentLoaded', () => {
   populateFilterDropdowns();
   setTableContextMode('bureau');
