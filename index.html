@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>งบประมาณรายจ่าย พ.ศ. 2571 | กรมประชาสัมพันธ์ (IMPACT)</title>
+  <title>งบประมาณรายจ่าย พ.ศ. 2571 | กรมประชาสัมพันธ์</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -76,18 +76,18 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">
-              แผนงบประมาณรายจ่าย พ.ศ. 2571 <span class="text-purple-800 font-semibold hidden sm:inline">• กรอบ I-M-P-A-C-T</span>
+              คำของบประมาณรายจ่าย พ.ศ. 2571 <span class="text-purple-800 font-semibold hidden sm:inline">• กรมประชาสัมพันธ์</span>
             </h1>
-            <span id="syncStatusPill" class="hidden md:inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
-              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
-              <span id="dataSourceBadge">ข้อมูลตั้งต้น (27 โครงการ)</span>
+            <span id="syncStatusPill" class="hidden md:inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70">
+              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+              <span id="dataSourceBadge">กำลังซิงก์ข้อมูลจาก Google Sheet...</span>
             </span>
           </div>
-          <p class="text-[11px] text-slate-500 truncate">กรมประชาสัมพันธ์ • กองยุทธศาสตร์และแผนงาน</p>
+          <p class="text-[11px] text-slate-500 truncate">กองยุทธศาสตร์และแผนงาน • เชื่อมโยงโครงสร้างแผนงานตาม พ.ร.บ. และกรอบ IMPACT</p>
         </div>
       </div>
 
-      <!-- Right Action Controls (Clean & Compact) -->
+      <!-- Right Action Controls -->
       <div class="flex items-center gap-2 shrink-0">
         <!-- Toggle Comparison / Cut Mode -->
         <button id="toggleCompareBtn" onclick="toggleComparisonMode()"
@@ -96,41 +96,19 @@
           <span id="toggleCompareLabel">โหมดจำลองตัดงบ</span>
         </button>
 
-        <!-- Quick Sync Button (if sheet linked) + Settings Toggle -->
-        <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-0.5">
-          <button onclick="quickSyncOrOpenPanel()" id="quickSyncBtn" title="ซิงก์ข้อมูลล่าสุดจาก Google Sheet"
-            class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white hover:text-purple-900 transition flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-            <span id="syncBtnText">ซิงก์ชีต</span>
-          </button>
-          <button onclick="toggleSheetDrawer()" title="ตั้งค่าลิงก์ Google Sheet"
-            class="px-2 py-1.5 rounded-lg text-slate-500 hover:bg-white hover:text-slate-900 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          </button>
-        </div>
-      </div>
-    </div>
+        <!-- Direct Refresh from Linked Master Sheet -->
+        <button onclick="syncFromGoogleSheet(false)" id="quickSyncBtn" title="ดึงข้อมูลล่าสุดจาก Google Sheet หลัก"
+          class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-purple-900 transition flex items-center gap-1.5 shadow-sm">
+          <svg id="syncIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span id="syncBtnText">รีเฟรชข้อมูล</span>
+        </button>
 
-    <!-- COLLAPSIBLE GOOGLE SHEET CONNECTION DRAWER (HIDDEN BY DEFAULT) -->
-    <div id="sheetDrawer" class="hidden bg-slate-50 border-t border-slate-200">
-      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-        <span class="text-xs font-semibold text-slate-700 shrink-0">เชื่อมต่อ Google Sheet :</span>
-        <input id="gsUrlInput" type="text" placeholder="วาง URL ของ Google Sheet (เปิดแชร์สิทธิ์: ทุกคนที่มีลิงก์สามารถดูได้)..."
-          class="flex-1 text-xs px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" />
-        <div class="flex items-center gap-2">
-          <button onclick="syncFromGoogleSheet(false)" id="syncBtn"
-            class="bg-purple-800 hover:bg-purple-900 text-white font-semibold text-xs px-4 py-2 rounded-lg transition">
-            ดึงข้อมูลทันที
-          </button>
-          <button onclick="copyShareableLink()"
-            class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-medium text-xs px-3 py-2 rounded-lg transition">
-            คัดลอกลิงก์ผูกชีต
-          </button>
-          <button onclick="resetToEmbeddedData()"
-            class="text-xs text-slate-500 hover:text-rose-600 px-2 py-2 transition">
-            ล้างค่า
-          </button>
-        </div>
+        <!-- Direct Link to Open Source Google Sheet -->
+        <a href="https://docs.google.com/spreadsheets/d/1f2Dcx06K5rT1BcvAfIqvjfgRye7gCiDKH6hjzmu_-eY/edit?usp=sharing" target="_blank" rel="noopener noreferrer"
+          title="เปิดไฟล์ Google Sheet ต้นทาง"
+          class="p-2 rounded-xl border border-slate-200 bg-white text-slate-500 hover:text-emerald-700 hover:border-emerald-200 hover:bg-emerald-50/50 transition hidden sm:inline-flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
       </div>
     </div>
   </header>
@@ -138,40 +116,39 @@
   <!-- MAIN WORKSPACE -->
   <main class="max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
 
-    <!-- SLIM HORIZONTAL FILTER BAR -->
-    <section id="globalFilterSection" class="card px-4 py-3 flex flex-wrap items-center gap-2.5">
+    <!-- SLIM HORIZONTAL FILTER BAR (CONTROLS BOTH CHARTS & TABLES) -->
+    <section id="globalFilterSection" class="card px-4 py-3 flex flex-wrap items-center gap-2">
       <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 mr-1">
         <svg class="w-4 h-4 text-purple-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
         <span>ตัวกรอง:</span>
       </div>
 
-      <select id="filterSubplan" onchange="renderAll()" class="select-clean max-w-[230px]">
-        <option value="ALL">ทุกแผนย่อย (I-M-P-A-C-T)</option>
-      </select>
-
-      <select id="filterActPlan" onchange="renderAll()" class="select-clean max-w-[210px]">
+      <select id="filterActPlan" onchange="renderAll()" class="select-clean max-w-[230px]">
         <option value="ALL">ทุกแผนงานตาม พ.ร.บ.</option>
       </select>
 
-      <select id="filterBudgetCat" onchange="renderAll()" class="select-clean max-w-[160px]">
+      <select id="filterBudgetCat" onchange="renderAll()" class="select-clean max-w-[155px]">
         <option value="ALL">ทุกหมวดงบ</option>
       </select>
 
-      <select id="filterUnit" onchange="renderAll()" class="select-clean max-w-[150px]">
+      <select id="filterSubplan" onchange="renderAll()" class="select-clean max-w-[215px]">
+        <option value="ALL">ทุกแผนย่อย (I-M-P-A-C-T)</option>
+      </select>
+
+      <select id="filterUnit" onchange="renderAll()" class="select-clean max-w-[145px]">
         <option value="ALL">ทุกหน่วยงาน</option>
       </select>
 
-      <select id="filterSource" onchange="renderAll()" class="select-clean max-w-[180px]">
+      <select id="filterSource" onchange="renderAll()" class="select-clean max-w-[165px]">
         <option value="ALL">ทุกแหล่งงบ / สถานะ</option>
         <option value="1_งบพื้นฐาน">งบพื้นฐาน</option>
         <option value="2_งบ_PR">โครงการ PR</option>
         <option value="3_งบลงทุน">งบลงทุน</option>
         <option value="NEW_ONLY">โครงการใหม่ (New)</option>
         <option value="CONT_ONLY">โครงการต่อเนื่อง</option>
-        <option value="TRANSFERRED">โอนรวบรวมแล้ว</option>
       </select>
 
-      <select id="versionSelect" onchange="applySheetVersion()" class="select-clean font-medium text-purple-950 bg-purple-50/70 border-purple-200 max-w-[190px]">
+      <select id="versionSelect" onchange="applySheetVersion()" class="select-clean font-medium text-purple-950 bg-purple-50/70 border-purple-200 max-w-[175px]">
         <option value="req71" selected>ยอดขอรับจัดสรร 2571</option>
         <option value="active">ยอดปรับปรุงล่าสุด (ชีต)</option>
         <option value="v1">ปรับปรุง ครั้งที่ 1</option>
@@ -179,7 +156,13 @@
         <option value="v3">ปรับปรุง ครั้งที่ 3</option>
       </select>
 
-      <button id="clearFilterBtn" onclick="clearAllFilters()" class="hidden text-xs text-rose-600 hover:text-rose-800 font-semibold ml-auto px-2 py-1">
+      <div class="relative flex-1 min-w-[170px] max-w-[240px]">
+        <input id="searchInput" type="text" oninput="renderAll()" placeholder="ค้นหาชื่อโครงการ / หน่วย..."
+          class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl pl-7 pr-2.5 py-1.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500" />
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      </div>
+
+      <button id="clearFilterBtn" onclick="clearAllFilters()" class="hidden text-xs text-rose-600 hover:text-rose-800 font-semibold px-2 py-1">
         × ล้างตัวกรอง
       </button>
     </section>
@@ -194,7 +177,7 @@
         <div class="flex items-center gap-1.5 bg-white/10 px-2.5 py-1 rounded-lg">
           <span class="text-[11px] text-purple-200">เพดานเป้าหมาย (บาท):</span>
           <input id="targetCeilingInput" type="number" step="100000" value="300000000" onchange="renderAll()"
-            class="w-28 text-xs font-bold text-right text-slate-900 bg-white rounded px-2 py-0.5 focus:outline-none" />
+            class="w-32 text-xs font-bold text-right text-slate-900 bg-white rounded px-2 py-0.5 focus:outline-none" />
         </div>
       </div>
 
@@ -217,7 +200,7 @@
       <div class="card p-5">
         <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
           <span>งบขอรับจัดสรร 2571</span>
-          <span id="kpiCountBadge" class="text-purple-800 font-semibold">27 โครงการ</span>
+          <span id="kpiCountBadge" class="text-purple-800 font-semibold">0 รายการ</span>
         </div>
         <div id="kpiReqTotal" class="text-2xl font-bold text-slate-900 num mt-2">0.00</div>
         <div id="kpiSourceSplitSub" class="text-xs text-slate-400 mt-1.5 truncate">พื้นฐาน 0.00 • PR 0.00</div>
@@ -237,16 +220,16 @@
       <div id="kpiCard3Baseline" class="card p-5">
         <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
           <span>โครงการตั้งใหม่ (New)</span>
-          <span id="kpiNewBadge" class="text-indigo-700 font-semibold">8 โครงการ</span>
+          <span id="kpiNewBadge" class="text-indigo-700 font-semibold">0 โครงการ</span>
         </div>
         <div id="kpiNewTotal" class="text-2xl font-bold text-slate-900 num mt-2">0.00</div>
-        <div id="kpiContSummary" class="text-xs text-slate-400 mt-1.5 truncate">ต่อเนื่อง 19 โครงการ (0.00)</div>
+        <div id="kpiContSummary" class="text-xs text-slate-400 mt-1.5 truncate">ต่อเนื่อง 0 รายการ (0.00)</div>
       </div>
 
       <div id="kpiCard3Compare" class="hidden card p-5 border-emerald-200 bg-emerald-50/30">
         <div class="flex items-center justify-between text-xs text-emerald-800 font-semibold">
           <span>งบหลังปรับลดปัจจุบัน</span>
-          <span id="kpiActiveCount">คงไว้ 27 โครงการ</span>
+          <span id="kpiActiveCount">คงไว้ 0 รายการ</span>
         </div>
         <div id="kpiSimTotal" class="text-2xl font-bold text-emerald-700 num mt-2">0.00</div>
         <div id="kpiCeilingStatus" class="text-xs text-slate-600 mt-1.5 truncate">เทียบเพดานกรอบวงเงิน...</div>
@@ -271,25 +254,25 @@
           <span id="kpiCutPct">0.00%</span>
         </div>
         <div id="kpiCutTotal" class="text-2xl font-bold text-rose-600 num mt-2">0.00</div>
-        <div id="kpiCutCount" class="text-xs text-slate-500 mt-1.5 truncate">ตัดออก 0 • ปรับลด 0 โครงการ</div>
+        <div id="kpiCutCount" class="text-xs text-slate-500 mt-1.5 truncate">ตัดออก 0 • ปรับลด 0 รายการ</div>
       </div>
     </section>
 
-    <!-- SEGMENTED NAVIGATION BAR (SEPARATES CHARTS FROM PROJECT TABLE!) -->
+    <!-- SEGMENTED NAVIGATION BAR (BUDGET BUREAU IS NOW TAB #1 & DEFAULT!) -->
     <nav class="flex flex-wrap items-center justify-between gap-3">
       <div class="inline-flex flex-wrap gap-1 p-1 bg-white border border-slate-200 rounded-xl shadow-sm">
-        <button id="tabBtnStrategy" onclick="switchContextTab('strategy')" class="nav-pill-active px-3.5 py-2 rounded-lg text-xs font-semibold transition">
-          ภาพรวมแผนกรมฯ (IMPACT)
+        <button id="tabBtnBureau" onclick="switchContextTab('bureau')" class="nav-pill-active px-3.5 py-2 rounded-lg text-xs font-semibold transition">
+          บริบทสำนักงบประมาณ (แผนงาน / หมวดงบ)
         </button>
-        <button id="tabBtnBureau" onclick="switchContextTab('bureau')" class="nav-pill-inactive px-3.5 py-2 rounded-lg text-xs font-semibold transition">
-          แผนงาน พ.ร.บ. / หมวดงบ
+        <button id="tabBtnStrategy" onclick="switchContextTab('strategy')" class="nav-pill-inactive px-3.5 py-2 rounded-lg text-xs font-semibold transition">
+          บริบทแผนกรมฯ (IMPACT)
         </button>
         <button id="tabBtnUnit" onclick="switchContextTab('unit')" class="nav-pill-inactive px-3.5 py-2 rounded-lg text-xs font-semibold transition">
           รายหน่วยงาน
         </button>
         <button id="tabBtnProjects" onclick="switchContextTab('projects')" class="nav-pill-inactive px-3.5 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
-          <span>ตารางรายโครงการ</span>
-          <span id="navProjCount" class="text-[11px] px-1.5 py-0.2 rounded-full bg-purple-100 text-purple-900 font-bold">27</span>
+          <span>ตารางรายละเอียดโครงการหลัก</span>
+          <span id="navProjCount" class="text-[11px] px-1.5 py-0.2 rounded-full bg-purple-100 text-purple-900 font-bold">0</span>
         </button>
         <button id="tabBtnBackup" onclick="switchContextTab('backup')" class="nav-pill-inactive px-3.5 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
           <span>ข้อมูลสำรอง (งบ PR รัฐ)</span>
@@ -300,19 +283,85 @@
       <!-- Contextual Quick Action on Right -->
       <div class="flex items-center gap-2">
         <button id="jumpToProjectsBtn" onclick="switchContextTab('projects')" class="text-xs font-semibold text-purple-800 hover:text-purple-950 bg-purple-50 hover:bg-purple-100 px-3 py-2 rounded-xl transition">
-          ดูรายชื่อโครงการทั้งหมด &rarr;
+          ดูตารางรายละเอียดโครงการหลัก &rarr;
         </button>
       </div>
     </nav>
 
     <!-- =================================================================== -->
-    <!-- VIEW 1: PRD STRATEGY VIEW (CHARTS + 6-ROW SUMMARY ONLY)             -->
+    <!-- VIEW 1 (DEFAULT MAIN PAGE): BUDGET BUREAU VIEW                      -->
     <!-- =================================================================== -->
-    <div id="viewStrategy" class="space-y-6">
+    <div id="viewBureau" class="space-y-6">
+      <!-- Top Row: 2 Pie Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card p-6">
+          <h3 class="text-sm font-bold text-slate-900">สัดส่วนตาม “แผนงานตาม พ.ร.บ.”</h3>
+          <p id="bureauPie1Sub" class="text-xs text-slate-400 mt-0.5 mb-4">ยอดงบประมาณที่ขอรับจัดสรร 2571 (คลิกชิ้นกราฟเพื่อฟิลเตอร์)</p>
+          <div class="relative h-[270px]">
+            <canvas id="chartActPlanPie"></canvas>
+          </div>
+        </div>
+
+        <div class="card p-6">
+          <h3 class="text-sm font-bold text-slate-900">สัดส่วนตาม “หมวดงบประมาณ”</h3>
+          <p class="text-xs text-slate-400 mt-0.5 mb-4">แยกยอดย่อยครบทุกหมวดงบประมาณ (คลิกชิ้นกราฟเพื่อฟิลเตอร์)</p>
+          <div class="relative h-[270px]">
+            <canvas id="chartCatPie"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle Row: Cross-Tab Summary Table (แผนงานตาม พ.ร.บ. × หมวดงบประมาณ) -->
+      <div class="card overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+          <h3 id="crossTabTitle" class="text-sm font-bold text-slate-900">ตารางสรุปไขว้ : แผนงานตาม พ.ร.บ. × หมวดงบประมาณ (ยอดขอรับจัดสรร 2571)</h3>
+          <span class="text-xs text-slate-400">คลิกชื่อแผนงานเพื่อกรองข้อมูล</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead id="crossTabHead"></thead>
+            <tbody id="crossTabBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Ranked Horizontal Bar Chart (สูงสุด -> ต่ำสุด, Filterable by top session) -->
+      <div class="card p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 id="rankedBarTitle" class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <span>จัดอันดับงบประมาณรายโครงการ/รายการ (สูงสุด &rarr; ต่ำสุด)</span>
+              <span id="rankedBarCountBadge" class="text-xs font-semibold bg-purple-100 text-purple-900 px-2.5 py-0.5 rounded-full">0 รายการ</span>
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">
+              แสดงเรียงลำดับตามวงเงินคำขอจากมากไปน้อย ปรับเปลี่ยนอัตโนมัติตามตัวกรองด้านบน (หน่วย: ล้านบาท)
+            </p>
+          </div>
+
+          <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 shrink-0">
+            <button id="btnRankAll" onclick="setRankedBarLimit('ALL')" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-purple-900 shadow-sm transition">
+              แสดงทั้งหมด
+            </button>
+            <button id="btnRankTop15" onclick="setRankedBarLimit(15)" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+              15 อันดับแรก
+            </button>
+          </div>
+        </div>
+
+        <div id="rankedBarContainer" class="relative w-full" style="height: 480px;">
+          <canvas id="chartBureauRankedBar"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: PRD STRATEGY VIEW (CHARTS + 6-ROW SUMMARY)                  -->
+    <!-- =================================================================== -->
+    <div id="viewStrategy" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5 card p-6 flex flex-col">
-          <h3 class="text-sm font-bold text-slate-900">สัดส่วนงบประมาณตาม 6 แผนย่อย (IMPACT)</h3>
-          <p id="subplanPieSubtitle" class="text-xs text-slate-400 mt-0.5 mb-4">คลิกชิ้นกราฟเพื่อดูโครงการในแผนย่อยนั้น</p>
+          <h3 class="text-sm font-bold text-slate-900">สัดส่วนงบประมาณตามแผนย่อย (IMPACT)</h3>
+          <p id="subplanPieSubtitle" class="text-xs text-slate-400 mt-0.5 mb-4">คลิกชิ้นกราฟเพื่อดูรายการในกลุ่มนั้น</p>
           <div class="relative flex-1 min-h-[280px]">
             <canvas id="chartSubplanPie"></canvas>
           </div>
@@ -329,57 +378,13 @@
 
       <div class="card overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h3 class="text-sm font-bold text-slate-900">สรุปยอดแยกตามแผนปฏิบัติราชการย่อย พ.ศ. 2571 (6 เรื่อง)</h3>
-          <span class="text-xs text-slate-400">คลิกแถวเพื่อกรองและดูรายโครงการ</span>
+          <h3 class="text-sm font-bold text-slate-900">สรุปยอดแยกตามแผนปฏิบัติราชการย่อย พ.ศ. 2571</h3>
+          <span class="text-xs text-slate-400">คลิกแถวเพื่อกรองและดูรายละเอียด</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-left border-collapse">
             <thead id="subplanSummaryHead"></thead>
             <tbody id="subplanSummaryBody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- =================================================================== -->
-    <!-- VIEW 2: BUDGET BUREAU VIEW (ACT PLANS & BUDGET CATEGORIES)          -->
-    <!-- =================================================================== -->
-    <div id="viewBureau" class="hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="card p-6">
-          <h3 class="text-sm font-bold text-slate-900">สัดส่วนตาม “แผนงานตาม พ.ร.บ.”</h3>
-          <p id="bureauPie1Sub" class="text-xs text-slate-400 mt-0.5 mb-4">ยอดงบประมาณที่ขอรับจัดสรร 2571</p>
-          <div class="relative h-[280px]">
-            <canvas id="chartActPlanPie"></canvas>
-          </div>
-        </div>
-
-        <div class="card p-6">
-          <h3 class="text-sm font-bold text-slate-900">สัดส่วนตาม “หมวดงบประมาณ”</h3>
-          <p class="text-xs text-slate-400 mt-0.5 mb-4">แยกยอดย่อยครบทุกหมวดงบประมาณ</p>
-          <div class="relative h-[280px]">
-            <canvas id="chartCatPie"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <div class="card overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-100">
-          <h3 id="crossTabTitle" class="text-sm font-bold text-slate-900">ตารางสรุปไขว้ : แผนงานตาม พ.ร.บ. × หมวดงบประมาณ</h3>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
-                <th class="py-3 px-4 font-semibold">แผนงานตาม พ.ร.บ. งบประมาณฯ</th>
-                <th class="py-3 px-4 text-right font-semibold">งบดำเนินงาน</th>
-                <th class="py-3 px-4 text-right font-semibold">งบรายจ่ายอื่น</th>
-                <th class="py-3 px-4 text-right font-semibold">งบเงินอุดหนุน</th>
-                <th class="py-3 px-4 text-right font-semibold">งบลงทุน</th>
-                <th class="py-3 px-4 text-right font-semibold text-slate-900">รวมทั้งสิ้น (บาท)</th>
-              </tr>
-            </thead>
-            <tbody id="crossTabBody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
@@ -400,7 +405,7 @@
         <div class="lg:col-span-6 card overflow-hidden flex flex-col max-h-[450px]">
           <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900">สรุปงบประมาณรายหน่วยงาน</h3>
-            <span class="text-xs text-slate-400">คลิกชื่อหน่วยเพื่อดูโครงการ</span>
+            <span class="text-xs text-slate-400">คลิกชื่อหน่วยเพื่อดูรายการ</span>
           </div>
           <div class="overflow-y-auto flex-1">
             <table class="w-full text-xs text-left border-collapse">
@@ -413,27 +418,34 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- VIEW 4: DEDICATED PROJECT TABLE & WHAT-IF SIMULATOR                 -->
+    <!-- VIEW 4: DEDICATED PROJECT TABLE (BUREAU CONTEXT BY DEFAULT)         -->
     <!-- =================================================================== -->
     <div id="viewProjects" class="hidden space-y-4">
       <div class="card overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="px-6 py-4 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <span>รายการโครงการงบประมาณ พ.ศ. 2571</span>
-              <span id="tableRowCounter" class="text-xs font-semibold bg-purple-100 text-purple-900 px-2.5 py-0.5 rounded-full">27 รายการ</span>
+              <span>ตารางรายละเอียดโครงการหลัก พ.ศ. 2571</span>
+              <span id="tableRowCounter" class="text-xs font-semibold bg-purple-100 text-purple-900 px-2.5 py-0.5 rounded-full">0 รายการ</span>
             </h3>
             <p id="tableHelpText" class="text-xs text-slate-400 mt-0.5">
-              คลิกช่องหมายเหตุเพื่อแก้ไขข้อความได้โดยตรง และส่งออกเป็น CSV เพื่ออัปเดตกลับเข้า Google Sheet
+              บริบทสำนักงบประมาณ : เรียงตามแผนงาน พ.ร.บ. (พื้นฐาน &rarr; ยุทธศาสตร์ปรับเปลี่ยน &rarr; ยุทธศาสตร์ จชต. &rarr; ยุทธศาสตร์สูงวัย &rarr; บุคลากรภาครัฐ)
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <div class="relative">
-              <input id="searchInput" type="text" oninput="renderAll()" placeholder="ค้นหาโครงการ / หน่วย / หมายเหตุ..."
-                class="text-xs bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-2 w-60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500" />
-              <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <!-- Context Schema Switcher inside Table Header -->
+            <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-0.5">
+              <button id="tblModeBureauBtn" onclick="setTableContextMode('bureau')"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-purple-900 shadow-sm transition">
+                บริบทสำนักงบประมาณ
+              </button>
+              <button id="tblModePrdBtn" onclick="setTableContextMode('prd')"
+                class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+                บริบทแผนกรมฯ (IMPACT)
+              </button>
             </div>
+
             <button onclick="exportSimulatedCSV()"
               class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shadow-sm">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
@@ -500,7 +512,7 @@
 
       <div class="card overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100">
-          <h4 class="text-sm font-bold text-slate-900">รายชื่อโครงการในชุด Backup (10 โครงการ)</h4>
+          <h4 class="text-sm font-bold text-slate-900">รายชื่อโครงการในชุด Backup</h4>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-left border-collapse">
@@ -529,14 +541,18 @@
 
 <script>
 // ============================================================================
-// 1. EMBEDDED INITIAL DATASETS (REPLACED AUTOMATICALLY ON GOOGLE SHEET SYNC)
+// 1. LOCKED DEFAULT GOOGLE SHEET SOURCE + OFFLINE FALLBACK
 // ============================================================================
+const LOCKED_SHEET_ID = '1f2Dcx06K5rT1BcvAfIqvjfgRye7gCiDKH6hjzmu_-eY';
+
 const EMBEDDED_PROJECTS = [{"id": "BASE-01", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 30,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 30000000}, "subplanCode": "A", "subplan": "A | แผนย่อยที่ 4 : ยกระดับโครงข่ายกระจายเสียงและโทรทัศน์ดิจิทัล", "name": "โครงการส่งเสริมและเปิดโอกาสให้ผู้พิการเข้าถึง รับรู้ และใช้ประโยชน์จากรายการโทรทัศน์", "unit": "สปท.7", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ (ฐานปี 70 ตามแผน 7.70 ลบ. / พ.ร.บ. 5.50 ลบ.)", "base70": 7700000.0, "req71": 30000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 30000000.0}, {"id": "PR-01", "source": "2_งบ_PR", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 10,800,000 บาท", "catSplits": {"งบดำเนินงาน": 10800000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์ข้อมูลข่าวสารภาครัฐผ่านทีวีท้องถิ่น (ทีวีภูมิภาค)", "unit": "สปท.7", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ (โครงการเสนอใหม่ปี 71)", "base70": 0.0, "req71": 10800000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 10800000.0}, {"id": "BASE-02", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,945,000 บาท", "catSplits": {"งบดำเนินงาน": 1945000}, "subplanCode": "T", "subplan": "T | แผนย่อยที่ 6 : ขับเคลื่อนสู่องค์กรสมรรถนะสูงยุคดิจิทัล", "name": "โครงการเสริมทักษะวิชาชีพด้านการประชาสัมพันธ์และสื่อสารมวลชนที่เหมาะสมกับยุคดิจิทัล", "unit": "สปช.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 1823600.0, "req71": 1945000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1945000.0}, {"id": "BASE-03", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,790,000 บาท", "catSplits": {"งบดำเนินงาน": 1790000}, "subplanCode": "T", "subplan": "T | แผนย่อยที่ 6 : ขับเคลื่อนสู่องค์กรสมรรถนะสูงยุคดิจิทัล", "name": "โครงการอบรมหลักสูตร “นักบริหารงานประชาสัมพันธ์ระดับสูง”", "unit": "สปช.", "isNew": false, "reqType": "เสนอรวมกับค่าใช้จ่ายฝึกอบรมสัมมนา", "note": "เสนอรวมกับค่าใช้จ่ายฝึกอบรมสัมมนา", "base70": 1790000.0, "req71": 1790000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1790000.0}, {"id": "BASE-04", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 50,000 บาท", "catSplits": {"งบดำเนินงาน": 50000}, "subplanCode": "T", "subplan": "T | แผนย่อยที่ 6 : ขับเคลื่อนสู่องค์กรสมรรถนะสูงยุคดิจิทัล", "name": "โครงการพัฒนาบุคลากรด้านดิจิทัล ประจำปีงบประมาณ พ.ศ. 2571", "unit": "สปช.", "isNew": false, "reqType": "เสนอรวมกับค่าใช้จ่ายฝึกอบรมสัมมนา", "note": "เสนอรวมกับค่าใช้จ่ายฝึกอบรมสัมมนา (ต่อยอดทักษะดิจิทัล)", "base70": 0.0, "req71": 50000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 50000.0}, {"id": "BASE-05", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 3,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 3000000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการบริหารจัดการข้อมูลข่าวสาร เพื่อการประชาสัมพันธ์และสร้างการรับรู้", "unit": "กสร.", "isNew": false, "reqType": "อยู่ในแผนงานพื้นฐาน (โอรวบรวมแล้ว)", "note": "อยู่ในแผนงานพื้นฐาน (โอนรวบรวมแล้ว)", "base70": 3400000.0, "req71": 3000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 3000000.0}, {"id": "BASE-06", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 12,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 12000000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการประชาสัมพันธ์ในภาวะวิกฤต", "unit": "กสร.", "isNew": false, "reqType": "อยู่ในแผนงานพื้นฐาน (โอรวบรวมแล้ว)", "note": "อยู่ในแผนงานพื้นฐาน (โอนรวบรวมแล้ว) - เชื่อมแผน ปภ.", "base70": 2900000.0, "req71": 12000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 12000000.0}, {"id": "BASE-07", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 7,858,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 7858000}, "subplanCode": "I", "subplan": "I | แผนย่อยที่ 1 : ผนึกกำลังภาคีเครือข่ายและเปิดพื้นที่รับฟังเสียงประชาชน", "name": "โครงการกำหนดนโยบายและพัฒนาการประชาสัมพันธ์ของประเทศ", "unit": "กยผ.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 6590000.0, "req71": 7858000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 7858000.0}, {"id": "BASE-08", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 1,650,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 1650000}, "subplanCode": "I", "subplan": "I | แผนย่อยที่ 1 : ผนึกกำลังภาคีเครือข่ายและเปิดพื้นที่รับฟังเสียงประชาชน", "name": "โครงการสำรวจความต้องการรับรู้ข้อมูลข่าวสารของประชาชน", "unit": "กยผ.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ (ฐานปี 70 รวมงบ PR สมทบ 6 ลบ. = 7.65 ลบ.)", "base70": 7650000.0, "req71": 1650000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1650000.0}, {"id": "PR-02", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์เพื่อรองรับสังคมสูงวัย", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 3,047,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 3047000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์การเตรียมความพร้อมเพื่อรองรับสังคมสูงวัย", "unit": "กยผ.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 3047000.0, "req71": 3047000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 3047000.0}, {"id": "BASE-09", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 6,000,000 บาท", "catSplits": {"งบดำเนินงาน": 6000000}, "subplanCode": "I", "subplan": "I | แผนย่อยที่ 1 : ผนึกกำลังภาคีเครือข่ายและเปิดพื้นที่รับฟังเสียงประชาชน", "name": "โครงการประเมินผลสัมฤทธิ์การประชาสัมพันธ์ภาครัฐ เพื่อกำหนดทิศทางและยกระดับการพัฒนาสู่ประโยชน์ของประชาชน (New)", "unit": "กยผ.", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New)", "base70": 0.0, "req71": 6000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 6000000.0}, {"id": "PR-03", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ขับเคลื่อนการแก้ไขปัญหาจังหวัดชายแดนภาคใต้", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 13,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 13000000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการสร้างความเข้าใจและความร่วมมือเพื่อแก้ไขปัญหาและพัฒนาจังหวัดชายแดนภาคใต้", "unit": "สปท.6", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - เชื่อมแผนความมั่นคงแห่งชาติ", "base70": 13000000.0, "req71": 13000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 13000000.0}, {"id": "PR-04", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 2,722,000 บาท", "catSplits": {"งบดำเนินงาน": 2722000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์รณรงค์ป้องกันและแก้ไขปัญหายาเสพติดและปราบปรามผู้มีอิทธิพล", "unit": "สปท.8", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 1500000.0, "req71": 2722000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 2722000.0}, {"id": "BASE-10", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 1,800,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 1800000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการสถานีอาสาบรรเทาทุกข์เพื่อประชาชน", "unit": "สวท.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - เชื่อมแผน ปภ.", "base70": 1800000.0, "req71": 1800000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1800000.0}, {"id": "BASE-11", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 2,740,000 บาท", "catSplits": {"งบดำเนินงาน": 2740000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการดำเนินงานด้านรายการวิทยุส่งเสริมศิลปวัฒนธรรม (New)", "unit": "สวท.", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New) (ปี 70 มีโครงการดนตรี สวท. 2 ลบ.)", "base70": 0.0, "req71": 2740000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 2740000.0}, {"id": "BASE-12", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 15,434,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 15434000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการผลิตและเผยแพร่ข้อมูลข่าวสารผ่านสื่อภาษาอังกฤษ", "unit": "สทท.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 10522000.0, "req71": 15434000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 15434000.0}, {"id": "BASE-13", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 145,404,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 145404000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการดำเนินงานด้านข่าวโทรทัศน์และวิทยุกระจายเสียง", "unit": "สทท.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ (ฐานปี 70 ตาม Excel 120.57 ลบ. / พ.ร.บ. 114.67 ลบ.)", "base70": 120565502.0, "req71": 145404000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 145404000.0}, {"id": "BASE-14", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 3,030,000 บาท", "catSplits": {"งบดำเนินงาน": 3030000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการผลิตและเผยแพร่รายการทางสถานีโทรทัศน์ (New)", "unit": "สทท.", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New) (ปี 70 มีรายการโทรทัศน์ 1.642 ลบ.)", "base70": 1642000.0, "req71": 3030000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 3030000.0}, {"id": "PR-05", "source": "2_งบ_PR", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,000,000 บาท", "catSplits": {"งบดำเนินงาน": 1000000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์กฎหมายสำหรับประชาชน (New)", "unit": "สทท.", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New) (ปี 70 มี ปชส.กฎหมาย 0.88 ลบ.)", "base70": 880000.0, "req71": 1000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1000000.0}, {"id": "BASE-15", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 600,000 บาท", "catSplits": {"งบดำเนินงาน": 600000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการจัดซื้อสิทธิ์การเผยแพร่งานดนตรีกรรมและสิ่งบันทึกเสียง (งานเพลงจากต่างประเทศ) (New)", "unit": "สทท.", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New)", "base70": 0.0, "req71": 600000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 600000.0}, {"id": "PR-06", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 1,770,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 1770000}, "subplanCode": "I", "subplan": "I | แผนย่อยที่ 1 : ผนึกกำลังภาคีเครือข่ายและเปิดพื้นที่รับฟังเสียงประชาชน", "name": "โครงการสร้างและพัฒนาเครือข่ายประชาสัมพันธ์เพื่อบริการข้อมูลข่าวสารไปสู่ประชาชน", "unit": "กสก.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 1200000.0, "req71": 1770000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1770000.0}, {"id": "PR-07", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 16,850,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 16850000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์เพื่อเสริมสร้างความรักในสถาบันหลักของชาติ", "unit": "กสก.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 6350000.0, "req71": 16850000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 16850000.0}, {"id": "BASE-16", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 26,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 26000000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการประชาสัมพันธ์ด้านต่างประเทศ", "unit": "กตป.", "isNew": false, "reqType": "อยู่ในแผนงานพื้นฐาน (โอรวบรวมแล้ว)", "note": "อยู่ในแผนงานพื้นฐาน (โอนรวบรวมแล้ว)", "base70": 6750000.0, "req71": 26000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 26000000.0}, {"id": "BASE-17", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "หลายหมวดงบ (รายจ่ายอื่น/อุดหนุน/ดำเนินงาน)", "catDetail": "งบรายจ่ายอื่น 7,300,000 / งบเงินอุดหนุน 1,073,000 / งบดำเนินงาน 180,400 บาท", "catSplits": {"งบรายจ่ายอื่น": 7300000, "งบเงินอุดหนุน": 1073000, "งบดำเนินงาน": 180400}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการความร่วมมือระหว่างประเทศ", "unit": "กตป.", "isNew": false, "reqType": "อยู่ในแผนงานพื้นฐาน (โอรวบรวมแล้ว)", "note": "อยู่ในแผนงานพื้นฐาน (โอนรวบรวมแล้ว) - แยก 3 หมวดงบ", "base70": 3525300.0, "req71": 8553400.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 8553400.0}, {"id": "BASE-18", "source": "1_งบพื้นฐาน", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 5,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 5000000}, "subplanCode": "P", "subplan": "P | แผนย่อยที่ 3 : พัฒนาแพลตฟอร์มสื่อดิจิทัลและคลังข้อมูล", "name": "โครงการบริหารจัดการข้อมูลศูนย์ข้อมูลเว็บไซต์กลางของประเทศไทย", "unit": "กตป.", "isNew": false, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ", "base70": 3000000.0, "req71": 5000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 5000000.0}, {"id": "PR-08", "source": "2_งบ_PR", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบรายจ่ายอื่น", "catDetail": "งบรายจ่ายอื่น 18,000,000 บาท", "catSplits": {"งบรายจ่ายอื่น": 18000000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "ประชาสัมพันธ์ประชาคมอาเซียนและความร่วมมือกับภูมิภาคอื่น ๆ: การเป็นประธานอาเซียนของไทย (New)", "unit": "กตป.", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New) (ปี 70 มี ปชส.อาเซียน 4.85 ลบ.)", "base70": 4850000.0, "req71": 18000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 18000000.0}, {"id": "PR-09", "source": "2_งบ_PR", "actPlan": "แผนงานพื้นฐานด้านการพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 350,000 บาท", "catSplits": {"งบดำเนินงาน": 350000}, "subplanCode": "I", "subplan": "I | แผนย่อยที่ 1 : ผนึกกำลังภาคีเครือข่ายและเปิดพื้นที่รับฟังเสียงประชาชน", "name": "โครงการLocal Creator ลพบุรี: ปั้นนักสื่อสารท้องถิ่น อัปสกิลสู้โลกรวน (New)", "unit": "ส.ปชส.ลพบุรี", "isNew": true, "reqType": "คำขอขาขึ้นปกติ", "note": "คำขอขาขึ้นปกติ - โครงการใหม่ (New)", "base70": 0.0, "req71": 350000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 350000.0}];
 const EMBEDDED_BACKUP = [{"id": "BK-01", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,500,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 1500000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์เปิดประตูการค้าชายแดน 4 ภูมิภาค ส่งเสริมเขตเศรษฐกิจ และ SMEs", "unit": "สปท.2", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 1500000.0, "req71": 1500000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1500000.0}, {"id": "BK-02", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 573,600 บาท (งบ PR ของรัฐ/พื้นฐานแฝง)", "catSplits": {"งบดำเนินงาน": 573600}, "subplanCode": "T", "subplan": "T | แผนย่อยที่ 6 : ขับเคลื่อนสู่องค์กรสมรรถนะสูงยุคดิจิทัล", "name": "โครงการสนับสนุนการเสริมทักษะวิชาชีพด้านการประชาสัมพันธ์และสื่อสารมวลชนที่เหมาะสมกับยุคดิจิทัล", "unit": "สปช.", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ (พื้นฐานแฝง)", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ (พื้นฐานแฝง)", "base70": 0.0, "req71": 573600.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 573600.0}, {"id": "BK-03", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 3,312,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 3312000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์เพื่อแก้ไขปัญหาแรงงาน การค้ามนุษย์ และการพัฒนาเพื่อยกระดับแรงงาน", "unit": "สปท.5", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 1500000.0, "req71": 3312000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 3312000.0}, {"id": "BK-04", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 200,000 บาท (งบ PR ของรัฐ/พื้นฐานแฝง)", "catSplits": {"งบดำเนินงาน": 200000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการสนับสนุนการประชาสัมพันธ์ภาครัฐ", "unit": "กสร.", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ (พื้นฐานแฝง)", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ (พื้นฐานแฝง)", "base70": 200000.0, "req71": 200000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 200000.0}, {"id": "BK-05", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,250,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 1250000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์รักษ์น้ำ รักษ์สิ่งแวดล้อมเพื่อสร้างคุณภาพชีวิตที่ดีอย่างยั่งยืน", "unit": "สปท.4", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 1250000.0, "req71": 1250000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1250000.0}, {"id": "BK-06", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,000,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 1000000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์เกษตรวิถีใหม่และเศรษฐกิจฐานราก", "unit": "สปท.1", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 1000000.0, "req71": 1000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1000000.0}, {"id": "BK-07", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 8,860,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 8860000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์การจัดการปัญหาฝุ่นละออง PM 2.5", "unit": "สปท.3", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 1000000.0, "req71": 8860000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 8860000.0}, {"id": "BK-08", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 1,200,000 บาท (งบ PR ของรัฐ/พื้นฐานแฝง)", "catSplits": {"งบดำเนินงาน": 1200000}, "subplanCode": "M", "subplan": "M | แผนย่อยที่ 2 : พลิกโฉมการสื่อสารนโยบายภาครัฐเชิงรุกและรู้เท่าทันสื่อ", "name": "โครงการประชาสัมพันธ์สร้างการรับรู้ผ่านสื่อกิจกรรม", "unit": "กสก.", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ (พื้นฐานแฝง)", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ (พื้นฐานแฝง)", "base70": 1200000.0, "req71": 1200000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 1200000.0}, {"id": "BK-09", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 2,030,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 2030000}, "subplanCode": "T", "subplan": "T | แผนย่อยที่ 6 : ขับเคลื่อนสู่องค์กรสมรรถนะสูงยุคดิจิทัล", "name": "โครงการสื่อสารองค์การกรมประชาสัมพันธ์", "unit": "สลก.", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 2030000.0, "req71": 2030000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 2030000.0}, {"id": "BK-10", "source": "4_Backup_งบPRของรัฐ", "actPlan": "แผนงานยุทธศาสตร์ปรับเปลี่ยนค่านิยมและวัฒนธรรม", "budgetCat": "งบดำเนินงาน", "catDetail": "งบดำเนินงาน 2,000,000 บาท (งบ PR ของรัฐ)", "catSplits": {"งบดำเนินงาน": 2000000}, "subplanCode": "C", "subplan": "C | แผนย่อยที่ 5 : เสริมสร้างความเชื่อมั่นและภาพลักษณ์ประเทศ", "name": "โครงการประชาสัมพันธ์เพื่อสร้างภาพลักษณ์ (Image and Branding) ด้านการท่องเที่ยวเชิงธุรกิจของไทย", "unit": "กตป.", "isNew": false, "reqType": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "note": "ไม่ได้เสนอคำขอขาขึ้น เป็นโครงการที่ใช้งบ PR ของรัฐ", "base70": 1090000.0, "req71": 2000000.0, "v1": null, "v2": null, "v3": null, "active": true, "simBudget": 2000000.0}];
 
 let projects = JSON.parse(JSON.stringify(EMBEDDED_PROJECTS));
 let backupProjects = JSON.parse(JSON.stringify(EMBEDDED_BACKUP));
-let activeTab = 'strategy';
+let activeTab = 'bureau';          // Default main page = บริบทสำนักงบประมาณ
+let tableContextMode = 'bureau';   // Default project table = บริบทสำนักงบประมาณ (no ID, no IMPACT subplan, no Note)
+let rankedBarLimit = 'ALL';        // Show all filtered items ranked highest -> lowest
 let comparisonMode = false;
 let charts = {};
 
@@ -548,6 +564,54 @@ const SUBPLAN_COLORS = {
   'C': '#d97706',
   'T': '#db2777'
 };
+
+function getSubplanColor(sp) {
+  const code = (sp || '').charAt(0);
+  return SUBPLAN_COLORS[code] || '#64748b';
+}
+
+// Custom Act Plan Rank:
+// 1: พื้นฐาน -> 2: ยุทธศาสตร์ปรับเปลี่ยน -> 3: ยุทธศาสตร์ จชต. -> 4: ยุทธศาสตร์สูงวัย -> 50: อื่นๆ -> 99: บุคลากร (สุดท้าย)
+function getActPlanRank(ap) {
+  const s = String(ap || '').trim();
+  if (s.includes('พื้นฐาน')) return 1;
+  if (s.includes('ปรับเปลี่ยน') || s.includes('ค่านิยม')) return 2;
+  if (s.includes('ชายแดนภาคใต้') || s.includes('จชต')) return 3;
+  if (s.includes('สูงวัย')) return 4;
+  if (s.includes('บุคลากร')) return 99;
+  return 50;
+}
+
+function getActPlanBadgeStyle(ap) {
+  const rank = getActPlanRank(ap);
+  if (rank === 1) return { bg: 'bg-purple-50 text-purple-900 border-purple-200', barColor: '#6d28d9' };
+  if (rank === 2) return { bg: 'bg-blue-50 text-blue-900 border-blue-200', barColor: '#2563eb' };
+  if (rank === 3) return { bg: 'bg-amber-50 text-amber-900 border-amber-200', barColor: '#d97706' };
+  if (rank === 4) return { bg: 'bg-emerald-50 text-emerald-900 border-emerald-200', barColor: '#059669' };
+  if (rank === 99) return { bg: 'bg-slate-100 text-slate-700 border-slate-300', barColor: '#475569' };
+  return { bg: 'bg-cyan-50 text-cyan-900 border-cyan-200', barColor: '#0891b2' };
+}
+
+function sortActPlans(list) {
+  return [...list].sort((a, b) => {
+    const ra = getActPlanRank(a);
+    const rb = getActPlanRank(b);
+    if (ra !== rb) return ra - rb;
+    return String(a).localeCompare(String(b), 'th');
+  });
+}
+
+function sortSubplans(list) {
+  const order = ['I', 'M', 'P', 'A', 'C', 'T'];
+  return [...list].sort((a, b) => {
+    const ia = order.indexOf((a || '').charAt(0));
+    const ib = order.indexOf((b || '').charAt(0));
+    const wa = ia === -1 ? 99 : ia;
+    const wb = ib === -1 ? 99 : ib;
+    if (wa !== wb) return wa - wb;
+    return String(a).localeCompare(String(b), 'th');
+  });
+}
 
 function fmt(num) {
   return Number(num || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -562,22 +626,8 @@ function escapeHtml(str) {
 }
 
 // ============================================================================
-// 2. HEADER DRAWER & COMPARISON MODE
+// 2. COMPARISON MODE & TABLE CONTEXT MODE TOGGLES
 // ============================================================================
-function toggleSheetDrawer() {
-  document.getElementById('sheetDrawer').classList.toggle('hidden');
-}
-
-function quickSyncOrOpenPanel() {
-  const rawInput = document.getElementById('gsUrlInput').value;
-  if (extractSheetId(rawInput)) {
-    syncFromGoogleSheet(false);
-  } else {
-    document.getElementById('sheetDrawer').classList.remove('hidden');
-    document.getElementById('gsUrlInput').focus();
-  }
-}
-
 function setComparisonMode(enabled) {
   comparisonMode = !!enabled;
   const btn = document.getElementById('toggleCompareBtn');
@@ -596,12 +646,11 @@ function setComparisonMode(enabled) {
     document.getElementById('kpiCard4Baseline').classList.add('hidden');
     document.getElementById('kpiCard4Compare').classList.remove('hidden');
 
+    document.getElementById('bureauPie1Sub').textContent = 'ยอดงบประมาณหลังปรับปรุงปัจจุบัน (คลิกชิ้นกราฟเพื่อฟิลเตอร์)';
+    document.getElementById('crossTabTitle').textContent = 'ตารางสรุปไขว้ : แผนงานตาม พ.ร.บ. × หมวดงบ (ยอดหลังปรับปรุง)';
     document.getElementById('subplanPieSubtitle').textContent = 'สัดส่วนงบหลังปรับลด/จำลองปัจจุบัน';
     document.getElementById('subplanBarTitle').textContent = 'เปรียบเทียบฐานปี 2570 vs ขอตั้ง 2571 vs หลังปรับปรุง';
-    document.getElementById('bureauPie1Sub').textContent = 'ยอดงบประมาณหลังปรับปรุงปัจจุบัน';
-    document.getElementById('crossTabTitle').textContent = 'ตารางสรุปไขว้ : แผนงานตาม พ.ร.บ. × หมวดงบ (ยอดหลังปรับปรุง)';
     document.getElementById('unitChartSub').textContent = 'ขอตั้ง 2571 vs หลังปรับปรุง (ล้านบาท)';
-    document.getElementById('tableHelpText').textContent = 'ติ๊กเครื่องหมายถูกออกเพื่อจำลองตัดโครงการ หรือแก้ตัวเลขในช่องงบปรับปรุงได้ทันที';
   } else {
     btn.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold border border-purple-200 bg-purple-50 text-purple-900 hover:bg-purple-100 transition flex items-center gap-1.5';
     dot.className = 'w-2 h-2 rounded-full bg-purple-400';
@@ -613,12 +662,11 @@ function setComparisonMode(enabled) {
     document.getElementById('kpiCard4Baseline').classList.remove('hidden');
     document.getElementById('kpiCard4Compare').classList.add('hidden');
 
-    document.getElementById('subplanPieSubtitle').textContent = 'คลิกชิ้นกราฟเพื่อดูโครงการในแผนย่อยนั้น';
+    document.getElementById('bureauPie1Sub').textContent = 'ยอดงบประมาณที่ขอรับจัดสรร 2571 (คลิกชิ้นกราฟเพื่อฟิลเตอร์)';
+    document.getElementById('crossTabTitle').textContent = 'ตารางสรุปไขว้ : แผนงานตาม พ.ร.บ. × หมวดงบประมาณ (ยอดขอรับจัดสรร 2571)';
+    document.getElementById('subplanPieSubtitle').textContent = 'คลิกชิ้นกราฟเพื่อดูรายการในกลุ่มนั้น';
     document.getElementById('subplanBarTitle').textContent = 'เปรียบเทียบฐานปี 2570 และ งบขอรับจัดสรร 2571';
-    document.getElementById('bureauPie1Sub').textContent = 'ยอดงบประมาณที่ขอรับจัดสรร 2571';
-    document.getElementById('crossTabTitle').textContent = 'ตารางสรุปไขว้ : แผนงานตาม พ.ร.บ. × หมวดงบประมาณ';
     document.getElementById('unitChartSub').textContent = 'หน่วย: ล้านบาท';
-    document.getElementById('tableHelpText').textContent = 'คลิกช่องหมายเหตุเพื่อแก้ไขข้อความได้โดยตรง และส่งออกเป็น CSV เพื่ออัปเดตกลับเข้า Google Sheet';
   }
   renderAll();
 }
@@ -627,13 +675,44 @@ function toggleComparisonMode() {
   setComparisonMode(!comparisonMode);
 }
 
+function setTableContextMode(mode) {
+  tableContextMode = mode;
+  const bBtn = document.getElementById('tblModeBureauBtn');
+  const pBtn = document.getElementById('tblModePrdBtn');
+  const help = document.getElementById('tableHelpText');
+
+  if (mode === 'bureau') {
+    bBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-purple-900 shadow-sm transition';
+    pBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition';
+    help.textContent = 'บริบทสำนักงบประมาณ : เรียงตามแผนงาน พ.ร.บ. (พื้นฐาน → ยุทธศาสตร์ปรับเปลี่ยน → ยุทธศาสตร์ จชต. → ยุทธศาสตร์สูงวัย → บุคลากรภาครัฐ)';
+  } else {
+    pBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-purple-900 shadow-sm transition';
+    bBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition';
+    help.textContent = 'บริบทแผนกรมฯ (IMPACT) : แสดงรหัส แผนย่อย 71 และช่องแก้ไขหมายเหตุ';
+  }
+  renderProjectTable(getFilteredProjects());
+}
+
+function setRankedBarLimit(limit) {
+  rankedBarLimit = limit;
+  const btnAll = document.getElementById('btnRankAll');
+  const btn15 = document.getElementById('btnRankTop15');
+  if (limit === 'ALL') {
+    btnAll.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-purple-900 shadow-sm transition';
+    btn15.className = 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition';
+  } else {
+    btn15.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-purple-900 shadow-sm transition';
+    btnAll.className = 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition';
+  }
+  renderCharts(getFilteredProjects());
+}
+
 // ============================================================================
 // 3. DROPDOWN FILTERS
 // ============================================================================
 function populateFilterDropdowns() {
-  const order = ['I', 'M', 'P', 'A', 'C', 'T'];
-  const subplans = [...new Set(projects.map(p => p.subplan))].sort((a, b) => order.indexOf(a.charAt(0)) - order.indexOf(b.charAt(0)));
-  const actPlans = [...new Set(projects.map(p => p.actPlan))].sort();
+  const actPlans = sortActPlans([...new Set(projects.map(p => p.actPlan))]);
+  const subplans = sortSubplans([...new Set(projects.map(p => p.subplan))]);
   const cats = [...new Set(projects.map(p => p.budgetCat))].sort();
   const units = [...new Set(projects.map(p => p.unit))].sort();
 
@@ -645,9 +724,9 @@ function populateFilterDropdowns() {
     if ([...el.options].some(o => o.value === cur)) el.value = cur;
   };
 
-  fillSelect('filterSubplan', subplans, 'ทุกแผนย่อย (I-M-P-A-C-T)');
   fillSelect('filterActPlan', actPlans, 'ทุกแผนงานตาม พ.ร.บ.');
   fillSelect('filterBudgetCat', cats, 'ทุกหมวดงบ');
+  fillSelect('filterSubplan', subplans, 'ทุกแผนย่อย (I-M-P-A-C-T)');
   fillSelect('filterUnit', units, `ทุกหน่วยงาน (${units.length})`);
 }
 
@@ -671,32 +750,8 @@ function clearAllFilters() {
 }
 
 // ============================================================================
-// 4. GOOGLE SHEETS LIVE SYNC (MASTER + BACKUP)
+// 4. AUTOMATIC GOOGLE SHEETS LIVE SYNC (FIXED TO LOCKED_SHEET_ID)
 // ============================================================================
-function extractSheetId(input) {
-  const trimmed = (input || '').trim();
-  const match = trimmed.match(/\/d\/([a-zA-Z0-9-_]+)/);
-  if (match) return match[1];
-  if (/^[a-zA-Z0-9-_]{25,}$/.test(trimmed)) return trimmed;
-  return null;
-}
-
-function copyShareableLink() {
-  const rawInput = document.getElementById('gsUrlInput').value;
-  const sheetId = extractSheetId(rawInput);
-  if (!sheetId) {
-    alert('กรุณาวางลิงก์ Google Sheet ก่อนกดคัดลอกลิงก์ผูกชีตครับ');
-    return;
-  }
-  const baseUrl = window.location.href.split('?')[0];
-  const shareUrl = `${baseUrl}?sheet=${sheetId}`;
-  navigator.clipboard.writeText(shareUrl).then(() => {
-    alert('คัดลอกลิงก์ผูกชีตเรียบร้อยแล้ว! สามารถส่งลิงก์นี้เปิดในห้องประชุมได้ทันที');
-  }).catch(() => {
-    prompt('คัดลอกลิงก์ด้านล่างนี้เพื่อแชร์:', shareUrl);
-  });
-}
-
 function parseGvizRows(rows) {
   const parsed = [];
   let hasAdj = false;
@@ -709,9 +764,9 @@ function parseGvizRows(rows) {
     const name = String(getVal(6)).trim();
     if (!name || id === 'รวมทั้งหมด' || id.startsWith('รวมทั้งสิ้น') || id === 'รหัสโครงการ') return;
 
-    const subplan = String(getVal(5)).trim();
+    const subplan = String(getVal(5)).trim() || 'ไม่ระบุแผนย่อย';
     const spCode = subplan.charAt(0) || 'M';
-    const bCat = String(getVal(3)).trim();
+    const bCat = String(getVal(3)).trim() || 'งบดำเนินงาน';
     const req71 = getNum(11);
     const v1 = (c[12] && typeof c[12].v === 'number') ? c[12].v : null;
     const v2 = (c[13] && typeof c[13].v === 'number') ? c[13].v : null;
@@ -725,20 +780,20 @@ function parseGvizRows(rows) {
     if (bCat.includes('หลายหมวดงบ')) {
       catSplits = { 'งบรายจ่ายอื่น': 7300000, 'งบเงินอุดหนุน': 1073000, 'งบดำเนินงาน': 180400 };
     } else {
-      catSplits[bCat || 'งบดำเนินงาน'] = req71;
+      catSplits[bCat] = req71;
     }
 
     parsed.push({
       id: id || `ROW-${i}`,
       source: String(getVal(1)).trim() || '1_งบพื้นฐาน',
-      actPlan: String(getVal(2)).trim(),
+      actPlan: String(getVal(2)).trim() || 'ไม่ระบุแผนงาน',
       budgetCat: bCat,
       catDetail: String(getVal(4)).trim(),
       catSplits: catSplits,
       subplanCode: spCode,
       subplan: subplan,
       name: name,
-      unit: String(getVal(7)).trim(),
+      unit: String(getVal(7)).trim() || '-',
       isNew: String(getVal(8)).includes('ใหม่') || name.includes('(New)'),
       reqType: String(getVal(9)).trim(),
       note: String(getVal(9)).trim(),
@@ -755,33 +810,38 @@ function parseGvizRows(rows) {
 }
 
 function syncFromGoogleSheet(isSilent = false) {
-  const rawInput = document.getElementById('gsUrlInput').value;
-  const sheetId = extractSheetId(rawInput);
-  if (!sheetId) {
-    if (!isSilent) alert('กรุณาวาง URL ของ Google Sheet หรือ Sheet ID ให้ถูกต้องครับ');
-    return;
-  }
-  localStorage.setItem('prd71_gs_url', rawInput);
   window._isSilentSync = isSilent;
 
   const btnText = document.getElementById('syncBtnText');
-  btnText.textContent = 'กำลังซิงก์...';
+  const syncIcon = document.getElementById('syncIcon');
+  btnText.textContent = 'กำลังอัปเดต...';
+  syncIcon.classList.add('animate-spin');
+
+  const ts = Date.now();
 
   const sMaster = document.createElement('script');
-  sMaster.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json;responseHandler:handleMasterResponse&sheet=${encodeURIComponent('MASTER_งบประมาณ_2571')}`;
+  sMaster.src = `https://docs.google.com/spreadsheets/d/${LOCKED_SHEET_ID}/gviz/tq?tqx=out:json;responseHandler:handleMasterResponse&sheet=${encodeURIComponent('MASTER_งบประมาณ_2571')}&_=${ts}`;
   sMaster.onerror = () => {
-    if (!isSilent) alert('ไม่สามารถเชื่อมต่อ Google Sheet ได้ กรุณาตรวจสอบว่าเปิดแชร์สิทธิ์เป็น "ทุกคนที่มีลิงก์สามารถดูได้"');
-    btnText.textContent = 'ซิงก์ชีต';
+    btnText.textContent = 'รีเฟรชข้อมูล';
+    syncIcon.classList.remove('animate-spin');
+    document.getElementById('syncStatusPill').className = 'hidden md:inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200';
+    document.getElementById('syncDot').className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
+    document.getElementById('dataSourceBadge').textContent = 'ออฟไลน์ (ใช้ข้อมูลสำรองในเครื่อง)';
+    if (!isSilent) {
+      alert('ไม่สามารถเชื่อมต่อ Google Sheet ได้ในขณะนี้ กรุณาตรวจสอบอินเทอร์เน็ตหรือสิทธิ์การแชร์ชีต');
+    }
   };
   document.body.appendChild(sMaster);
 
   const sBackup = document.createElement('script');
-  sBackup.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json;responseHandler:handleBackupResponse&sheet=${encodeURIComponent('4_Backup_งบPRของรัฐ')}`;
+  sBackup.src = `https://docs.google.com/spreadsheets/d/${LOCKED_SHEET_ID}/gviz/tq?tqx=out:json;responseHandler:handleBackupResponse&sheet=${encodeURIComponent('4_Backup_งบPRของรัฐ')}&_=${ts}`;
   document.body.appendChild(sBackup);
 }
 
 window.handleMasterResponse = function(response) {
-  document.getElementById('syncBtnText').textContent = 'ซิงก์ชีต';
+  document.getElementById('syncBtnText').textContent = 'รีเฟรชข้อมูล';
+  document.getElementById('syncIcon').classList.remove('animate-spin');
+
   if (!response || response.status !== 'ok') {
     if (!window._isSilentSync) alert('เกิดข้อผิดพลาดในการอ่านแท็บ MASTER_งบประมาณ_2571');
     return;
@@ -790,14 +850,12 @@ window.handleMasterResponse = function(response) {
   const { parsed, hasAdj } = parseGvizRows(response.table.rows);
   if (parsed.length > 0) {
     projects = parsed;
+    const nowStr = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('syncStatusPill').className = 'hidden md:inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200';
     document.getElementById('syncDot').className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
-    document.getElementById('dataSourceBadge').textContent = `ซิงก์ชีตแล้ว (${projects.length} โครงการ)`;
-    document.getElementById('sheetDrawer').classList.add('hidden');
+    document.getElementById('dataSourceBadge').textContent = `ซิงก์สดจาก Google Sheet (${projects.length} รายการ • ${nowStr} น.)`;
     populateFilterDropdowns();
     setComparisonMode(hasAdj);
-    if (!window._isSilentSync) {
-      alert(`ซิงก์ข้อมูลสำเร็จ! โหลดทั้งหมด ${projects.length} โครงการหลัก`);
-    }
   }
 };
 
@@ -810,19 +868,6 @@ window.handleBackupResponse = function(response) {
     renderBackupView();
   }
 };
-
-function resetToEmbeddedData() {
-  localStorage.removeItem('prd71_gs_url');
-  document.getElementById('gsUrlInput').value = '';
-  projects = JSON.parse(JSON.stringify(EMBEDDED_PROJECTS));
-  backupProjects = JSON.parse(JSON.stringify(EMBEDDED_BACKUP));
-  document.getElementById('versionSelect').value = 'req71';
-  document.getElementById('syncDot').className = 'w-1.5 h-1.5 rounded-full bg-slate-400';
-  document.getElementById('dataSourceBadge').textContent = 'ข้อมูลตั้งต้น (27 โครงการ)';
-  document.getElementById('navBackupCount').textContent = backupProjects.length;
-  populateFilterDropdowns();
-  setComparisonMode(false);
-}
 
 // ============================================================================
 // 5. SIMULATION & NOTE HANDLERS
@@ -932,8 +977,7 @@ function getFilteredProjects() {
     if (fSrc === '3_งบลงทุน' && p.source !== '3_งบลงทุน') return false;
     if (fSrc === 'NEW_ONLY' && !p.isNew) return false;
     if (fSrc === 'CONT_ONLY' && p.isNew) return false;
-    if (fSrc === 'TRANSFERRED' && !p.note.includes('โอนรวบรวมแล้ว')) return false;
-    if (q && !(p.name.toLowerCase().includes(q) || p.unit.toLowerCase().includes(q) || p.note.toLowerCase().includes(q) || p.id.toLowerCase().includes(q))) return false;
+    if (q && !(p.name.toLowerCase().includes(q) || p.unit.toLowerCase().includes(q) || p.actPlan.toLowerCase().includes(q) || p.note.toLowerCase().includes(q))) return false;
     return true;
   });
 }
@@ -952,7 +996,11 @@ function switchContextTab(tab) {
   document.getElementById('quickSimToolbar').classList.toggle('hidden', isBackup || !comparisonMode);
   document.getElementById('jumpToProjectsBtn').classList.toggle('hidden', tab === 'projects' || isBackup);
 
-  ['strategy', 'bureau', 'unit', 'projects', 'backup'].forEach(t => {
+  // Auto-align table context mode if jumping from Strategy tab vs Bureau tab
+  if (tab === 'strategy') tableContextMode = 'prd';
+  else if (tab === 'bureau') tableContextMode = 'bureau';
+
+  ['bureau', 'strategy', 'unit', 'projects', 'backup'].forEach(t => {
     const btn = document.getElementById('tabBtn' + t.charAt(0).toUpperCase() + t.slice(1));
     const view = document.getElementById('view' + t.charAt(0).toUpperCase() + t.slice(1));
     btn.className = (t === tab)
@@ -963,12 +1011,16 @@ function switchContextTab(tab) {
   });
 
   if (isBackup) renderBackupView();
-  else if (tab !== 'projects') renderCharts();
+  else if (tab === 'projects') setTableContextMode(tableContextMode);
+  else renderCharts();
 }
 
-function filterAndJumpToProjects(filterType, value) {
+function filterAndJumpToProjects(filterType, value, preferredTableMode) {
+  if (filterType === 'actPlan') document.getElementById('filterActPlan').value = value;
+  if (filterType === 'budgetCat') document.getElementById('filterBudgetCat').value = value;
   if (filterType === 'subplan') document.getElementById('filterSubplan').value = value;
   if (filterType === 'unit') document.getElementById('filterUnit').value = value;
+  if (preferredTableMode) tableContextMode = preferredTableMode;
   renderAll();
   switchContextTab('projects');
 }
@@ -982,8 +1034,8 @@ function renderAll() {
   document.getElementById('navProjCount').textContent = filtered.length;
 
   renderKPIs(filtered);
-  renderStrategySummary(filtered);
   renderBureauCrossTab(filtered);
+  renderStrategySummary(filtered);
   renderUnitSummary(filtered);
   renderProjectTable(filtered);
   renderBackupView();
@@ -997,7 +1049,7 @@ function renderKPIs(list) {
   const s1Sum = list.filter(p => p.source === '1_งบพื้นฐาน').reduce((s, p) => s + getDisplayBudget(p), 0);
   const s2Sum = list.filter(p => p.source === '2_งบ_PR').reduce((s, p) => s + getDisplayBudget(p), 0);
 
-  document.getElementById('kpiCountBadge').textContent = `${list.length} โครงการ`;
+  document.getElementById('kpiCountBadge').textContent = `${list.length} รายการ`;
   document.getElementById('kpiReqTotal').textContent = fmt(reqSum);
   document.getElementById('kpiSourceSplitSub').textContent = `พื้นฐาน ${fmt(s1Sum)} • PR ${fmt(s2Sum)}`;
 
@@ -1014,7 +1066,7 @@ function renderKPIs(list) {
   const contSum = contItems.reduce((s, p) => s + p.req71, 0);
   document.getElementById('kpiNewBadge').textContent = `${newItems.length} โครงการ`;
   document.getElementById('kpiNewTotal').textContent = fmt(newSum);
-  document.getElementById('kpiContSummary').textContent = `ต่อเนื่อง ${contItems.length} โครงการ (${fmt(contSum)})`;
+  document.getElementById('kpiContSummary').textContent = `ต่อเนื่อง ${contItems.length} รายการ (${fmt(contSum)})`;
 
   if (comparisonMode) {
     const simSum = list.reduce((s, p) => s + getDisplayBudget(p), 0);
@@ -1025,7 +1077,7 @@ function renderKPIs(list) {
     const droppedCount = list.filter(p => getDisplayBudget(p) === 0 && p.req71 > 0).length;
     const reducedCount = list.filter(p => getDisplayBudget(p) > 0 && getDisplayBudget(p) < p.req71).length;
 
-    document.getElementById('kpiActiveCount').textContent = `คงไว้ ${activeCount} โครงการ`;
+    document.getElementById('kpiActiveCount').textContent = `คงไว้ ${activeCount} รายการ`;
     document.getElementById('kpiSimTotal').textContent = fmt(simSum);
 
     const ceiling = parseFloat(document.getElementById('targetCeilingInput').value) || 0;
@@ -1041,13 +1093,82 @@ function renderKPIs(list) {
 
     document.getElementById('kpiCutPct').textContent = `-${cutPct.toFixed(2)}%`;
     document.getElementById('kpiCutTotal').textContent = fmt(cutSum);
-    document.getElementById('kpiCutCount').textContent = `ตัดออก ${droppedCount} • ปรับลด ${reducedCount} โครงการ`;
+    document.getElementById('kpiCutCount').textContent = `ตัดออก ${droppedCount} • ปรับลด ${reducedCount} รายการ`;
   }
 }
 
+function getCategorySplitsForProject(p) {
+  const disp = getDisplayBudget(p);
+  if (disp === 0 || p.req71 === 0) return {};
+  const ratio = disp / p.req71;
+  const out = {};
+  Object.entries(p.catSplits || { [p.budgetCat]: p.req71 }).forEach(([k, v]) => {
+    out[k] = v * ratio;
+  });
+  return out;
+}
+
+function renderBureauCrossTab(list) {
+  const actPlans = sortActPlans([...new Set(projects.map(p => p.actPlan))]);
+  // Include งบบุคลากร dynamically if any item has it
+  const hasPersonnelCat = projects.some(p => p.budgetCat.includes('บุคลากร'));
+  const catCols = hasPersonnelCat
+    ? ['งบบุคลากร', 'งบดำเนินงาน', 'งบรายจ่ายอื่น', 'งบเงินอุดหนุน', 'งบลงทุน']
+    : ['งบดำเนินงาน', 'งบรายจ่ายอื่น', 'งบเงินอุดหนุน', 'งบลงทุน'];
+
+  const thead = document.getElementById('crossTabHead');
+  thead.innerHTML = `
+    <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+      <th class="py-3 px-4 font-semibold">แผนงานตาม พ.ร.บ. งบประมาณฯ</th>
+      ${catCols.map(c => `<th class="py-3 px-4 text-right font-semibold">${c}</th>`).join('')}
+      <th class="py-3 px-4 text-right font-semibold text-slate-900">รวมทั้งสิ้น (บาท)</th>
+    </tr>
+  `;
+
+  const colTotals = {};
+  catCols.forEach(c => colTotals[c] = 0);
+
+  const tbody = document.getElementById('crossTabBody');
+  let html = actPlans.map(ap => {
+    const items = list.filter(p => p.actPlan === ap);
+    const rowSums = {};
+    catCols.forEach(c => rowSums[c] = 0);
+    items.forEach(p => {
+      const splits = getCategorySplitsForProject(p);
+      Object.entries(splits).forEach(([cName, val]) => {
+        if (rowSums[cName] !== undefined) {
+          rowSums[cName] += val;
+          colTotals[cName] += val;
+        }
+      });
+    });
+    const rTot = Object.values(rowSums).reduce((a, b) => a + b, 0);
+    const style = getActPlanBadgeStyle(ap);
+    return `
+      <tr class="hover:bg-purple-50/50 cursor-pointer transition" onclick="filterAndJumpToProjects('actPlan', '${escapeHtml(ap)}', 'bureau')">
+        <td class="py-3 px-4 font-medium text-slate-800 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${style.barColor}"></span>
+          <span>${escapeHtml(ap)}</span>
+        </td>
+        ${catCols.map(c => `<td class="py-3 px-4 text-right num text-slate-600">${fmt(rowSums[c])}</td>`).join('')}
+        <td class="py-3 px-4 text-right font-bold text-slate-900 num">${fmt(rTot)}</td>
+      </tr>
+    `;
+  }).join('');
+
+  const grandTot = Object.values(colTotals).reduce((a, b) => a + b, 0);
+  html += `
+    <tr class="bg-purple-50/80 font-bold text-purple-950">
+      <td class="py-3 px-4">รวมทั้งสิ้นตามหมวดงบประมาณ</td>
+      ${catCols.map(c => `<td class="py-3 px-4 text-right num">${fmt(colTotals[c])}</td>`).join('')}
+      <td class="py-3 px-4 text-right num">${fmt(grandTot)}</td>
+    </tr>
+  `;
+  tbody.innerHTML = html;
+}
+
 function renderStrategySummary(list) {
-  const order = ['I', 'M', 'P', 'A', 'C', 'T'];
-  const allSubplans = [...new Set(projects.map(p => p.subplan))].sort((a, b) => order.indexOf(a.charAt(0)) - order.indexOf(b.charAt(0)));
+  const allSubplans = sortSubplans([...new Set(projects.map(p => p.subplan))]);
   const totalDisplayAll = list.reduce((s, p) => s + getDisplayBudget(p), 0);
 
   const thead = document.getElementById('subplanSummaryHead');
@@ -1055,7 +1176,7 @@ function renderStrategySummary(list) {
     thead.innerHTML = `
       <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
         <th class="py-3 px-4 font-semibold">แผนปฏิบัติราชการย่อย พ.ศ. 2571 (I-M-P-A-C-T)</th>
-        <th class="py-3 px-3 text-center font-semibold">โครงการ</th>
+        <th class="py-3 px-3 text-center font-semibold">รายการ</th>
         <th class="py-3 px-4 text-right font-semibold">ฐานปี 2570</th>
         <th class="py-3 px-4 text-right font-semibold">ขอรับจัดสรร 2571</th>
         <th class="py-3 px-4 text-right font-semibold text-emerald-800">หลังปรับปรุง</th>
@@ -1067,7 +1188,7 @@ function renderStrategySummary(list) {
     thead.innerHTML = `
       <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
         <th class="py-3 px-4 font-semibold">แผนปฏิบัติราชการย่อย พ.ศ. 2571 (I-M-P-A-C-T)</th>
-        <th class="py-3 px-3 text-center font-semibold">โครงการ</th>
+        <th class="py-3 px-3 text-center font-semibold">รายการ</th>
         <th class="py-3 px-4 text-right font-semibold">ฐานปี 2570</th>
         <th class="py-3 px-4 text-right font-semibold text-slate-900">ขอรับจัดสรร 2571</th>
         <th class="py-3 px-4 text-right font-semibold">ต่างจากปี 70</th>
@@ -1084,14 +1205,14 @@ function renderStrategySummary(list) {
     const r71 = items.reduce((s, p) => s + p.req71, 0);
     const disp = items.reduce((s, p) => s + getDisplayBudget(p), 0);
     const share = totalDisplayAll > 0 ? (disp / totalDisplayAll) * 100 : 0;
-    const code = sp.charAt(0);
+    const dotColor = getSubplanColor(sp);
 
     if (comparisonMode) {
       const cut = r71 - disp;
       return `
-        <tr class="hover:bg-purple-50/50 cursor-pointer transition" onclick="filterAndJumpToProjects('subplan', '${escapeHtml(sp)}')">
+        <tr class="hover:bg-purple-50/50 cursor-pointer transition" onclick="filterAndJumpToProjects('subplan', '${escapeHtml(sp)}', 'prd')">
           <td class="py-3 px-4 font-semibold text-slate-800 flex items-center gap-2.5">
-            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${SUBPLAN_COLORS[code] || '#6d28d9'}"></span>
+            <span class="w-2.5 h-2.5 rounded-full inline-block shrink-0" style="background:${dotColor}"></span>
             <span>${escapeHtml(sp)}</span>
           </td>
           <td class="py-3 px-3 text-center num">${activeItems.length}/${items.length}</td>
@@ -1105,9 +1226,9 @@ function renderStrategySummary(list) {
     } else {
       const diff70 = r71 - b70;
       return `
-        <tr class="hover:bg-purple-50/50 cursor-pointer transition" onclick="filterAndJumpToProjects('subplan', '${escapeHtml(sp)}')">
+        <tr class="hover:bg-purple-50/50 cursor-pointer transition" onclick="filterAndJumpToProjects('subplan', '${escapeHtml(sp)}', 'prd')">
           <td class="py-3 px-4 font-semibold text-slate-800 flex items-center gap-2.5">
-            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${SUBPLAN_COLORS[code] || '#6d28d9'}"></span>
+            <span class="w-2.5 h-2.5 rounded-full inline-block shrink-0" style="background:${dotColor}"></span>
             <span>${escapeHtml(sp)}</span>
           </td>
           <td class="py-3 px-3 text-center font-medium num">${items.length}</td>
@@ -1119,56 +1240,6 @@ function renderStrategySummary(list) {
       `;
     }
   }).join('');
-}
-
-function getCategorySplitsForProject(p) {
-  const disp = getDisplayBudget(p);
-  if (disp === 0 || p.req71 === 0) return {};
-  const ratio = disp / p.req71;
-  const out = {};
-  Object.entries(p.catSplits || { [p.budgetCat]: p.req71 }).forEach(([k, v]) => {
-    out[k] = v * ratio;
-  });
-  return out;
-}
-
-function renderBureauCrossTab(list) {
-  const actPlans = [...new Set(projects.map(p => p.actPlan))];
-  const catCols = ['งบดำเนินงาน', 'งบรายจ่ายอื่น', 'งบเงินอุดหนุน', 'งบลงทุน'];
-  const colTotals = { 'งบดำเนินงาน': 0, 'งบรายจ่ายอื่น': 0, 'งบเงินอุดหนุน': 0, 'งบลงทุน': 0 };
-
-  const tbody = document.getElementById('crossTabBody');
-  let html = actPlans.map(ap => {
-    const items = list.filter(p => p.actPlan === ap);
-    const rowSums = { 'งบดำเนินงาน': 0, 'งบรายจ่ายอื่น': 0, 'งบเงินอุดหนุน': 0, 'งบลงทุน': 0 };
-    items.forEach(p => {
-      const splits = getCategorySplitsForProject(p);
-      Object.entries(splits).forEach(([cName, val]) => {
-        if (rowSums[cName] !== undefined) {
-          rowSums[cName] += val;
-          colTotals[cName] += val;
-        }
-      });
-    });
-    const rTot = Object.values(rowSums).reduce((a, b) => a + b, 0);
-    return `
-      <tr class="hover:bg-slate-50">
-        <td class="py-3 px-4 font-medium text-slate-800">${escapeHtml(ap)}</td>
-        ${catCols.map(c => `<td class="py-3 px-4 text-right num text-slate-600">${fmt(rowSums[c])}</td>`).join('')}
-        <td class="py-3 px-4 text-right font-bold text-slate-900 num">${fmt(rTot)}</td>
-      </tr>
-    `;
-  }).join('');
-
-  const grandTot = Object.values(colTotals).reduce((a, b) => a + b, 0);
-  html += `
-    <tr class="bg-purple-50/70 font-bold text-purple-950">
-      <td class="py-3 px-4">รวมทั้งสิ้นตามหมวดงบประมาณ</td>
-      ${catCols.map(c => `<td class="py-3 px-4 text-right num">${fmt(colTotals[c])}</td>`).join('')}
-      <td class="py-3 px-4 text-right num">${fmt(grandTot)}</td>
-    </tr>
-  `;
-  tbody.innerHTML = html;
 }
 
 function renderUnitSummary(list) {
@@ -1187,7 +1258,7 @@ function renderUnitSummary(list) {
     thead.innerHTML = `
       <tr>
         <th class="py-2.5 px-4 font-semibold">หน่วยงาน</th>
-        <th class="py-2.5 px-2 text-center font-semibold">โครงการ</th>
+        <th class="py-2.5 px-2 text-center font-semibold">รายการ</th>
         <th class="py-2.5 px-3 text-right font-semibold">ขอตั้ง 2571</th>
         <th class="py-2.5 px-3 text-right font-semibold">หลังปรับปรุง</th>
         <th class="py-2.5 px-4 text-right font-semibold">ปรับลด</th>
@@ -1197,7 +1268,7 @@ function renderUnitSummary(list) {
     thead.innerHTML = `
       <tr>
         <th class="py-2.5 px-4 font-semibold">หน่วยงาน</th>
-        <th class="py-2.5 px-2 text-center font-semibold">โครงการ</th>
+        <th class="py-2.5 px-2 text-center font-semibold">รายการ</th>
         <th class="py-2.5 px-3 text-right font-semibold">ฐานปี 2570</th>
         <th class="py-2.5 px-4 text-right font-semibold">ขอรับจัดสรร 2571</th>
       </tr>
@@ -1230,17 +1301,127 @@ function renderUnitSummary(list) {
   }).join('');
 }
 
-// Streamlined, airy project table
+// ============================================================================
+// PROJECT DETAIL TABLE:
+// - Default ('bureau'): NO ID, NO Subplan 71, NO Note!
+//   Columns: [Checkbox] | แผนงานตาม พ.ร.บ. | ชื่อโครงการ | หมวดงบประมาณ | หน่วยงาน | ฐานปี 2570 | ขอรับจัดสรร 2571 | [งบปรับปรุง] | [ปรับด่วน]
+//   Sorted strictly by Act Plan: พื้นฐาน -> ยุทธศาสตร์ปรับเปลี่ยน -> ยุทธศาสตร์ จชต. -> ยุทธศาสตร์สูงวัย -> อื่นๆ -> บุคลากรภาครัฐ (สุดท้าย)
+// ============================================================================
 function renderProjectTable(list) {
   document.getElementById('tableRowCounter').textContent = `${list.length} รายการ`;
   const thead = document.getElementById('projectTableHead');
+  const tbody = document.getElementById('projectTableBody');
 
+  if (tableContextMode === 'bureau') {
+    // Sort rows strictly by Act Plan rank, then by budget descending
+    const sortedList = [...list].sort((a, b) => {
+      const ra = getActPlanRank(a.actPlan);
+      const rb = getActPlanRank(b.actPlan);
+      if (ra !== rb) return ra - rb;
+      if (a.actPlan !== b.actPlan) return a.actPlan.localeCompare(b.actPlan, 'th');
+      return b.req71 - a.req71;
+    });
+
+    if (comparisonMode) {
+      thead.innerHTML = `
+        <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+          <th class="py-3 px-3 text-center w-10">เลือก</th>
+          <th class="py-3 px-4 min-w-[230px] font-semibold">แผนงานตาม พ.ร.บ.</th>
+          <th class="py-3 px-4 min-w-[280px] font-semibold">ชื่อโครงการ / รายการ</th>
+          <th class="py-3 px-3 min-w-[140px] font-semibold">หมวดงบประมาณ</th>
+          <th class="py-3 px-3 text-center w-24 font-semibold">หน่วยงาน</th>
+          <th class="py-3 px-3 text-right w-28 font-semibold">ฐานปี 2570</th>
+          <th class="py-3 px-3 text-right w-32 font-semibold">ขอตั้ง 2571</th>
+          <th class="py-3 px-3 text-right w-36 font-semibold text-emerald-800">งบปรับปรุง/จำลอง</th>
+          <th class="py-3 px-3 text-center w-24 font-semibold">ปรับด่วน</th>
+        </tr>
+      `;
+    } else {
+      thead.innerHTML = `
+        <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+          <th class="py-3 px-4 min-w-[240px] font-semibold">แผนงานตาม พ.ร.บ.</th>
+          <th class="py-3 px-4 min-w-[320px] font-semibold">ชื่อโครงการ / รายการ</th>
+          <th class="py-3 px-3 min-w-[150px] font-semibold">หมวดงบประมาณ</th>
+          <th class="py-3 px-3 text-center w-24 font-semibold">หน่วยงาน</th>
+          <th class="py-3 px-4 text-right w-28 font-semibold">ฐานปี 2570</th>
+          <th class="py-3 px-4 text-right w-32 font-semibold text-slate-900">ขอรับจัดสรร 2571</th>
+        </tr>
+      `;
+    }
+
+    tbody.innerHTML = sortedList.map(p => {
+      const dispVal = getDisplayBudget(p);
+      const isDropped = comparisonMode && (!p.active || dispVal === 0);
+      const isReduced = comparisonMode && (p.active && dispVal < p.req71);
+      const rowBg = isDropped ? 'bg-rose-50/50 text-slate-400' : (isReduced ? 'bg-amber-50/40' : 'bg-white hover:bg-slate-50/80');
+      const style = getActPlanBadgeStyle(p.actPlan);
+
+      const actPlanCell = `
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${style.bg}">
+          <span class="w-2 h-2 rounded-full shrink-0" style="background:${style.barColor}"></span>
+          <span>${escapeHtml(p.actPlan)}</span>
+        </span>
+      `;
+
+      const nameCell = `
+        <div class="font-semibold text-[13px] leading-snug ${isDropped ? 'line-through text-slate-400' : 'text-slate-900'}">
+          ${escapeHtml(p.name)}
+          ${p.isNew ? '<span class="ml-1.5 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 align-middle">New</span>' : ''}
+        </div>
+      `;
+
+      const catCell = `<span class="text-xs text-slate-600">${escapeHtml(p.budgetCat)}</span>`;
+      const unitCell = `<span class="inline-block bg-slate-100 text-slate-800 font-bold text-[11px] px-2 py-0.5 rounded">${escapeHtml(p.unit)}</span>`;
+
+      if (comparisonMode) {
+        return `
+          <tr class="${rowBg} transition">
+            <td class="py-3 px-3 text-center">
+              <input type="checkbox" ${p.active ? 'checked' : ''} onchange="toggleProjectActive('${p.id}')"
+                class="w-4 h-4 accent-purple-700 rounded cursor-pointer" />
+            </td>
+            <td class="py-3 px-4">${actPlanCell}</td>
+            <td class="py-3 px-4">${nameCell}</td>
+            <td class="py-3 px-3">${catCell}</td>
+            <td class="py-3 px-3 text-center">${unitCell}</td>
+            <td class="py-3 px-3 text-right text-slate-400 num">${fmt(p.base70)}</td>
+            <td class="py-3 px-3 text-right font-medium text-slate-700 num">${fmt(p.req71)}</td>
+            <td class="py-3 px-3 text-right">
+              <input type="number" step="1000" value="${dispVal}" onchange="updateProjectBudget('${p.id}', this.value)"
+                class="w-32 text-right font-bold text-xs px-2.5 py-1.5 rounded-lg border num ${isDropped ? 'border-rose-200 text-rose-600 bg-rose-50' : 'border-emerald-300 text-emerald-900 bg-emerald-50/30'} focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500" />
+            </td>
+            <td class="py-3 px-3 text-center">
+              <div class="inline-flex items-center gap-1">
+                <button onclick="quickAdjustRow('${p.id}', 'cut10')" title="ลด 10%" class="px-1.5 py-1 text-[10px] font-semibold bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 rounded">-10%</button>
+                ${p.base70 > 0 ? `<button onclick="quickAdjustRow('${p.id}', 'base70')" title="เท่าฐานปี 70" class="px-1.5 py-1 text-[10px] font-semibold bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-900 rounded">ปี70</button>` : ''}
+                <button onclick="quickAdjustRow('${p.id}', 'reset')" title="คืนค่าเดิม" class="px-1.5 py-1 text-[10px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 rounded">↺</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      } else {
+        return `
+          <tr class="bg-white hover:bg-slate-50/80 transition">
+            <td class="py-3.5 px-4">${actPlanCell}</td>
+            <td class="py-3.5 px-4">${nameCell}</td>
+            <td class="py-3.5 px-3">${catCell}</td>
+            <td class="py-3.5 px-3 text-center">${unitCell}</td>
+            <td class="py-3.5 px-4 text-right text-slate-400 num">${fmt(p.base70)}</td>
+            <td class="py-3.5 px-4 text-right font-bold text-slate-900 num">${fmt(p.req71)}</td>
+          </tr>
+        `;
+      }
+    }).join('');
+    return;
+  }
+
+  // PRD Strategy Context Mode ('prd'): shows ID, IMPACT Subplan, and Note
   if (comparisonMode) {
     thead.innerHTML = `
       <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
         <th class="py-3 px-3 text-center w-10">เลือก</th>
         <th class="py-3 px-3 min-w-[270px] font-semibold">รหัส / ชื่อโครงการ</th>
-        <th class="py-3 px-3 min-w-[210px] font-semibold">หน่วย & สังกัดแผน (IMPACT / พ.ร.บ.)</th>
+        <th class="py-3 px-3 min-w-[210px] font-semibold">หน่วย & แผนย่อย 71 (IMPACT)</th>
         <th class="py-3 px-3 min-w-[200px] font-semibold">หมายเหตุ</th>
         <th class="py-3 px-3 text-right w-28 font-semibold">ฐานปี 2570</th>
         <th class="py-3 px-3 text-right w-32 font-semibold">ขอตั้ง 2571</th>
@@ -1252,7 +1433,7 @@ function renderProjectTable(list) {
     thead.innerHTML = `
       <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
         <th class="py-3 px-4 min-w-[300px] font-semibold">รหัส / ชื่อโครงการ</th>
-        <th class="py-3 px-3 min-w-[230px] font-semibold">หน่วย & สังกัดแผน (IMPACT / พ.ร.บ.)</th>
+        <th class="py-3 px-3 min-w-[230px] font-semibold">หน่วย & แผนย่อย 71 (IMPACT)</th>
         <th class="py-3 px-3 min-w-[230px] font-semibold">หมายเหตุ</th>
         <th class="py-3 px-4 text-right w-28 font-semibold">ฐานปี 2570</th>
         <th class="py-3 px-4 text-right w-32 font-semibold text-slate-900">ขอรับจัดสรร 2571</th>
@@ -1260,16 +1441,14 @@ function renderProjectTable(list) {
     `;
   }
 
-  const tbody = document.getElementById('projectTableBody');
   tbody.innerHTML = list.map(p => {
     const dispVal = getDisplayBudget(p);
     const isDropped = comparisonMode && (!p.active || dispVal === 0);
     const isReduced = comparisonMode && (p.active && dispVal < p.req71);
     const rowBg = isDropped ? 'bg-rose-50/50 text-slate-400' : (isReduced ? 'bg-amber-50/40' : 'bg-white hover:bg-slate-50/80');
-    const code = p.subplanCode || 'M';
+    const dotColor = getSubplanColor(p.subplan);
     const shortSubplan = p.subplan.split(':')[0].trim();
 
-    // Clean borderless-until-hover note input
     const noteInputHtml = `
       <input type="text" value="${escapeHtml(p.note)}" onchange="updateProjectNote('${p.id}', this.value)"
         placeholder="คลิกเพื่อเพิ่มหมายเหตุ..."
@@ -1294,12 +1473,12 @@ function renderProjectTable(list) {
         <div class="flex items-center gap-1.5">
           <span class="inline-block bg-slate-100 text-slate-800 font-bold text-[11px] px-2 py-0.5 rounded">${escapeHtml(p.unit)}</span>
           <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-700">
-            <span class="w-2 h-2 rounded-full" style="background:${SUBPLAN_COLORS[code] || '#6d28d9'}"></span>
+            <span class="w-2 h-2 rounded-full" style="background:${dotColor}"></span>
             <span>${escapeHtml(shortSubplan)}</span>
           </span>
         </div>
-        <div class="text-[11px] text-slate-400 truncate max-w-[230px]" title="${escapeHtml(p.actPlan)} • ${escapeHtml(p.catDetail)}">
-          ${escapeHtml(p.budgetCat)}
+        <div class="text-[11px] text-slate-400 truncate max-w-[230px]" title="${escapeHtml(p.actPlan)}">
+          ${escapeHtml(p.actPlan)}
         </div>
       </div>
     `;
@@ -1354,18 +1533,17 @@ function renderBackupView() {
   document.getElementById('backupTotalAmount').textContent = fmt(tot71);
   document.getElementById('backupBase70Amount').textContent = fmt(tot70);
 
-  const order = ['I', 'M', 'P', 'A', 'C', 'T'];
-  const spList = [...new Set(backupProjects.map(p => p.subplan))].sort((a, b) => order.indexOf(a.charAt(0)) - order.indexOf(b.charAt(0)));
+  const spList = sortSubplans([...new Set(backupProjects.map(p => p.subplan))]);
   const spBody = document.getElementById('backupSubplanBody');
   spBody.innerHTML = spList.map(sp => {
     const items = backupProjects.filter(p => p.subplan === sp);
     const b70 = items.reduce((s, p) => s + p.base70, 0);
     const r71 = items.reduce((s, p) => s + p.req71, 0);
-    const code = sp.charAt(0);
+    const dotColor = getSubplanColor(sp);
     return `
       <tr class="hover:bg-slate-50">
         <td class="py-2.5 px-4 font-medium text-slate-800 flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${SUBPLAN_COLORS[code] || '#475569'}"></span>
+          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${dotColor}"></span>
           <span>${escapeHtml(sp)}</span>
         </td>
         <td class="py-2.5 px-3 text-center num">${items.length}</td>
@@ -1384,7 +1562,7 @@ function renderBackupView() {
 
   const tbody = document.getElementById('backupTableBody');
   tbody.innerHTML = backupProjects.map(p => {
-    const code = p.subplanCode || 'M';
+    const dotColor = getSubplanColor(p.subplan);
     const shortSp = p.subplan.split(':')[0].trim();
     return `
       <tr class="bg-white hover:bg-slate-50">
@@ -1395,7 +1573,7 @@ function renderBackupView() {
         </td>
         <td class="py-3 px-4">
           <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700">
-            <span class="w-2 h-2 rounded-full" style="background:${SUBPLAN_COLORS[code] || '#475569'}"></span>
+            <span class="w-2 h-2 rounded-full" style="background:${dotColor}"></span>
             <span>${escapeHtml(shortSp)}</span>
           </span>
         </td>
@@ -1413,7 +1591,7 @@ function renderBackupView() {
     if (charts.backupPie) charts.backupPie.destroy();
     const labels = spList.map(s => s.split(':')[0].trim());
     const dataVals = spList.map(sp => backupProjects.filter(p => p.subplan === sp).reduce((s, p) => s + p.req71, 0));
-    const colors = spList.map(sp => SUBPLAN_COLORS[sp.charAt(0)] || '#475569');
+    const colors = spList.map(sp => getSubplanColor(sp));
     charts.backupPie = new Chart(document.getElementById('chartBackupPie'), {
       type: 'doughnut',
       data: {
@@ -1433,17 +1611,193 @@ function renderBackupView() {
 }
 
 // ============================================================================
-// 9. CHART.JS RENDERING
+// 9. CHART.JS RENDERING (INCLUDING RANKED HORIZONTAL BAR CHART ON MAIN PAGE)
 // ============================================================================
 function renderCharts(filteredList) {
   const list = filteredList || getFilteredProjects();
-  const order = ['I', 'M', 'P', 'A', 'C', 'T'];
-  const allSubplans = [...new Set(projects.map(p => p.subplan))].sort((a, b) => order.indexOf(a.charAt(0)) - order.indexOf(b.charAt(0)));
+
+  // --- A. BUDGET BUREAU CHARTS (MAIN LANDING VIEW) ---
+  // 1. Act Plan Pie
+  const actPlans = sortActPlans([...new Set(projects.map(p => p.actPlan))]);
+  const actData = actPlans.map(ap => list.filter(p => p.actPlan === ap).reduce((s, p) => s + getDisplayBudget(p), 0));
+  const actColors = actPlans.map(ap => getActPlanBadgeStyle(ap).barColor);
+  if (charts.actPlanPie) charts.actPlanPie.destroy();
+  charts.actPlanPie = new Chart(document.getElementById('chartActPlanPie'), {
+    type: 'pie',
+    data: {
+      labels: actPlans,
+      datasets: [{ data: actData, backgroundColor: actColors, borderWidth: 2, borderColor: '#fff' }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      onClick: (evt, elems) => {
+        if (elems.length > 0) {
+          const picked = actPlans[elems[0].index];
+          const sel = document.getElementById('filterActPlan');
+          sel.value = (sel.value === picked) ? 'ALL' : picked;
+          renderAll();
+        }
+      },
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { family: 'Noto Sans Thai', size: 11 }, padding: 12 } },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => {
+              const val = ctx.parsed || 0;
+              const tot = ctx.dataset.data.reduce((a, b) => a + b, 0);
+              const pct = tot > 0 ? ((val / tot) * 100).toFixed(1) : 0;
+              return ` ${fmt(val)} บาท (${pct}%)`;
+            }
+          }
+        }
+      }
+    }
+  });
+
+  // 2. Budget Category Pie
+  const catTotals = { 'งบรายจ่ายอื่น': 0, 'งบดำเนินงาน': 0, 'งบเงินอุดหนุน': 0, 'งบลงทุน': 0, 'งบบุคลากร': 0 };
+  list.forEach(p => {
+    const splits = getCategorySplitsForProject(p);
+    Object.entries(splits).forEach(([k, v]) => {
+      if (catTotals[k] !== undefined) catTotals[k] += v;
+    });
+  });
+  const catLabels = Object.keys(catTotals).filter(k => catTotals[k] > 0 || ['งบรายจ่ายอื่น', 'งบดำเนินงาน', 'งบเงินอุดหนุน'].includes(k));
+  const catVals = catLabels.map(k => catTotals[k]);
+  if (charts.catPie) charts.catPie.destroy();
+  charts.catPie = new Chart(document.getElementById('chartCatPie'), {
+    type: 'doughnut',
+    data: {
+      labels: catLabels,
+      datasets: [{ data: catVals, backgroundColor: ['#6d28d9', '#0891b2', '#f59e0b', '#e11d48', '#475569'], borderWidth: 2, borderColor: '#fff' }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      onClick: (evt, elems) => {
+        if (elems.length > 0) {
+          const picked = catLabels[elems[0].index];
+          const sel = document.getElementById('filterBudgetCat');
+          sel.value = (sel.value === picked) ? 'ALL' : picked;
+          renderAll();
+        }
+      },
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { family: 'Noto Sans Thai', size: 11 }, padding: 12 } },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => {
+              const val = ctx.parsed || 0;
+              const tot = ctx.dataset.data.reduce((a, b) => a + b, 0);
+              const pct = tot > 0 ? ((val / tot) * 100).toFixed(1) : 0;
+              return ` ${ctx.label}: ${fmt(val)} บาท (${pct}%)`;
+            }
+          }
+        }
+      }
+    }
+  });
+
+  // 3. Ranked Horizontal Bar Chart (Highest -> Lowest, Filtered by top session)
+  let rankedList = [...list].sort((a, b) => getDisplayBudget(b) - getDisplayBudget(a));
+  if (rankedBarLimit !== 'ALL') {
+    rankedList = rankedList.slice(0, Number(rankedBarLimit));
+  }
+  document.getElementById('rankedBarCountBadge').textContent = `${rankedList.length} จาก ${list.length} รายการ`;
+
+  // Dynamically adjust height so bars never overlap even when showing all 51 items
+  const containerEl = document.getElementById('rankedBarContainer');
+  const dynamicHeight = Math.max(320, rankedList.length * 30 + 60);
+  containerEl.style.height = `${dynamicHeight}px`;
+
+  const rankedLabels = rankedList.map((p, idx) => {
+    const shortName = p.name.length > 44 ? p.name.slice(0, 44) + '...' : p.name;
+    return `${idx + 1}. ${shortName} (${p.unit})`;
+  });
+  const rankedColors = rankedList.map(p => getActPlanBadgeStyle(p.actPlan).barColor);
+
+  const rankedDatasets = [
+    {
+      label: comparisonMode ? 'หลังปรับปรุง/จำลอง (ล้านบาท)' : 'งบขอรับจัดสรร 2571 (ล้านบาท)',
+      data: rankedList.map(p => +(getDisplayBudget(p) / 1e6).toFixed(3)),
+      backgroundColor: rankedColors,
+      borderRadius: 5,
+      barThickness: 18
+    }
+  ];
+  if (comparisonMode) {
+    rankedDatasets.push({
+      label: 'ขอตั้ง 2571 เดิม (ล้านบาท)',
+      data: rankedList.map(p => +(p.req71 / 1e6).toFixed(3)),
+      backgroundColor: '#e2e8f0',
+      borderRadius: 5,
+      barThickness: 12
+    });
+  }
+
+  if (charts.bureauRankedBar) charts.bureauRankedBar.destroy();
+  charts.bureauRankedBar = new Chart(document.getElementById('chartBureauRankedBar'), {
+    type: 'bar',
+    data: {
+      labels: rankedLabels,
+      datasets: rankedDatasets
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      onClick: (evt, elems) => {
+        if (elems.length > 0) {
+          const item = rankedList[elems[0].index];
+          document.getElementById('searchInput').value = item.name;
+          renderAll();
+          switchContextTab('projects');
+        }
+      },
+      plugins: {
+        legend: { display: comparisonMode, position: 'top', labels: { font: { family: 'Noto Sans Thai', size: 11 } } },
+        tooltip: {
+          callbacks: {
+            title: (items) => {
+              const p = rankedList[items[0].dataIndex];
+              return p ? `${p.name} (${p.unit})` : '';
+            },
+            label: (ctx) => {
+              const p = rankedList[ctx.dataIndex];
+              const rawBaht = ctx.datasetIndex === 0 ? getDisplayBudget(p) : p.req71;
+              return ` ${ctx.dataset.label}: ${fmt(rawBaht)} บาท`;
+            },
+            afterLabel: (ctx) => {
+              if (ctx.datasetIndex !== 0) return '';
+              const p = rankedList[ctx.dataIndex];
+              return [` แผนงาน: ${p.actPlan}`, ` หมวดงบ: ${p.budgetCat}`];
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
+          grid: { color: '#f1f5f9' },
+          ticks: { font: { family: 'Noto Sans Thai', size: 11 } },
+          title: { display: true, text: 'ล้านบาท', font: { family: 'Noto Sans Thai', size: 11 } }
+        },
+        y: {
+          grid: { display: false },
+          ticks: { font: { family: 'Noto Sans Thai', size: 11.5 }, color: '#1e293b' }
+        }
+      }
+    }
+  });
+
+  // --- B. PRD STRATEGY CHARTS ---
+  const allSubplans = sortSubplans([...new Set(projects.map(p => p.subplan))]);
   const spLabels = allSubplans.map(s => s.split(':')[0].trim());
   const spDispData = allSubplans.map(sp => list.filter(p => p.subplan === sp).reduce((s, p) => s + getDisplayBudget(p), 0));
   const spReqData = allSubplans.map(sp => list.filter(p => p.subplan === sp).reduce((s, p) => s + p.req71, 0));
   const spBaseData = allSubplans.map(sp => list.filter(p => p.subplan === sp).reduce((s, p) => s + p.base70, 0));
-  const spColors = allSubplans.map(sp => SUBPLAN_COLORS[sp.charAt(0)] || '#6d28d9');
+  const spColors = allSubplans.map(sp => getSubplanColor(sp));
 
   if (charts.subplanPie) charts.subplanPie.destroy();
   charts.subplanPie = new Chart(document.getElementById('chartSubplanPie'), {
@@ -1456,7 +1810,7 @@ function renderCharts(filteredList) {
       responsive: true,
       maintainAspectRatio: false,
       onClick: (evt, elems) => {
-        if (elems.length > 0) filterAndJumpToProjects('subplan', allSubplans[elems[0].index]);
+        if (elems.length > 0) filterAndJumpToProjects('subplan', allSubplans[elems[0].index], 'prd');
       },
       plugins: {
         legend: { position: 'bottom', labels: { font: { family: 'Noto Sans Thai', size: 11 }, padding: 14 } },
@@ -1497,69 +1851,7 @@ function renderCharts(filteredList) {
     }
   });
 
-  const actPlans = [...new Set(projects.map(p => p.actPlan))];
-  const actData = actPlans.map(ap => list.filter(p => p.actPlan === ap).reduce((s, p) => s + getDisplayBudget(p), 0));
-  if (charts.actPlanPie) charts.actPlanPie.destroy();
-  charts.actPlanPie = new Chart(document.getElementById('chartActPlanPie'), {
-    type: 'pie',
-    data: {
-      labels: actPlans,
-      datasets: [{ data: actData, backgroundColor: ['#4c1d95', '#2563eb', '#059669', '#d97706'], borderWidth: 2, borderColor: '#fff' }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { position: 'bottom', labels: { font: { family: 'Noto Sans Thai', size: 11 }, padding: 12 } },
-        tooltip: {
-          callbacks: {
-            label: (ctx) => {
-              const val = ctx.parsed || 0;
-              const tot = ctx.dataset.data.reduce((a, b) => a + b, 0);
-              const pct = tot > 0 ? ((val / tot) * 100).toFixed(1) : 0;
-              return ` ${fmt(val)} บาท (${pct}%)`;
-            }
-          }
-        }
-      }
-    }
-  });
-
-  const catTotals = { 'งบรายจ่ายอื่น': 0, 'งบดำเนินงาน': 0, 'งบเงินอุดหนุน': 0, 'งบลงทุน': 0 };
-  list.forEach(p => {
-    const splits = getCategorySplitsForProject(p);
-    Object.entries(splits).forEach(([k, v]) => {
-      if (catTotals[k] !== undefined) catTotals[k] += v;
-    });
-  });
-  const catLabels = Object.keys(catTotals).filter(k => catTotals[k] > 0 || k !== 'งบลงทุน');
-  const catVals = catLabels.map(k => catTotals[k]);
-  if (charts.catPie) charts.catPie.destroy();
-  charts.catPie = new Chart(document.getElementById('chartCatPie'), {
-    type: 'doughnut',
-    data: {
-      labels: catLabels,
-      datasets: [{ data: catVals, backgroundColor: ['#6d28d9', '#0891b2', '#f59e0b', '#e11d48'], borderWidth: 2, borderColor: '#fff' }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { position: 'bottom', labels: { font: { family: 'Noto Sans Thai', size: 11 }, padding: 12 } },
-        tooltip: {
-          callbacks: {
-            label: (ctx) => {
-              const val = ctx.parsed || 0;
-              const tot = ctx.dataset.data.reduce((a, b) => a + b, 0);
-              const pct = tot > 0 ? ((val / tot) * 100).toFixed(1) : 0;
-              return ` ${ctx.label}: ${fmt(val)} บาท (${pct}%)`;
-            }
-          }
-        }
-      }
-    }
-  });
-
+  // --- C. UNIT BREAKDOWN CHART ---
   const unitMap = {};
   list.forEach(p => {
     if (!unitMap[p.unit]) unitMap[p.unit] = { unit: p.unit, req: 0, sim: 0 };
@@ -1595,24 +1887,31 @@ function renderCharts(filteredList) {
 // 10. CSV EXPORTS
 // ============================================================================
 function exportSimulatedCSV() {
-  const headers = comparisonMode
-    ? ['รหัสโครงการ', 'แหล่งงบต้นทาง', 'แผนงานตาม พ.ร.บ.', 'หมวดงบประมาณ', 'แผนย่อยตามแผนปฏิบัติราชการ 71', 'ชื่อโครงการ', 'หน่วยงานที่รับผิดชอบ', 'หมายเหตุ', 'ฐานงบประมาณปี 2570', 'งบขอรับจัดสรร 2571', 'งบปรับปรุงจากห้องประชุม', 'ผลต่าง', 'สถานะ']
-    : ['รหัสโครงการ', 'แหล่งงบต้นทาง', 'แผนงานตาม พ.ร.บ.', 'หมวดงบประมาณ', 'แผนย่อยตามแผนปฏิบัติราชการ 71', 'ชื่อโครงการ', 'หน่วยงานที่รับผิดชอบ', 'หมายเหตุ', 'ฐานงบประมาณปี 2570', 'งบขอรับจัดสรร 2571'];
+  const sortedForExport = [...projects].sort((a, b) => {
+    const ra = getActPlanRank(a.actPlan);
+    const rb = getActPlanRank(b.actPlan);
+    if (ra !== rb) return ra - rb;
+    return b.req71 - a.req71;
+  });
 
-  const rows = projects.map(p => {
+  const headers = comparisonMode
+    ? ['แผนงานตาม พ.ร.บ.', 'ชื่อโครงการ', 'หมวดงบประมาณ', 'หน่วยงานที่รับผิดชอบ', 'แผนย่อยตามแผนปฏิบัติราชการ 71', 'หมายเหตุ', 'ฐานงบประมาณปี 2570', 'งบขอรับจัดสรร 2571', 'งบปรับปรุงจากห้องประชุม', 'ผลต่าง', 'สถานะ']
+    : ['แผนงานตาม พ.ร.บ.', 'ชื่อโครงการ', 'หมวดงบประมาณ', 'หน่วยงานที่รับผิดชอบ', 'ฐานงบประมาณปี 2570', 'งบขอรับจัดสรร 2571'];
+
+  const rows = sortedForExport.map(p => {
     if (comparisonMode) {
       const disp = getDisplayBudget(p);
       const diff = disp - p.req71;
       const status = !p.active || disp === 0 ? 'ตัดออก' : (disp < p.req71 ? 'ปรับลด' : 'คงวงเงินเดิม');
-      return [p.id, p.source, p.actPlan, p.budgetCat, p.subplan, p.name, p.unit, p.note, p.base70, p.req71, disp, diff, status]
+      return [p.actPlan, p.name, p.budgetCat, p.unit, p.subplan, p.note, p.base70, p.req71, disp, diff, status]
         .map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
     } else {
-      return [p.id, p.source, p.actPlan, p.budgetCat, p.subplan, p.name, p.unit, p.note, p.base70, p.req71]
+      return [p.actPlan, p.name, p.budgetCat, p.unit, p.base70, p.req71]
         .map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
     }
   });
 
-  downloadCsv(headers, rows, comparisonMode ? 'ผลการปรับลดงบประมาณ_2571_IMPACT.csv' : 'บัญชีคำของบประมาณหลัก_2571_IMPACT.csv');
+  downloadCsv(headers, rows, comparisonMode ? 'ผลการปรับลดงบประมาณ_2571_สำนักงบประมาณ.csv' : 'บัญชีคำของบประมาณ_2571_สำนักงบประมาณ.csv');
 }
 
 function exportBackupCSV() {
@@ -1633,19 +1932,13 @@ function downloadCsv(headers, rows, filename) {
   URL.revokeObjectURL(url);
 }
 
-// Boot
+// Boot: Default to Budget Bureau context and auto-sync from Google Sheet
 window.addEventListener('DOMContentLoaded', () => {
-  const urlParams = new URLSearchParams(window.location.search);
-  const querySheet = urlParams.get('sheet');
-  const savedUrl = querySheet || localStorage.getItem('prd71_gs_url');
-
   populateFilterDropdowns();
+  setTableContextMode('bureau');
   setComparisonMode(false);
-
-  if (savedUrl) {
-    document.getElementById('gsUrlInput').value = savedUrl;
-    syncFromGoogleSheet(true);
-  }
+  switchContextTab('bureau');
+  syncFromGoogleSheet(true);
 });
 </script>
 </body>
