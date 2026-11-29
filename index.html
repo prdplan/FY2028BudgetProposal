@@ -154,7 +154,7 @@
       </select>
 
       <div class="relative flex-1 min-w-[170px] max-w-[240px]">
-        <input id="searchInput" type="text" oninput="renderAll()" placeholder="ค้นหาชื่อโครงการ / หน่วย..."
+        <input id="searchInput" type="text" oninput="syncSearchInputs('top', this.value)" placeholder="ค้นหาชื่อโครงการ / หน่วย..."
           class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl pl-7 pr-2.5 py-1.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500" />
         <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
       </div>
@@ -312,25 +312,25 @@
         </div>
       </div>
 
-      <!-- Ranked Horizontal Bar Chart (สูงสุด -> ต่ำสุด, Filterable by top session) -->
+      <!-- Ranked Horizontal Bar Chart (Default Top 15, End-of-Bar Labels, Hover Tooltip with 70 & 71) -->
       <div class="card p-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
             <h3 id="rankedBarTitle" class="text-sm font-bold text-slate-900 flex items-center gap-2">
               <span>จัดอันดับงบประมาณรายโครงการ/รายการ (สูงสุด &rarr; ต่ำสุด)</span>
-              <span id="rankedBarCountBadge" class="text-xs font-semibold bg-purple-100 text-purple-900 px-2.5 py-0.5 rounded-full">0 รายการ</span>
+              <span id="rankedBarCountBadge" class="text-xs font-semibold bg-purple-100 text-purple-900 px-2.5 py-0.5 rounded-full">15 อันดับแรก</span>
             </h3>
             <p class="text-xs text-slate-400 mt-0.5">
-              แสดงเรียงลำดับตามวงเงินคำขอจากมากไปน้อย ปรับเปลี่ยนอัตโนมัติตามตัวกรองด้านบน (หน่วย: ล้านบาท)
+              ค่าเริ่มต้นแสดง 15 อันดับแรก • แสดงจำนวนเงินปลายแท่ง • ชี้เมาส์เพื่อดูข้อมูลงบปี 2570 และ 2571
             </p>
           </div>
 
           <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 shrink-0">
-            <button id="btnRankAll" onclick="setRankedBarLimit('ALL')" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-purple-900 shadow-sm transition">
-              แสดงทั้งหมด
-            </button>
-            <button id="btnRankTop15" onclick="setRankedBarLimit(15)" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+            <button id="btnRankTop15" onclick="setRankedBarLimit(15)" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-purple-900 shadow-sm transition">
               15 อันดับแรก
+            </button>
+            <button id="btnRankAll" onclick="setRankedBarLimit('ALL')" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+              แสดงทั้งหมด
             </button>
           </div>
         </div>
@@ -405,10 +405,10 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- SHARED BOTTOM SECTION: COMPACT PROJECT TABLE (META IN SUB-TEXT)     -->
+    <!-- SHARED BOTTOM SECTION: PROJECT TABLE WITH DEDICATED SEARCH INPUT    -->
     <!-- =================================================================== -->
     <section id="mainProjectTableSection" class="card overflow-hidden">
-      <div class="px-6 py-4 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="px-6 py-4 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
           <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
             <span>ตารางรายละเอียดโครงการหลัก พ.ศ. 2571</span>
@@ -420,6 +420,17 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
+          <!-- Dedicated Project Name Search Box inside Table Section -->
+          <div class="relative">
+            <input id="tableSearchInput" type="text" oninput="syncSearchInputs('table', this.value)" placeholder="ค้นหาชื่อโครงการในตาราง..."
+              class="text-xs bg-slate-50 border border-slate-200 focus:border-purple-400 rounded-xl pl-8 pr-7 py-2 w-60 sm:w-68 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 transition" />
+            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <button id="clearTableSearchBtn" onclick="syncSearchInputs('table', '')" title="ล้างคำค้นหา"
+              class="hidden text-slate-400 hover:text-rose-600 text-xs font-bold absolute right-2.5 top-2">
+              ×
+            </button>
+          </div>
+
           <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-0.5">
             <button id="tblModeBureauBtn" onclick="setTableContextMode('bureau')"
               class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-purple-900 shadow-sm transition">
@@ -536,7 +547,7 @@ let projects = JSON.parse(JSON.stringify(EMBEDDED_PROJECTS));
 let backupProjects = JSON.parse(JSON.stringify(EMBEDDED_BACKUP));
 let activeTab = 'bureau';
 let tableContextMode = 'bureau';
-let rankedBarLimit = 'ALL';
+let rankedBarLimit = 15; // Default = Top 15 highest budgets
 let comparisonMode = false;
 let charts = {};
 
@@ -548,6 +559,45 @@ const SUBPLAN_COLORS = {
   'C': '#d97706',
   'T': '#db2777'
 };
+
+// Custom Chart.js plugin to render exact budget numbers at the end of horizontal bars
+const barEndValuePlugin = {
+  id: 'barEndValuePlugin',
+  afterDatasetsDraw(chart) {
+    if (chart.config.type !== 'bar' || chart.options.indexAxis !== 'y') return;
+    const { ctx, chartArea } = chart;
+    if (!chartArea) return;
+
+    ctx.save();
+    ctx.font = '600 11px "Noto Sans Thai", sans-serif';
+    ctx.textBaseline = 'middle';
+
+    // Draw label for primary dataset (index 0)
+    const meta = chart.getDatasetMeta(0);
+    if (!meta || meta.hidden) {
+      ctx.restore();
+      return;
+    }
+
+    const rankedList = chart._rankedItems || [];
+    meta.data.forEach((barElement, idx) => {
+      const p = rankedList[idx];
+      if (!p) return;
+      const rawBaht = comparisonMode ? (p.active ? p.simBudget : 0) : p.req71;
+      const labelText = `${fmt(rawBaht)} บาท`;
+      const xPos = barElement.x + 8;
+      const yPos = barElement.y;
+
+      ctx.fillStyle = '#1e293b';
+      ctx.textAlign = 'left';
+      ctx.fillText(labelText, Math.min(xPos, chartArea.right - 10), yPos);
+    });
+
+    ctx.restore();
+  }
+};
+
+Chart.register(barEndValuePlugin);
 
 function getSubplanColor(sp) {
   const code = (sp || '').charAt(0);
@@ -607,6 +657,16 @@ function escapeHtml(str) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+// Keep top filter search box and table search box in sync
+function syncSearchInputs(source, val) {
+  const topEl = document.getElementById('searchInput');
+  const tblEl = document.getElementById('tableSearchInput');
+  if (source === 'top' && tblEl) tblEl.value = val;
+  if (source === 'table' && topEl) topEl.value = val;
+  document.getElementById('clearTableSearchBtn').classList.toggle('hidden', !val);
+  renderAll();
 }
 
 // ============================================================================
@@ -681,12 +741,12 @@ function setRankedBarLimit(limit) {
   rankedBarLimit = limit;
   const btnAll = document.getElementById('btnRankAll');
   const btn15 = document.getElementById('btnRankTop15');
-  if (limit === 'ALL') {
-    btnAll.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-purple-900 shadow-sm transition';
-    btn15.className = 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition';
-  } else {
+  if (limit === 15) {
     btn15.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-purple-900 shadow-sm transition';
     btnAll.className = 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition';
+  } else {
+    btnAll.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-purple-900 shadow-sm transition';
+    btn15.className = 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition';
   }
   renderCharts(getFilteredProjects());
 }
@@ -730,6 +790,8 @@ function clearAllFilters() {
   document.getElementById('filterUnit').value = 'ALL';
   document.getElementById('filterSource').value = 'ALL';
   document.getElementById('searchInput').value = '';
+  if (document.getElementById('tableSearchInput')) document.getElementById('tableSearchInput').value = '';
+  document.getElementById('clearTableSearchBtn').classList.add('hidden');
   renderAll();
 }
 
@@ -949,7 +1011,9 @@ function getFilteredProjects() {
   const fCat = document.getElementById('filterBudgetCat').value;
   const fUnit = document.getElementById('filterUnit').value;
   const fSrc = document.getElementById('filterSource').value;
-  const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+  const qTop = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+  const qTbl = (document.getElementById('tableSearchInput')?.value || '').toLowerCase().trim();
+  const q = qTbl || qTop;
 
   return projects.filter(p => {
     if (fSp !== 'ALL' && p.subplan !== fSp) return false;
@@ -1289,13 +1353,6 @@ function renderUnitSummary(list) {
   }).join('');
 }
 
-// ============================================================================
-// COMPACT PROJECT DETAIL TABLE:
-// - Budget Bureau mode ('bureau'):
-//   No ID column, No IMPACT subplan column, No Note column!
-//   Columns: [Checkbox] | แผนงานตาม พ.ร.บ. | ชื่อโครงการ / รายการ (with หมวดงบ & หน่วยงาน as compact sub-text below) | ฐานปี 2570 | ขอรับจัดสรร 2571 | [งบปรับปรุง] | [ปรับด่วน]
-//   Sorted strictly by Act Plan: พื้นฐาน -> ยุทธศาสตร์ปรับเปลี่ยน -> ยุทธศาสตร์ จชต. -> ยุทธศาสตร์สูงวัย -> อื่นๆ -> บุคลากรภาครัฐ (สุดท้าย)
-// ============================================================================
 function renderProjectTable(list) {
   document.getElementById('tableRowCounter').textContent = `${list.length} รายการ`;
   const thead = document.getElementById('projectTableHead');
@@ -1347,7 +1404,6 @@ function renderProjectTable(list) {
         </span>
       `;
 
-      // Compact sub-text line right under project title: หมวดงบ + หน่วยงาน (plus New tag if new)
       const nameCell = `
         <div>
           <div class="font-semibold text-[13px] leading-snug ${isDropped ? 'line-through text-slate-400' : 'text-slate-900'}">
@@ -1400,7 +1456,7 @@ function renderProjectTable(list) {
     return;
   }
 
-  // PRD Strategy Context Mode ('prd'): compact title + sub-text for unit/subplan + note input
+  // PRD Strategy Context Mode ('prd')
   if (comparisonMode) {
     thead.innerHTML = `
       <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
@@ -1582,12 +1638,12 @@ function renderBackupView() {
 }
 
 // ============================================================================
-// 9. CHART.JS RENDERING (INCLUDING RANKED HORIZONTAL BAR CHART ON MAIN PAGE)
+// 9. CHART.JS RENDERING
 // ============================================================================
 function renderCharts(filteredList) {
   const list = filteredList || getFilteredProjects();
 
-  // --- A. BUDGET BUREAU CHARTS (MAIN LANDING VIEW) ---
+  // --- A. BUDGET BUREAU CHARTS ---
   const actPlans = sortActPlans([...new Set(projects.map(p => p.actPlan))]);
   const actData = actPlans.map(ap => list.filter(p => p.actPlan === ap).reduce((s, p) => s + getDisplayBudget(p), 0));
   const actColors = actPlans.map(ap => getActPlanBadgeStyle(ap).barColor);
@@ -1625,7 +1681,6 @@ function renderCharts(filteredList) {
     }
   });
 
-  // 2. Budget Category Pie
   const catTotals = { 'งบรายจ่ายอื่น': 0, 'งบดำเนินงาน': 0, 'งบเงินอุดหนุน': 0, 'งบลงทุน': 0, 'งบบุคลากร': 0 };
   list.forEach(p => {
     const splits = getCategorySplitsForProject(p);
@@ -1669,41 +1724,34 @@ function renderCharts(filteredList) {
     }
   });
 
-  // 3. Ranked Horizontal Bar Chart (Highest -> Lowest, Filtered by top session)
+  // Ranked Horizontal Bar Chart (Default Top 15, End-of-Bar Value Labels, Hover Shows 70 & 71)
   let rankedList = [...list].sort((a, b) => getDisplayBudget(b) - getDisplayBudget(a));
   if (rankedBarLimit !== 'ALL') {
     rankedList = rankedList.slice(0, Number(rankedBarLimit));
   }
-  document.getElementById('rankedBarCountBadge').textContent = `${rankedList.length} จาก ${list.length} รายการ`;
+  document.getElementById('rankedBarCountBadge').textContent = rankedBarLimit === 'ALL'
+    ? `ทั้งหมด ${rankedList.length} รายการ`
+    : `${rankedList.length} อันดับแรก (จาก ${list.length})`;
 
   const containerEl = document.getElementById('rankedBarContainer');
-  const dynamicHeight = Math.max(320, rankedList.length * 30 + 60);
+  const dynamicHeight = Math.max(360, rankedList.length * 34 + 50);
   containerEl.style.height = `${dynamicHeight}px`;
 
   const rankedLabels = rankedList.map((p, idx) => {
-    const shortName = p.name.length > 44 ? p.name.slice(0, 44) + '...' : p.name;
+    const shortName = p.name.length > 42 ? p.name.slice(0, 42) + '...' : p.name;
     return `${idx + 1}. ${shortName} (${p.unit})`;
   });
   const rankedColors = rankedList.map(p => getActPlanBadgeStyle(p.actPlan).barColor);
 
   const rankedDatasets = [
     {
-      label: comparisonMode ? 'หลังปรับปรุง/จำลอง (ล้านบาท)' : 'งบขอรับจัดสรร 2571 (ล้านบาท)',
-      data: rankedList.map(p => +(getDisplayBudget(p) / 1e6).toFixed(3)),
+      label: comparisonMode ? 'หลังปรับปรุง/จำลอง' : 'งบขอรับจัดสรร 2571',
+      data: rankedList.map(p => +(getDisplayBudget(p) / 1e6).toFixed(4)),
       backgroundColor: rankedColors,
       borderRadius: 5,
-      barThickness: 18
+      barThickness: 20
     }
   ];
-  if (comparisonMode) {
-    rankedDatasets.push({
-      label: 'ขอตั้ง 2571 เดิม (ล้านบาท)',
-      data: rankedList.map(p => +(p.req71 / 1e6).toFixed(3)),
-      backgroundColor: '#e2e8f0',
-      borderRadius: 5,
-      barThickness: 12
-    });
-  }
 
   if (charts.bureauRankedBar) charts.bureauRankedBar.destroy();
   charts.bureauRankedBar = new Chart(document.getElementById('chartBureauRankedBar'), {
@@ -1716,6 +1764,11 @@ function renderCharts(filteredList) {
       indexAxis: 'y',
       responsive: true,
       maintainAspectRatio: false,
+      layout: {
+        padding: {
+          right: 125 // Space for exact Baht text at the end of each bar
+        }
+      },
       onClick: (evt, elems) => {
         if (elems.length > 0) {
           const item = rankedList[elems[0].index];
@@ -1728,7 +1781,7 @@ function renderCharts(filteredList) {
         }
       },
       plugins: {
-        legend: { display: comparisonMode, position: 'top', labels: { font: { family: 'Noto Sans Thai', size: 11 } } },
+        legend: { display: false },
         tooltip: {
           callbacks: {
             title: (items) => {
@@ -1737,12 +1790,20 @@ function renderCharts(filteredList) {
             },
             label: (ctx) => {
               const p = rankedList[ctx.dataIndex];
-              const rawBaht = ctx.datasetIndex === 0 ? getDisplayBudget(p) : p.req71;
-              return ` ${ctx.dataset.label}: ${fmt(rawBaht)} บาท`;
+              if (!p) return '';
+              const lines = [
+                ` งบปี 2570 (ฐาน): ${fmt(p.base70)} บาท`,
+                ` งบปี 2571 (ขอตั้ง): ${fmt(p.req71)} บาท`
+              ];
+              if (comparisonMode) {
+                const sim = getDisplayBudget(p);
+                lines.push(` งบหลังปรับปรุง/จำลอง: ${fmt(sim)} บาท`);
+              }
+              return lines;
             },
             afterLabel: (ctx) => {
-              if (ctx.datasetIndex !== 0) return '';
               const p = rankedList[ctx.dataIndex];
+              if (!p) return '';
               return [` แผนงาน: ${p.actPlan}`, ` หมวดงบ: ${p.budgetCat}`];
             }
           }
@@ -1762,6 +1823,7 @@ function renderCharts(filteredList) {
       }
     }
   });
+  charts.bureauRankedBar._rankedItems = rankedList;
 
   // --- B. PRD STRATEGY CHARTS ---
   const allSubplans = sortSubplans([...new Set(projects.map(p => p.subplan))]);
