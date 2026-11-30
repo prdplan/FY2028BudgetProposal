@@ -68,7 +68,6 @@
   <!-- MINIMALIST STICKY TOP BAR -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-[1400px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <!-- Brand & Title -->
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-purple-900 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
           กปส
@@ -87,7 +86,6 @@
         </div>
       </div>
 
-      <!-- Right Action Controls (No link button to source sheet) -->
       <div class="flex items-center gap-2 shrink-0">
         <button id="toggleCompareBtn" onclick="toggleComparisonMode()"
           class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-purple-200 bg-purple-50 text-purple-900 hover:bg-purple-100 transition flex items-center gap-1.5">
@@ -114,23 +112,30 @@
         <span>ตัวกรอง:</span>
       </div>
 
-      <select id="filterActPlan" onchange="renderAll()" class="select-clean max-w-[230px]">
+      <select id="filterCeilingGroup" onchange="renderAll()" class="select-clean font-semibold text-indigo-950 bg-indigo-50/60 border-indigo-200 max-w-[175px]">
+        <option value="ALL">ทุกกลุ่มเพดาน (ก / ข)</option>
+        <option value="ก">กลุ่ม ก (เพดานหลักเกณฑ์)</option>
+        <option value="ข">กลุ่ม ข (เพดานหลักเกณฑ์)</option>
+        <option value="OTHER">อื่นๆ / ไม่ระบุกลุ่ม</option>
+      </select>
+
+      <select id="filterActPlan" onchange="renderAll()" class="select-clean max-w-[225px]">
         <option value="ALL">ทุกแผนงานตาม พ.ร.บ.</option>
       </select>
 
-      <select id="filterBudgetCat" onchange="renderAll()" class="select-clean max-w-[155px]">
+      <select id="filterBudgetCat" onchange="renderAll()" class="select-clean max-w-[150px]">
         <option value="ALL">ทุกหมวดงบ</option>
       </select>
 
-      <select id="filterSubplan" onchange="renderAll()" class="select-clean max-w-[215px]">
+      <select id="filterSubplan" onchange="renderAll()" class="select-clean max-w-[205px]">
         <option value="ALL">ทุกแผนย่อย (I-M-P-A-C-T)</option>
       </select>
 
-      <select id="filterUnit" onchange="renderAll()" class="select-clean max-w-[145px]">
+      <select id="filterUnit" onchange="renderAll()" class="select-clean max-w-[140px]">
         <option value="ALL">ทุกหน่วยงาน</option>
       </select>
 
-      <select id="filterSource" onchange="renderAll()" class="select-clean max-w-[165px]">
+      <select id="filterSource" onchange="renderAll()" class="select-clean max-w-[155px]">
         <option value="ALL">ทุกแหล่งงบ / สถานะ</option>
         <option value="1_งบพื้นฐาน">งบพื้นฐาน</option>
         <option value="2_งบ_PR">โครงการ PR</option>
@@ -139,7 +144,7 @@
         <option value="CONT_ONLY">โครงการต่อเนื่อง</option>
       </select>
 
-      <select id="versionSelect" onchange="applySheetVersion()" class="select-clean font-medium text-purple-950 bg-purple-50/70 border-purple-200 max-w-[175px]">
+      <select id="versionSelect" onchange="applySheetVersion()" class="select-clean font-medium text-purple-950 bg-purple-50/70 border-purple-200 max-w-[170px]">
         <option value="req71" selected>ยอดขอรับจัดสรร 2571</option>
         <option value="active">ยอดปรับปรุงล่าสุด (ชีต)</option>
         <option value="v1">ปรับปรุง ครั้งที่ 1</option>
@@ -147,7 +152,7 @@
         <option value="v3">ปรับปรุง ครั้งที่ 3</option>
       </select>
 
-      <div class="relative flex-1 min-w-[170px] max-w-[240px]">
+      <div class="relative flex-1 min-w-[165px] max-w-[220px]">
         <input id="searchInput" type="text" oninput="syncSearchInputs('top', this.value)" placeholder="ค้นหาชื่อโครงการ / หน่วย..."
           class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl pl-7 pr-2.5 py-1.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500" />
         <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
@@ -185,9 +190,9 @@
       </div>
     </section>
 
-    <!-- EXECUTIVE KPI CARDS + PER-ACT-PLAN CARDS -->
+    <!-- EXECUTIVE KPI CARDS + GROUP ก / ข CARDS + PER-ACT-PLAN CARDS -->
     <section id="mainKpiSection" class="space-y-4">
-      <!-- Top Row: 4 Summary KPI Cards -->
+      <!-- Row 1: 4 Main Summary KPI Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="card p-5">
           <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
@@ -247,7 +252,10 @@
         </div>
       </div>
 
-      <!-- Second Row: Individual Act Plan Cards with Budget Category Breakdowns -->
+      <!-- Row 2: Ceiling Group ก & ข Cards -->
+      <div id="ceilingGroupCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Row 3: Individual Act Plan Cards with Budget Category Breakdowns -->
       <div id="actPlanCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5"></div>
     </section>
 
@@ -277,15 +285,9 @@
     </nav>
 
     <!-- =================================================================== -->
-    <!-- VIEW 1 (DEFAULT MAIN PAGE):                                         -->
-    <!-- Order:                                                              -->
-    <!--   1. แผนงานตาม พ.ร.บ. แยกตามหมวดงบ (Cross-Tab Table)              -->
-    <!--   2. ตารางรายละเอียดโครงการหลัก พ.ศ. 2571 (Main Table)            -->
-    <!--   3. จัดอันดับงบประมาณรายโครงการ/รายการ (สูงสุด -> ต่ำสุด) Top 15  -->
-    <!--   4. พายชาร์ต 2 กราฟ (At the very bottom)                          -->
+    <!-- VIEW 1 (DEFAULT MAIN PAGE)                                          -->
     <!-- =================================================================== -->
     <div id="viewBureau" class="space-y-6">
-      <!-- 1. Cross-Tab Summary Table (Renamed: แผนงานตาม พ.ร.บ. แยกตามหมวดงบ) -->
       <div class="card overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
           <h3 id="crossTabTitle" class="text-sm font-bold text-slate-900">แผนงานตาม พ.ร.บ. แยกตามหมวดงบ</h3>
@@ -299,10 +301,8 @@
         </div>
       </div>
 
-      <!-- 2. Main Project Table Slot (Moved right here in viewBureau!) -->
       <div id="bureauTableSlot"></div>
 
-      <!-- 3. Ranked Horizontal Bar Chart (Default Top 15, Moved before Pie Charts!) -->
       <div class="card p-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
@@ -330,7 +330,6 @@
         </div>
       </div>
 
-      <!-- 4. Pie Charts (Moved to the very bottom!) -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="card p-6">
           <h3 class="text-sm font-bold text-slate-900">สัดส่วนตาม “แผนงานตาม พ.ร.บ.”</h3>
@@ -351,7 +350,7 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- VIEW 2: PRD STRATEGY VIEW (CHARTS + 6-ROW SUMMARY)                  -->
+    <!-- VIEW 2: PRD STRATEGY VIEW                                           -->
     <!-- =================================================================== -->
     <div id="viewStrategy" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -418,7 +417,7 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- SHARED BOTTOM SECTION: PROJECT TABLE WITH DEDICATED SEARCH INPUT    -->
+    <!-- SHARED BOTTOM SECTION: PROJECT TABLE                                -->
     <!-- =================================================================== -->
     <section id="mainProjectTableSection" class="card overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -471,7 +470,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 5: BACKUP TAB (4_Backup_งบPRของรัฐ - EXCLUDED FROM MASTER)     -->
+    <!-- VIEW 5: BACKUP TAB                                                  -->
     <!-- =================================================================== -->
     <div id="viewBackup" class="hidden space-y-6">
       <div class="card p-6 bg-slate-900 text-white border-none flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -612,6 +611,18 @@ Chart.register(barEndValuePlugin);
 function getSubplanColor(sp) {
   const code = (sp || '').charAt(0);
   return SUBPLAN_COLORS[code] || '#64748b';
+}
+
+// Normalize ceiling group (เพดานคำขอ) into 'ก', 'ข', or 'OTHER'
+function normalizeCeilingGroup(val) {
+  const s = String(val || '').trim();
+  if (!s) return 'OTHER';
+  if (s === 'ก' || s.startsWith('ก.') || s.startsWith('ก ') || s.includes('กลุ่ม ก') || s.includes('เพดาน ก')) return 'ก';
+  if (s === 'ข' || s.startsWith('ข.') || s.startsWith('ข ') || s.includes('กลุ่ม ข') || s.includes('เพดาน ข')) return 'ข';
+  const firstChar = s.charAt(0);
+  if (firstChar === 'ก') return 'ก';
+  if (firstChar === 'ข') return 'ข';
+  return 'OTHER';
 }
 
 // Custom Act Plan Rank:
@@ -791,7 +802,8 @@ function populateFilterDropdowns() {
 }
 
 function hasActiveFilters() {
-  return document.getElementById('filterSubplan').value !== 'ALL' ||
+  return document.getElementById('filterCeilingGroup').value !== 'ALL' ||
+         document.getElementById('filterSubplan').value !== 'ALL' ||
          document.getElementById('filterActPlan').value !== 'ALL' ||
          document.getElementById('filterBudgetCat').value !== 'ALL' ||
          document.getElementById('filterUnit').value !== 'ALL' ||
@@ -800,6 +812,7 @@ function hasActiveFilters() {
 }
 
 function clearAllFilters() {
+  document.getElementById('filterCeilingGroup').value = 'ALL';
   document.getElementById('filterSubplan').value = 'ALL';
   document.getElementById('filterActPlan').value = 'ALL';
   document.getElementById('filterBudgetCat').value = 'ALL';
@@ -812,28 +825,155 @@ function clearAllFilters() {
 }
 
 // ============================================================================
-// 4. AUTOMATIC GOOGLE SHEETS LIVE SYNC (FIXED TO LOCKED_SHEET_ID)
+// 4. AUTOMATIC GOOGLE SHEETS LIVE SYNC (READS BOTH table.cols AND header rows)
 // ============================================================================
-function parseGvizRows(rows) {
+function detectSchemaAndParseTable(table) {
+  const cols = table?.cols || [];
+  const rows = table?.rows || [];
+
+  let headerRowIdx = -1;
+  let colMap = {
+    id: -1,
+    source: -1,
+    actPlan: -1,
+    budgetCat: -1,
+    ceilingGroup: -1,
+    subplan: -1,
+    name: -1,
+    unit: -1,
+    projType: -1,
+    note: -1,
+    base70: -1,
+    req71: -1,
+    v1: -1,
+    v2: -1,
+    v3: -1,
+    active: -1
+  };
+
+  function mapHeaderLabels(labels) {
+    let matched = 0;
+    labels.forEach((raw, idx) => {
+      const t = String(raw || '').trim();
+      if (!t) return;
+      if (t.includes('รหัสโครงการ')) { colMap.id = idx; matched++; }
+      else if (t.includes('แหล่งงบ')) { colMap.source = idx; matched++; }
+      else if (t.includes('แผนงานตาม พ.ร.บ.')) { colMap.actPlan = idx; matched++; }
+      else if (t.includes('หมวดงบประมาณ')) { colMap.budgetCat = idx; matched++; }
+      else if (t.includes('เพดาน') || t.includes('กลุ่ม ก') || t.includes('กลุ่ม ข') || t.includes('หลักเกณฑ์')) { colMap.ceilingGroup = idx; matched++; }
+      else if (t.includes('แผนย่อย')) { colMap.subplan = idx; matched++; }
+      else if (t.includes('ชื่อโครงการ')) { colMap.name = idx; matched++; }
+      else if (t.includes('หน่วยงาน')) { colMap.unit = idx; matched++; }
+      else if (t.includes('ประเภทโครงการ')) { colMap.projType = idx; matched++; }
+      else if (t.includes('หมายเหตุ')) { colMap.note = idx; matched++; }
+      else if (t.includes('2570')) { colMap.base70 = idx; matched++; }
+      else if (t.includes('ขอรับจัดสรร') || t.includes('2571')) { colMap.req71 = idx; matched++; }
+      else if (t.includes('ครั้งที่ 1')) { colMap.v1 = idx; matched++; }
+      else if (t.includes('ครั้งที่ 2')) { colMap.v2 = idx; matched++; }
+      else if (t.includes('ครั้งที่ 3')) { colMap.v3 = idx; matched++; }
+      else if (t.includes('ปรับปรุงล่าสุด') || t.includes('Active')) { colMap.active = idx; matched++; }
+    });
+    return matched;
+  }
+
+  // 1) Check table.cols[i].label first
+  const colLabels = cols.map(c => String(c?.label ?? '').trim());
+  if (colLabels.some(t => t.includes('ชื่อโครงการ') || t.includes('แผนงานตาม พ.ร.บ.') || t.includes('เพดาน'))) {
+    mapHeaderLabels(colLabels);
+    headerRowIdx = -1;
+  }
+
+  // 2) Check first 6 rows in case header is inside rows
+  if (colMap.name === -1) {
+    for (let i = 0; i < Math.min(rows.length, 6); i++) {
+      const c = rows[i]?.c || [];
+      const rowLabels = c.map(cell => String(cell?.v ?? '').trim());
+      if (rowLabels.some(t => t.includes('ชื่อโครงการ')) && rowLabels.some(t => t.includes('แผนงานตาม พ.ร.บ.'))) {
+        headerRowIdx = i;
+        mapHeaderLabels(rowLabels);
+        break;
+      }
+    }
+  }
+
+  // 3) Auto-detect ceilingGroup column by scanning data values if header name wasn't matched
+  if (colMap.ceilingGroup === -1) {
+    const startR = headerRowIdx >= 0 ? headerRowIdx + 1 : 0;
+    const maxCols = Math.max(cols.length, 16);
+    for (let colIdx = 0; colIdx < maxCols; colIdx++) {
+      let hitCount = 0;
+      for (let rIdx = startR; rIdx < Math.min(rows.length, startR + 30); rIdx++) {
+        const cellVal = String(rows[rIdx]?.c?.[colIdx]?.v ?? '').trim();
+        if (cellVal === 'ก' || cellVal === 'ข' || cellVal.startsWith('ก.') || cellVal.startsWith('ข.') || cellVal.includes('กลุ่ม ก') || cellVal.includes('กลุ่ม ข')) {
+          hitCount++;
+        }
+      }
+      if (hitCount >= 2) {
+        colMap.ceilingGroup = colIdx;
+        break;
+      }
+    }
+  }
+
+  // 4) Auto-detect numeric columns for 2570 and 2571 if header matching missed them
+  const startDataR = headerRowIdx >= 0 ? headerRowIdx + 1 : 0;
+  const sampleRow = rows.find((r, idx) => idx >= startDataR && r?.c && String(r.c[0]?.v ?? '').trim() && !String(r.c[0]?.v ?? '').includes('รวม'));
+  const numericIndices = [];
+  if (sampleRow && sampleRow.c) {
+    sampleRow.c.forEach((cell, idx) => {
+      if (cell && typeof cell.v === 'number') numericIndices.push(idx);
+    });
+  }
+
+  // Positional defaults ONLY when header matching did not already set them
+  const hasInsertedCol = (colMap.ceilingGroup === 4);
+  if (colMap.id === -1) colMap.id = 0;
+  if (colMap.source === -1) colMap.source = 1;
+  if (colMap.actPlan === -1) colMap.actPlan = 2;
+  if (colMap.budgetCat === -1) colMap.budgetCat = 3;
+  if (colMap.subplan === -1) colMap.subplan = hasInsertedCol ? 5 : 4;
+  if (colMap.name === -1) colMap.name = hasInsertedCol ? 6 : 5;
+  if (colMap.unit === -1) colMap.unit = hasInsertedCol ? 7 : 6;
+  if (colMap.projType === -1) colMap.projType = hasInsertedCol ? 8 : 7;
+  if (colMap.note === -1) colMap.note = hasInsertedCol ? 9 : 8;
+
+  if (colMap.base70 === -1) {
+    colMap.base70 = numericIndices.length >= 2 ? numericIndices[0] : (hasInsertedCol ? 10 : 9);
+  }
+  if (colMap.req71 === -1) {
+    colMap.req71 = numericIndices.length >= 2 ? numericIndices[1] : (hasInsertedCol ? 11 : 10);
+  }
+  if (colMap.v1 === -1) colMap.v1 = numericIndices.length >= 3 ? numericIndices[2] : (colMap.req71 + 1);
+  if (colMap.v2 === -1) colMap.v2 = numericIndices.length >= 4 ? numericIndices[3] : (colMap.req71 + 2);
+  if (colMap.v3 === -1) colMap.v3 = numericIndices.length >= 5 ? numericIndices[4] : (colMap.req71 + 3);
+  if (colMap.active === -1) colMap.active = numericIndices.length >= 6 ? numericIndices[5] : (colMap.req71 + 4);
+
   const parsed = [];
   let hasAdj = false;
-  rows.forEach((r, i) => {
-    const c = r.c || [];
-    const getVal = (idx) => (c[idx] && c[idx].v !== null && c[idx].v !== undefined) ? c[idx].v : '';
-    const getNum = (idx) => (c[idx] && typeof c[idx].v === 'number') ? c[idx].v : 0;
 
-    const id = String(getVal(0)).trim();
-    const name = String(getVal(6)).trim();
+  rows.forEach((r, i) => {
+    if (headerRowIdx >= 0 && i <= headerRowIdx) return;
+    const c = r.c || [];
+    const getVal = (idx) => (idx >= 0 && c[idx] && c[idx].v !== null && c[idx].v !== undefined) ? c[idx].v : '';
+    const getNum = (idx) => (idx >= 0 && c[idx] && typeof c[idx].v === 'number') ? c[idx].v : 0;
+
+    const id = String(getVal(colMap.id)).trim();
+    const name = String(getVal(colMap.name)).trim();
     if (!name || id === 'รวมทั้งหมด' || id.startsWith('รวมทั้งสิ้น') || id === 'รหัสโครงการ') return;
 
-    const subplan = String(getVal(5)).trim() || 'ไม่ระบุแผนย่อย';
+    const rawCeiling = colMap.ceilingGroup >= 0 ? String(getVal(colMap.ceilingGroup)).trim() : '';
+    const ceilingGroup = normalizeCeilingGroup(rawCeiling);
+
+    const subplan = String(getVal(colMap.subplan)).trim() || 'ไม่ระบุแผนย่อย';
     const spCode = subplan.charAt(0) || 'M';
-    const bCat = String(getVal(3)).trim() || 'งบดำเนินงาน';
-    const req71 = getNum(11);
-    const v1 = (c[12] && typeof c[12].v === 'number') ? c[12].v : null;
-    const v2 = (c[13] && typeof c[13].v === 'number') ? c[13].v : null;
-    const v3 = (c[14] && typeof c[14].v === 'number') ? c[14].v : null;
-    const sheetActiveVal = (c[15] && typeof c[15].v === 'number') ? c[15].v : (v3 ?? v2 ?? v1);
+    const bCat = String(getVal(colMap.budgetCat)).trim() || 'งบดำเนินงาน';
+    const req71 = getNum(colMap.req71);
+    const v1 = (colMap.v1 >= 0 && c[colMap.v1] && typeof c[colMap.v1].v === 'number') ? c[colMap.v1].v : null;
+    const v2 = (colMap.v2 >= 0 && c[colMap.v2] && typeof c[colMap.v2].v === 'number') ? c[colMap.v2].v : null;
+    const v3 = (colMap.v3 >= 0 && c[colMap.v3] && typeof c[colMap.v3].v === 'number') ? c[colMap.v3].v : null;
+    const sheetActiveVal = (colMap.active >= 0 && c[colMap.active] && typeof c[colMap.active].v === 'number')
+      ? c[colMap.active].v
+      : (v3 ?? v2 ?? v1);
 
     if (sheetActiveVal !== null && sheetActiveVal !== undefined) hasAdj = true;
     const effectiveVal = (sheetActiveVal !== null && sheetActiveVal !== undefined) ? sheetActiveVal : req71;
@@ -847,19 +987,21 @@ function parseGvizRows(rows) {
 
     parsed.push({
       id: id || `ROW-${i}`,
-      source: String(getVal(1)).trim() || '1_งบพื้นฐาน',
-      actPlan: String(getVal(2)).trim() || 'ไม่ระบุแผนงาน',
+      source: String(getVal(colMap.source)).trim() || '1_งบพื้นฐาน',
+      actPlan: String(getVal(colMap.actPlan)).trim() || 'ไม่ระบุแผนงาน',
       budgetCat: bCat,
-      catDetail: String(getVal(4)).trim(),
+      catDetail: bCat,
       catSplits: catSplits,
+      ceilingGroup: ceilingGroup,
+      ceilingRaw: rawCeiling || (ceilingGroup !== 'OTHER' ? ceilingGroup : '-'),
       subplanCode: spCode,
       subplan: subplan,
       name: name,
-      unit: String(getVal(7)).trim() || '-',
-      isNew: String(getVal(8)).includes('ใหม่') || name.includes('(New)'),
-      reqType: String(getVal(9)).trim(),
-      note: String(getVal(9)).trim(),
-      base70: getNum(10),
+      unit: String(getVal(colMap.unit)).trim() || '-',
+      isNew: String(getVal(colMap.projType)).includes('ใหม่') || name.includes('(New)'),
+      reqType: String(getVal(colMap.note)).trim(),
+      note: String(getVal(colMap.note)).trim(),
+      base70: getNum(colMap.base70),
       req71: req71,
       v1: v1,
       v2: v2,
@@ -868,6 +1010,7 @@ function parseGvizRows(rows) {
       simBudget: effectiveVal
     });
   });
+
   return { parsed, hasAdj };
 }
 
@@ -882,7 +1025,7 @@ function syncFromGoogleSheet(isSilent = false) {
   const ts = Date.now();
 
   const sMaster = document.createElement('script');
-  sMaster.src = `https://docs.google.com/spreadsheets/d/${LOCKED_SHEET_ID}/gviz/tq?tqx=out:json;responseHandler:handleMasterResponse&sheet=${encodeURIComponent('MASTER_งบประมาณ_2571')}&_=${ts}`;
+  sMaster.src = `https://docs.google.com/spreadsheets/d/${LOCKED_SHEET_ID}/gviz/tq?tqx=out:json;responseHandler:handleMasterResponse&gid=1240042358&_=${ts}`;
   sMaster.onerror = () => {
     btnText.textContent = 'รีเฟรชข้อมูล';
     syncIcon.classList.remove('animate-spin');
@@ -905,11 +1048,11 @@ window.handleMasterResponse = function(response) {
   document.getElementById('syncIcon').classList.remove('animate-spin');
 
   if (!response || response.status !== 'ok') {
-    if (!window._isSilentSync) alert('เกิดข้อผิดพลาดในการอ่านแท็บ MASTER_งบประมาณ_2571');
+    if (!window._isSilentSync) alert('เกิดข้อผิดพลาดในการอ่านข้อมูลจาก Google Sheet');
     return;
   }
 
-  const { parsed, hasAdj } = parseGvizRows(response.table.rows);
+  const { parsed, hasAdj } = detectSchemaAndParseTable(response.table);
   if (parsed.length > 0) {
     projects = parsed;
     const nowStr = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
@@ -923,7 +1066,7 @@ window.handleMasterResponse = function(response) {
 
 window.handleBackupResponse = function(response) {
   if (!response || response.status !== 'ok') return;
-  const { parsed } = parseGvizRows(response.table.rows);
+  const { parsed } = detectSchemaAndParseTable(response.table);
   if (parsed.length > 0) {
     backupProjects = parsed;
     document.getElementById('navBackupCount').textContent = backupProjects.length;
@@ -1022,6 +1165,7 @@ function simResetAll() {
 // 6. FILTERING & VIEW SWITCHING
 // ============================================================================
 function getFilteredProjects() {
+  const fCeil = document.getElementById('filterCeilingGroup').value;
   const fSp = document.getElementById('filterSubplan').value;
   const fAct = document.getElementById('filterActPlan').value;
   const fCat = document.getElementById('filterBudgetCat').value;
@@ -1032,6 +1176,7 @@ function getFilteredProjects() {
   const q = qTbl || qTop;
 
   return projects.filter(p => {
+    if (fCeil !== 'ALL' && p.ceilingGroup !== fCeil) return false;
     if (fSp !== 'ALL' && p.subplan !== fSp) return false;
     if (fAct !== 'ALL' && p.actPlan !== fAct) return false;
     if (fCat !== 'ALL' && p.budgetCat !== fCat) return false;
@@ -1090,6 +1235,10 @@ function switchContextTab(tab) {
 }
 
 function applyFilterAndScrollToTable(filterType, value) {
+  if (filterType === 'ceiling') {
+    const el = document.getElementById('filterCeilingGroup');
+    el.value = (el.value === value) ? 'ALL' : value;
+  }
   if (filterType === 'actPlan') {
     const el = document.getElementById('filterActPlan');
     el.value = (el.value === value) ? 'ALL' : value;
@@ -1115,6 +1264,7 @@ function renderAll() {
   const filtered = getFilteredProjects();
 
   renderKPIs(filtered);
+  renderCeilingGroupCards(filtered);
   renderActPlanCards(filtered);
   renderBureauCrossTab(filtered);
   renderStrategySummary(filtered);
@@ -1190,7 +1340,71 @@ function renderKPIs(list) {
   }
 }
 
-// Render individual Act Plan cards with small sub-text showing budget category amounts
+// Render dedicated cards separating Group ก and Group ข (เพดานตามหลักเกณฑ์สำนักงบ)
+function renderCeilingGroupCards(list) {
+  const grid = document.getElementById('ceilingGroupCardsGrid');
+  const selectedCeil = document.getElementById('filterCeilingGroup').value;
+
+  const groups = [
+    { key: 'ก', title: 'กลุ่ม ก', subtitle: 'เพดานตามหลักเกณฑ์สำนักงบประมาณ', accent: 'border-l-4 border-l-indigo-600', badge: 'bg-indigo-100 text-indigo-900' },
+    { key: 'ข', title: 'กลุ่ม ข', subtitle: 'เพดานตามหลักเกณฑ์สำนักงบประมาณ', accent: 'border-l-4 border-l-violet-600', badge: 'bg-violet-100 text-violet-900' }
+  ];
+
+  const hasOther = projects.some(p => p.ceilingGroup === 'OTHER');
+  if (hasOther) {
+    groups.push({ key: 'OTHER', title: 'อื่นๆ / ไม่ระบุกลุ่ม', subtitle: 'รายการที่ยังไม่ระบุกลุ่ม ก หรือ ข', accent: 'border-l-4 border-l-slate-400', badge: 'bg-slate-100 text-slate-700' });
+  }
+
+  grid.className = groups.length > 2
+    ? 'grid grid-cols-1 md:grid-cols-3 gap-4'
+    : 'grid grid-cols-1 md:grid-cols-2 gap-4';
+
+  grid.innerHTML = groups.map(g => {
+    const items = list.filter(p => p.ceilingGroup === g.key);
+    const totalVal = items.reduce((s, p) => s + getDisplayBudget(p), 0);
+    const base70Val = items.reduce((s, p) => s + p.base70, 0);
+
+    const catSum = {};
+    items.forEach(p => {
+      const splits = getCategorySplitsForProject(p);
+      Object.entries(splits).forEach(([k, v]) => {
+        if (v > 0) catSum[k] = (catSum[k] || 0) + v;
+      });
+    });
+
+    const catBadges = Object.entries(catSum).map(([k, v]) =>
+      `<span class="inline-flex items-center gap-1 text-[11px] bg-slate-50 border border-slate-200/80 text-slate-600 px-2 py-0.5 rounded-md">
+        <span>${escapeHtml(k)}:</span>
+        <strong class="text-slate-800 num">${fmtShort(v)}</strong>
+      </span>`
+    ).join('');
+
+    const isSelected = (selectedCeil === g.key);
+
+    return `
+      <div onclick="applyFilterAndScrollToTable('ceiling', '${g.key}')"
+        class="card p-5 cursor-pointer transition hover:border-purple-300 ${g.accent} ${isSelected ? 'ring-2 ring-purple-600 bg-purple-50/20' : ''}">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-bold text-slate-900">${g.title}</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${g.badge} num">${items.length} รายการ</span>
+          </div>
+          <span class="text-[11px] text-slate-400">${g.subtitle}</span>
+        </div>
+
+        <div class="flex flex-baseline items-baseline justify-between gap-2 mt-2.5">
+          <div class="text-2xl font-bold text-slate-900 num">${fmt(totalVal)}</div>
+          <div class="text-[11px] text-slate-400 num">ฐานปี 70: ${fmtShort(base70Val)}</div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 mt-3 pt-2.5 border-t border-slate-100">
+          ${catBadges || '<span class="text-[11px] text-slate-400">ไม่มีรายการในตัวกรองนี้</span>'}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
 function renderActPlanCards(list) {
   const grid = document.getElementById('actPlanCardsGrid');
   const allActPlans = sortActPlans([...new Set(projects.map(p => p.actPlan))]);
@@ -1482,6 +1696,10 @@ function renderProjectTable(list) {
         </span>
       `;
 
+      const ceilBadge = (p.ceilingGroup === 'ก' || p.ceilingGroup === 'ข')
+        ? `<span class="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-indigo-50 text-indigo-800">เพดาน ${escapeHtml(p.ceilingGroup)}</span><span class="text-slate-300">•</span>`
+        : '';
+
       const nameCell = `
         <div>
           <div class="font-semibold text-[13px] leading-snug ${isDropped ? 'line-through text-slate-400' : 'text-slate-900'}">
@@ -1489,6 +1707,7 @@ function renderProjectTable(list) {
             ${p.isNew ? '<span class="ml-1.5 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 align-middle">New</span>' : ''}
           </div>
           <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-slate-500">
+            ${ceilBadge}
             <span class="font-medium text-slate-600">${escapeHtml(p.budgetCat)}</span>
             <span class="text-slate-300">•</span>
             <span class="font-semibold text-purple-900 bg-purple-50/80 px-1.5 py-0.2 rounded">${escapeHtml(p.unit)}</span>
@@ -1721,7 +1940,6 @@ function renderBackupView() {
 function renderCharts(filteredList) {
   const list = filteredList || getFilteredProjects();
 
-  // 1. Ranked Horizontal Bar Chart (Default Top 15, End-of-Bar Value Labels, Hover Shows 70 & 71)
   let rankedList = [...list].sort((a, b) => getDisplayBudget(b) - getDisplayBudget(a));
   if (rankedBarLimit !== 'ALL') {
     rankedList = rankedList.slice(0, Number(rankedBarLimit));
@@ -1792,6 +2010,9 @@ function renderCharts(filteredList) {
                 ` งบปี 2570 (ฐาน): ${fmt(p.base70)} บาท`,
                 ` งบปี 2571 (ขอตั้ง): ${fmt(p.req71)} บาท`
               ];
+              if (p.ceilingGroup === 'ก' || p.ceilingGroup === 'ข') {
+                lines.push(` กลุ่มเพดาน: กลุ่ม ${p.ceilingGroup}`);
+              }
               if (comparisonMode) {
                 const sim = getDisplayBudget(p);
                 lines.push(` งบหลังปรับปรุง/จำลอง: ${fmt(sim)} บาท`);
@@ -1822,7 +2043,6 @@ function renderCharts(filteredList) {
   });
   charts.bureauRankedBar._rankedItems = rankedList;
 
-  // 2. Act Plan Pie
   const actPlans = sortActPlans([...new Set(projects.map(p => p.actPlan))]);
   const actData = actPlans.map(ap => list.filter(p => p.actPlan === ap).reduce((s, p) => s + getDisplayBudget(p), 0));
   const actColors = actPlans.map(ap => getActPlanBadgeStyle(ap).barColor);
@@ -1860,7 +2080,6 @@ function renderCharts(filteredList) {
     }
   });
 
-  // 3. Budget Category Pie
   const catTotals = { 'งบรายจ่ายอื่น': 0, 'งบดำเนินงาน': 0, 'งบเงินอุดหนุน': 0, 'งบลงทุน': 0, 'งบบุคลากร': 0 };
   list.forEach(p => {
     const splits = getCategorySplitsForProject(p);
@@ -1904,7 +2123,6 @@ function renderCharts(filteredList) {
     }
   });
 
-  // 4. PRD Strategy Charts
   const allSubplans = sortSubplans([...new Set(projects.map(p => p.subplan))]);
   const spLabels = allSubplans.map(s => s.split(':')[0].trim());
   const spDispData = allSubplans.map(sp => list.filter(p => p.subplan === sp).reduce((s, p) => s + getDisplayBudget(p), 0));
@@ -1964,7 +2182,6 @@ function renderCharts(filteredList) {
     }
   });
 
-  // 5. Unit Breakdown Chart
   const unitMap = {};
   list.forEach(p => {
     if (!unitMap[p.unit]) unitMap[p.unit] = { unit: p.unit, req: 0, sim: 0 };
@@ -2008,18 +2225,19 @@ function exportSimulatedCSV() {
   });
 
   const headers = comparisonMode
-    ? ['แผนงานตาม พ.ร.บ.', 'ชื่อโครงการ', 'หมวดงบประมาณ', 'หน่วยงานที่รับผิดชอบ', 'แผนย่อยตามแผนปฏิบัติราชการ 71', 'หมายเหตุ', 'ฐานงบประมาณปี 2570', 'งบขอรับจัดสรร 2571', 'งบปรับปรุงจากห้องประชุม', 'ผลต่าง', 'สถานะ']
-    : ['แผนงานตาม พ.ร.บ.', 'ชื่อโครงการ', 'หมวดงบประมาณ', 'หน่วยงานที่รับผิดชอบ', 'ฐานงบประมาณปี 2570', 'งบขอรับจัดสรร 2571'];
+    ? ['กลุ่มเพดาน', 'แผนงานตาม พ.ร.บ.', 'ชื่อโครงการ', 'หมวดงบประมาณ', 'หน่วยงานที่รับผิดชอบ', 'แผนย่อยตามแผนปฏิบัติราชการ 71', 'หมายเหตุ', 'ฐานงบประมาณปี 2570', 'งบขอรับจัดสรร 2571', 'งบปรับปรุงจากห้องประชุม', 'ผลต่าง', 'สถานะ']
+    : ['กลุ่มเพดาน', 'แผนงานตาม พ.ร.บ.', 'ชื่อโครงการ', 'หมวดงบประมาณ', 'หน่วยงานที่รับผิดชอบ', 'ฐานงบประมาณปี 2570', 'งบขอรับจัดสรร 2571'];
 
   const rows = sortedForExport.map(p => {
+    const cLabel = p.ceilingGroup === 'ก' || p.ceilingGroup === 'ข' ? `กลุ่ม ${p.ceilingGroup}` : p.ceilingRaw;
     if (comparisonMode) {
       const disp = getDisplayBudget(p);
       const diff = disp - p.req71;
       const status = !p.active || disp === 0 ? 'ตัดออก' : (disp < p.req71 ? 'ปรับลด' : 'คงวงเงินเดิม');
-      return [p.actPlan, p.name, p.budgetCat, p.unit, p.subplan, p.note, p.base70, p.req71, disp, diff, status]
+      return [cLabel, p.actPlan, p.name, p.budgetCat, p.unit, p.subplan, p.note, p.base70, p.req71, disp, diff, status]
         .map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
     } else {
-      return [p.actPlan, p.name, p.budgetCat, p.unit, p.base70, p.req71]
+      return [cLabel, p.actPlan, p.name, p.budgetCat, p.unit, p.base70, p.req71]
         .map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
     }
   });
